@@ -61,7 +61,7 @@
       width: 100vw;
     }
 
-    /* VIEWPORT Y STAGE LIMPIO (Executive Presentation Canvas) */
+    /* VIEWPORT Y STAGE */
     #viewport-container {
       width: 100vw;
       height: calc(100vh - 128px);
@@ -75,7 +75,7 @@
       height: 100%;
     }
 
-    /* DIAPOSITIVA: ESTRUCTURA Y TRANSICIÓN LIMPIA / EJECUTIVA */
+    /* DIAPOSITIVA: TRANSICIÓN DE LUJO FLUIDA (Apple Keynote Physics) */
     .slide-screen {
       position: absolute;
       inset: 0;
@@ -84,58 +84,57 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.5rem 3.5rem;
+      padding: 1.8rem 4rem;
       background-color: transparent;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateX(0);
+      transform: scale(0.985) translateY(10px);
       will-change: opacity, transform;
-      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                  visibility 0.28s;
+      transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.36s;
     }
 
-    @media (min-width: 1600px) {
+    @media (min-width: 1536px) {
       .slide-screen {
-        padding: 2rem 5.5rem;
+        padding: 2.2rem 6rem;
       }
     }
 
-    /* ESTADO ACTIVO: Totalmente visible, sólido y en posición */
+    /* ESTADO ACTIVO: Totalmente visible y en posición perfecta */
     .slide-screen.active {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translateX(0);
+      transform: scale(1) translateY(0);
       z-index: 10;
     }
 
-    /* SALIDA DE SLIDE: Desvanecimiento suave y mínimo desplazamiento */
+    /* SALIDAS SUAVES CON INERCIA */
     .slide-screen.exit-to-left {
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translateX(-14px);
+      transform: scale(0.985) translateX(-24px);
       z-index: 5;
-      transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+      transition: opacity 0.28s ease-out, transform 0.28s ease-out;
     }
 
     .slide-screen.exit-to-right {
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translateX(14px);
+      transform: scale(0.985) translateX(24px);
       z-index: 5;
-      transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+      transition: opacity 0.28s ease-out, transform 0.28s ease-out;
     }
 
-    /* ENTRADA DE SLIDE: Posición previa para animar suavemente */
     .slide-screen.enter-from-right {
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translateX(14px);
+      transform: scale(0.985) translateX(24px);
       z-index: 10;
       transition: none !important;
     }
@@ -144,86 +143,68 @@
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translateX(-14px);
+      transform: scale(0.985) translateX(-24px);
       z-index: 10;
       transition: none !important;
     }
 
-    /* En carga inicial o recarga, resolver instantáneamente sin animaciones */
-    body.is-initial .anim-reveal,
-    body.is-initial .slide-screen.active h1,
-    body.is-initial .slide-screen.active h2 {
-      transition: none !important;
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-      clip-path: none !important;
-    }
-
-    /* APARICIÓN SUTIL TIPO ESCRITURA PARA TÍTULOS PRINCIPALES (Sutil Typewriter Mask Reveal) */
+    /* ENTRADA DE TITULARES */
     .slide-screen.active h1,
     .slide-screen.active h2 {
-      animation: subtleWriteReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: clip-path, opacity;
+      animation: subtleFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes subtleWriteReveal {
+    @keyframes subtleFadeUp {
       0% {
-        opacity: 0.15;
-        clip-path: inset(0 100% 0 0);
+        opacity: 0;
+        transform: translateY(8px);
       }
       100% {
         opacity: 1;
-        clip-path: inset(0 0 0 0);
+        transform: translateY(0);
       }
     }
 
-    /* REVELACIONES SUAVES Y LIMPIAS DE TEXTOS Y ELEMENTOS (Sin distorsión, sin blur, sin desalineación) */
+    /* REVELACIONES ESCALONADAS SUAVES */
     .anim-reveal {
       opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(10px);
+      transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
 
-    .slide-screen.active .reveal-1 { transition-delay: 0.03s; opacity: 1; transform: translateY(0); }
-    .slide-screen.active .reveal-2 { transition-delay: 0.07s; opacity: 1; transform: translateY(0); }
-    .slide-screen.active .reveal-3 { transition-delay: 0.12s; opacity: 1; transform: translateY(0); }
-    .slide-screen.active .reveal-4 { transition-delay: 0.17s; opacity: 1; transform: translateY(0); }
-    .slide-screen.active .reveal-5 { transition-delay: 0.22s; opacity: 1; transform: translateY(0); }
-    .slide-screen.active .reveal-6 { transition-delay: 0.27s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-1 { transition-delay: 0.04s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-2 { transition-delay: 0.08s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-3 { transition-delay: 0.14s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-4 { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-5 { transition-delay: 0.26s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-6 { transition-delay: 0.32s; opacity: 1; transform: translateY(0); }
 
-    /* DESVANECIMIENTO LIMPIO AL SALIR */
     .slide-screen.exit-to-left .anim-reveal,
     .slide-screen.exit-to-right .anim-reveal {
       opacity: 0 !important;
-      transform: translateY(-4px) !important;
-      transition: opacity 0.18s ease-out, transform 0.18s ease-out !important;
+      transform: translateY(-6px) !important;
+      transition: opacity 0.2s ease-out, transform 0.2s ease-out !important;
     }
 
-    /* DEGRADE ELEGANTE EN TÍTULOS (Sólido y sobrio) */
-    .ethereal-sheen {
-      color: #0F172A;
-    }
-
-    /* TARJETAS EJECUTIVAS: SÓLIDAS, NIVELADAS Y ESTABLES (Cero inclinación 3D, cero flotación asíncrona) */
+    /* TARJETAS EJECUTIVAS CON SABOR Y PRESENCIA */
     .executive-card {
       position: relative;
-      background: rgba(255, 255, 255, 0.98);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 16px;
-      box-shadow: 0 1px 3px rgba(11, 15, 25, 0.02), 0 4px 14px -2px rgba(11, 15, 25, 0.04);
-      transition: transform 0.2s ease, 
-                  box-shadow 0.2s ease, 
-                  border-color 0.2s ease;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                  border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       overflow: hidden;
     }
 
     .executive-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(37, 99, 235, 0.45);
-      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+      transform: translateY(-4px);
+      border-color: rgba(37, 99, 235, 0.4);
+      box-shadow: 0 20px 35px -5px rgba(29, 78, 216, 0.09), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
     }
 
     .executive-card::before {
@@ -232,119 +213,88 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 2.5px;
-      background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.8), transparent);
+      height: 3px;
+      background: linear-gradient(90deg, #1D4ED8, #3B82F6, #60A5FA);
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.25s ease;
     }
 
     .executive-card:hover::before {
       opacity: 1;
     }
 
-    /* AMBIENTE SUAVE DE FONDO (Elegante y estático) */
+    /* AMBIENTE SUAVE DE FONDO (Orbes orgánicos elegantes) */
     .ethereal-entity {
       position: fixed;
       pointer-events: none;
       filter: blur(140px);
       -webkit-filter: blur(140px);
-      opacity: 0.14;
-      mix-blend-mode: multiply;
+      border-radius: 50%;
+      opacity: 0.35;
+      z-index: 0;
     }
 
     #ethereal-entity-1 {
-      background: radial-gradient(circle at 35% 35%, rgba(59, 130, 246, 0.35), transparent 75%);
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(219, 234, 254, 0.05) 70%);
+      animation: floatEntity1 22s ease-in-out infinite alternate;
     }
 
     #ethereal-entity-2 {
-      background: radial-gradient(circle at 65% 65%, rgba(14, 165, 233, 0.3), transparent 75%);
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(243, 232, 255, 0.04) 70%);
+      animation: floatEntity2 26s ease-in-out infinite alternate;
     }
 
-    #ethereal-entity-3 {
-      background: radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.2), transparent 75%);
+    @keyframes floatEntity1 {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-30px, 40px) scale(1.08); }
     }
 
-    /* SOPORTE PREFERS-REDUCED-MOTION */
-    @media (prefers-reduced-motion: reduce) {
-      .slide-screen,
-      .slide-screen.exit-to-left,
-      .slide-screen.exit-to-right,
-      .slide-screen.enter-from-right,
-      .slide-screen.enter-from-left {
-        transform: none !important;
-        transition: opacity 0.15s ease !important;
-      }
-      .anim-reveal {
-        transform: none !important;
-        transition: opacity 0.15s ease !important;
-      }
-      .slide-screen.active h1,
-      .slide-screen.active h2 {
-        animation: none !important;
-        clip-path: none !important;
-      }
-      .executive-card:hover {
-        transform: none !important;
-      }
+    @keyframes floatEntity2 {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.05); }
     }
 
-    /* MÉTRICAS NUMÉRICAS */
-    .metric-val {
-      display: inline-block;
+    /* BADGE SUIZO ESTANDARIZADO */
+    .swiss-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      background: rgba(239, 246, 255, 0.95);
+      border: 1px solid rgba(191, 219, 254, 0.9);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      box-shadow: 0 1px 2px rgba(29, 78, 216, 0.05);
     }
 
-    /* BUMP EN CONTADOR DE DIAPOSITIVA */
-    @keyframes counterBump {
-      0% { transform: scale(0.92); }
-      50% { transform: scale(1.08); color: #1D4ED8; }
-      100% { transform: scale(1); }
-    }
-    .counter-bump {
-      animation: counterBump 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* PROGRESS BAR ULTRA CLEAN */
+    /* PROGRESS BAR */
     .progress-bar-fill {
-      background: linear-gradient(90deg, #1D4ED8 0%, #2563EB 50%, #60A5FA 100%);
-      box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
-      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      background: linear-gradient(90deg, #1D4ED8, #3B82F6);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* DOCK PILLS INFERIORES */
+    /* BOTONES INTERACTIVOS */
     .dock-btn {
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .dock-btn:hover {
       transform: translateY(-1px);
     }
     .dock-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* BADGES MINIMALISTAS SUIZOS */
-    .swiss-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 9999px;
-      background: rgba(239, 246, 255, 0.9);
-      border: 1px solid rgba(191, 219, 254, 0.85);
-      color: #1D4ED8;
+      transform: translateY(1px);
     }
   </style>
 </head>
 <body class="select-none flex flex-col justify-between relative bg-[#FAF9F5]">
 
-  <!-- ENTES ETÉREOS AMBIENTALES DINÁMICOS Y ORGÁNICOS -->
-  <div id="ethereal-entity-1" class="ethereal-entity fixed top-[-15%] right-[-10%] w-[820px] h-[820px] pointer-events-none z-0"></div>
-  <div id="ethereal-entity-2" class="ethereal-entity fixed bottom-[-15%] left-[-10%] w-[800px] h-[800px] pointer-events-none z-0"></div>
-  <div id="ethereal-entity-3" class="ethereal-entity fixed top-[25%] left-[25%] w-[650px] h-[650px] pointer-events-none z-0"></div>
+  <!-- AMBIENTE SUAVE ELEGANTE -->
+  <div id="ethereal-entity-1" class="ethereal-entity fixed top-[-10%] right-[-5%] w-[800px] h-[800px]"></div>
+  <div id="ethereal-entity-2" class="ethereal-entity fixed bottom-[-10%] left-[-5%] w-[750px] h-[750px]"></div>
 
   <!-- TOP HEADER EJECUTIVO (64px) -->
   <header class="w-full h-16 border-b border-slate-200/80 px-8 lg:px-14 flex items-center justify-between bg-[#FAF9F5]/90 backdrop-blur-md z-50 shrink-0">
@@ -379,7 +329,8 @@
   <!-- VIEWPORT DEL SLIDER EJECUTIVO -->
   <main class="w-full overflow-hidden relative" id="viewport-container">
     <div id="slider-track">
-<!-- ======================================================== -->
+
+      <!-- ======================================================== -->
       <!-- SLIDE 01: PORTADA EJECUTIVA                              -->
       <!-- ======================================================== -->
       <section class="slide-screen active" id="slide-screen-1">
@@ -389,55 +340,58 @@
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col justify-center max-w-6xl my-auto">
-          <div class="anim-reveal reveal-2 mb-4">
-            <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black text-slate-900 tracking-tight leading-[1.15] mb-3">
+        <div class="flex-1 flex flex-col justify-center max-w-[1360px] mx-auto w-full my-auto">
+          <div class="anim-reveal reveal-2 mb-6">
+            <h1 class="text-4xl lg:text-5xl xl:text-6xl font-black text-slate-900 tracking-tight leading-[1.12] mb-3">
               Adopción de IA en Grupo Modelo
             </h1>
-            <p class="text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed">
-              Transformación cultural en People & Culture, gobierno centralizado y convivencia nativa con Microsoft 365, respaldada por la experiencia en Liverpool y Coppel.
+            <p class="text-lg lg:text-xl text-slate-600 max-w-3xl leading-relaxed">
+              Transformación cultural en People & Culture con convivencia nativa en Microsoft 365.
             </p>
           </div>
 
-          <!-- 3 Pilares Grandes, Proporcionales y Claros -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-slate-200/80">
-            <div class="anim-reveal reveal-3 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[250px] group">
+          <!-- 3 Tarjetas Grandes, Proporcionales y con Sabor -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7 pt-4">
+            <div class="anim-reveal reveal-3 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="text-2xl lg:text-3xl font-black text-blue-700 mb-2 group-hover:translate-x-1 transition-transform">01</div>
-                <div class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Mindset 70/20/10</div>
-                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
-                  Adopción integrada en la práctica diaria. El valor surge al transformar los hábitos reales de trabajo de las personas.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Metodología</span>
+                <div class="text-4xl lg:text-5xl font-black text-blue-700 mt-4 mb-2 tracking-tight">70/20/10</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Mindset y Práctica Real</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  70% resolver tareas reales de trabajo diario. La IA solo genera valor transformando hábitos, no con teoría pasiva.
                 </p>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span>Metodología CHM</span>
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span>Track Formativo CHM</span>
                 <span class="text-blue-700 font-bold">&rarr;</span>
               </div>
             </div>
 
-            <div class="anim-reveal reveal-4 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[250px] group">
+            <div class="anim-reveal reveal-4 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="text-2xl lg:text-3xl font-black text-blue-700 mb-2 group-hover:translate-x-1 transition-transform">02</div>
-                <div class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Convivencia M365</div>
-                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
-                  Cero fricción operativa. Correo Outlook y directorios de TI Central intactos mediante autenticación Azure AD (SSO).
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Infraestructura</span>
+                <div class="text-4xl lg:text-5xl font-black text-blue-700 mt-4 mb-2 tracking-tight">100%</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Convivencia Nativa M365</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Cero fricción operativa con TI Central. Correo Outlook, Teams y directorios totalmente intactos vía Azure AD (SSO).
                 </p>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span>Continuidad de TI</span>
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span>Continuidad de TI Central</span>
                 <span class="text-blue-700 font-bold">&rarr;</span>
               </div>
             </div>
 
-            <div class="anim-reveal reveal-5 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[250px] group">
+            <div class="anim-reveal reveal-5 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="text-2xl lg:text-3xl font-black text-blue-700 mb-2 group-hover:translate-x-1 transition-transform">03</div>
-                <div class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Piloto en Líderes</div>
-                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
-                  Despliegue inicial controlado en líderes clave (~100 licencias trial) para medir productividad antes de escalar.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Estrategia</span>
+                <div class="text-4xl lg:text-5xl font-black text-blue-700 mt-4 mb-2 tracking-tight">~100</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Líderes Primero</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Despliegue inicial focalizado en directores y gerentes para validar productividad y liderar con el ejemplo antes de escalar.
                 </p>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <span>Validación de Retorno</span>
                 <span class="text-blue-700 font-bold">&rarr;</span>
               </div>
@@ -464,43 +418,37 @@
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-6xl">
-          <div class="anim-reveal reveal-2 mb-4">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-              Las 4 Prioridades de People & Culture
+        <div class="flex-1 flex flex-col justify-center max-w-[1360px] mx-auto w-full my-auto">
+          <div class="anim-reveal reveal-2 mb-6">
+            <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-slate-900 tracking-tight leading-[1.12] mb-3">
+              4 Prioridades de People & Culture
             </h2>
-            <p class="text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed">
-              Alineación estratégica con los objetivos compartidos por Dicky Sá tras el panel de Endeavor.
+            <p class="text-base lg:text-lg text-slate-600 max-w-3xl leading-relaxed">
+              Respuestas directas a los objetivos planteados por Dicky Sá tras el panel de Endeavor.
             </p>
           </div>
 
-          <!-- 4 Tarjetas en Grid 2x2 Proporcional -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3">
-            <div class="anim-reveal reveal-3 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[220px]">
+          <!-- 4 Tarjetas en Grid 2x2 Amplias -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="anim-reveal reveal-3 executive-card p-7 lg:p-8 flex flex-col justify-between min-h-[240px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Prioridad 01</span>
-                  <span class="text-xs font-semibold text-slate-400">Población Objetivo</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Piloto Focalizado en Líderes</h3>
-                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
-                  Iniciar la adopción en la capa de liderazgo para consolidar casos de uso de alto impacto e inspirar al resto de la organización.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Población Objetivo</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Líderes como Punta de Lanza</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Iniciar con ~100 directores y gerentes para generar casos de éxito de alto impacto y liderar la adopción con el ejemplo.
                 </p>
               </div>
               <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Enfoque: Célula de Líderes Modelo (~100 usuarios)
+                Enfoque: Piloto de Líderes Modelo (~100 licencias)
               </div>
             </div>
 
-            <div class="anim-reveal reveal-4 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[220px]">
+            <div class="anim-reveal reveal-4 executive-card p-7 lg:p-8 flex flex-col justify-between min-h-[240px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Prioridad 02</span>
-                  <span class="text-xs font-semibold text-slate-400">Metodología</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Modelo de Aprendizaje 70/20/10</h3>
-                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
-                  Superar la capacitación teórica tradicional con 70% práctica en casos reales, 20% mentoría entre pares y 10% fundamentos.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Metodología</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Modelo de Aprendizaje 70/20/10</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  70% resolución de tareas reales con IA, 20% mentoría entre pares y 10% fundamentos. Romper la capacitación pasiva.
                 </p>
               </div>
               <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
@@ -508,35 +456,29 @@
               </div>
             </div>
 
-            <div class="anim-reveal reveal-5 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[220px]">
+            <div class="anim-reveal reveal-5 executive-card p-7 lg:p-8 flex flex-col justify-between min-h-[240px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Prioridad 03</span>
-                  <span class="text-xs font-semibold text-slate-400">Infraestructura</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Convivencia Nativa con M365</h3>
-                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
-                  Integrar Gemini Enterprise como capa de inteligencia sin alterar el ecosistema existente de correo, calendario ni seguridad de TI.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Infraestructura TI</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Cero Impacto en Microsoft 365</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Gemini Enterprise convive de forma transparente. Outlook, Teams y seguridad de TI Central permanecen 100% intactos.
                 </p>
               </div>
               <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Enfoque: Cero Fricción con TI Central de Modelo
+                Enfoque: Continuidad y Cero Fricción Técnica
               </div>
             </div>
 
-            <div class="anim-reveal reveal-6 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[220px]">
+            <div class="anim-reveal reveal-6 executive-card p-7 lg:p-8 flex flex-col justify-between min-h-[240px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Prioridad 04</span>
-                  <span class="text-xs font-semibold text-slate-400">Escala Futura</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Escalamiento Gradual hacia 2027</h3>
-                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
-                  Construir un roadmap progresivo por etapas con métricas claras de retorno de inversión y adopción antes de la masificación.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Visión de Escala</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Escalamiento Gradual hacia 2027</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Crecimiento por etapas respaldado por tableros de retorno de inversión y horas ahorradas antes de cualquier masificación.
                 </p>
               </div>
               <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Enfoque: Expansión Basada en Datos y Resultados
+                Enfoque: Expansión Basada en Certeza y Datos
               </div>
             </div>
           </div>
@@ -561,67 +503,57 @@
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-6xl">
-          <div class="anim-reveal reveal-2 mb-4">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-              Estrategia de Personas & Adopción Integral
+        <div class="flex-1 flex flex-col justify-center max-w-[1360px] mx-auto w-full my-auto">
+          <div class="anim-reveal reveal-2 mb-6">
+            <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-slate-900 tracking-tight leading-[1.12] mb-3">
+              Adopción Centrada en las Personas
             </h2>
-            <p class="text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed">
-              Metodología comprobada de Change Management para transferir capacidades sostenibles a Grupo Modelo.
+            <p class="text-base lg:text-lg text-slate-600 max-w-3xl leading-relaxed">
+              Metodología de Change Management para transferir capacidades sostenibles a Grupo Modelo.
             </p>
           </div>
 
-          <!-- 4 Pilares en Grid 4 Columnas Proporcionales -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-3">
-            <div class="anim-reveal reveal-3 executive-card p-6 flex flex-col justify-between min-h-[280px]">
+          <!-- 3 Tarjetas Grandes y Directas -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7 pt-4">
+            <div class="anim-reveal reveal-3 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="text-2xl font-black text-blue-700 mb-2">01</div>
-                <h3 class="text-lg font-bold text-slate-900 mb-2">Mindset & Cultura</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Sensibilización y superación de barreras ante la IA. Foco en resolver problemas reales de negocio y optimizar tiempos diarios.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Pilar 01</span>
+                <div class="text-3xl font-black text-blue-700 mt-4 mb-2">01</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Cultura & Mindset</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Perder el miedo a la IA y construir el hábito diario de trabajo. Talleres dinámicos orientados a resolver tareas reales de People & Culture.
                 </p>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Pilar: Modelo 70/20/10
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Metodología: Marco Práctico 70/20/10
               </div>
             </div>
 
-            <div class="anim-reveal reveal-4 executive-card p-6 flex flex-col justify-between min-h-[280px]">
+            <div class="anim-reveal reveal-4 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="text-2xl font-black text-blue-700 mb-2">02</div>
-                <h3 class="text-lg font-bold text-slate-900 mb-2">Red de Campeones</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Formación intensiva de líderes internos que amplifican la adopción orgánica dentro de sus propias áreas funcionales.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Pilar 02</span>
+                <div class="text-3xl font-black text-blue-700 mt-4 mb-2">02</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Red de Campeones</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Formación de embajadores internos en cada área para acelerar la adopción orgánica entre pares, sin depender de consultoría externa continua.
                 </p>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Pilar: Efecto Multiplicador
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Efecto: Multiplicador y Autosuficiente
               </div>
             </div>
 
-            <div class="anim-reveal reveal-5 executive-card p-6 flex flex-col justify-between min-h-[280px]">
+            <div class="anim-reveal reveal-5 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="text-2xl font-black text-blue-700 mb-2">03</div>
-                <h3 class="text-lg font-bold text-slate-900 mb-2">Gobernanza de Datos</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Políticas claras de uso responsable, privacidad de datos y protección absoluta de la propiedad intelectual de la empresa.
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Pilar 03</span>
+                <div class="text-3xl font-black text-blue-700 mt-4 mb-2">03</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Gobernanza & Métricas</h3>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Tableros ejecutivos con horas ahorradas, uso activo y privacidad total. Garantía de protección de datos corporativos de Grupo Modelo.
                 </p>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Pilar: Seguridad Empresarial
-              </div>
-            </div>
-
-            <div class="anim-reveal reveal-6 executive-card p-6 flex flex-col justify-between min-h-[280px]">
-              <div>
-                <div class="text-2xl font-black text-blue-700 mb-2">04</div>
-                <h3 class="text-lg font-bold text-slate-900 mb-2">Medición de Adopción</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Monitoreo continuo de frecuencia de uso, horas ahorradas y valor generado por cada departamento activo.
-                </p>
-              </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Pilar: Dashboards de ROI
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Resultado: ROI y Visibilidad para Dicky Sá
               </div>
             </div>
           </div>
@@ -646,95 +578,86 @@
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-6xl">
-          <div class="anim-reveal reveal-2 mb-4">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-              Ruta de Habilitación Gradual 2026 - 2027
+        <div class="flex-1 flex flex-col justify-center max-w-[1360px] mx-auto w-full my-auto">
+          <div class="anim-reveal reveal-2 mb-6">
+            <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-slate-900 tracking-tight leading-[1.12] mb-3">
+              Ruta de Adopción por Etapas
             </h2>
-            <p class="text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed">
-              Tres fases estructuradas para validar impacto en el corto plazo y escalar con certeza operativa.
+            <p class="text-base lg:text-lg text-slate-600 max-w-3xl leading-relaxed">
+              De la validación inicial con líderes a la autonomía organizacional en 2027.
             </p>
           </div>
 
           <!-- 3 Fases en Grid 3 Columnas Proporcionales -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-3">
-            <div class="anim-reveal reveal-3 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[290px]">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7 pt-4">
+            <div class="anim-reveal reveal-3 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[310px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Fase 1 &middot; Q1 2026</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Inmediato</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Fundación & Piloto</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Fase 1 &middot; Q1 2026</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-4 mb-3">Piloto de Liderazgo</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Activación del Piloto de Liderazgo (~100 licencias trial).</span>
+                    <span>100 líderes activos en People & Culture.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Integración técnica transparente con Azure AD y M365.</span>
+                    <span>Integración técnica Azure AD (SSO) con M365.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Definición de casos de uso prioritarios en People & Culture.</span>
+                    <span>Lanzamiento de los 3 primeros casos de uso.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Hito: Validación de Productividad
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Hito: Validación de Productividad en Directivos
               </div>
             </div>
 
-            <div class="anim-reveal reveal-4 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[290px]">
+            <div class="anim-reveal reveal-4 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[310px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Fase 2 &middot; Q2 - Q3 2026</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700">Expansión</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Casos de Negocio</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Fase 2 &middot; Q2 - Q3 2026</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-4 mb-3">Expansión a Equipos</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Ampliación gradual a áreas funcionales críticas.</span>
+                    <span>Activación de la Red de Campeones internos.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Activación formal de la Red de Campeones internos.</span>
+                    <span>Habilitación práctica en áreas funcionales.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Medición formal de horas ahorradas y casos de éxito.</span>
+                    <span>Medición continua de horas semanales ahorradas.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Hito: Retorno de Inversión Medible
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Hito: Retorno de Inversión y Casos Comprobados
               </div>
             </div>
 
-            <div class="anim-reveal reveal-5 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[290px]">
+            <div class="anim-reveal reveal-5 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[310px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Fase 3 &middot; Q4 2026 - 2027</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700">Escala</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Autosuficiencia</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Fase 3 &middot; Hacia 2027</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-4 mb-3">Autonomía & Escala</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Despliegue masivo en la organización con gobierno maduro.</span>
+                    <span>Despliegue generalizado y autosuficiencia interna.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Autonomía total del equipo interno de People & Culture.</span>
+                    <span>Gobernanza madura entre P&C y TI Central.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Evolución continua hacia agentes autónomos avanzados.</span>
+                    <span>Evolución a agentes de automatización avanzada.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
                 Hito: Cultura Digital Consolidada
               </div>
             </div>
@@ -760,48 +683,48 @@
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-6xl">
-          <div class="anim-reveal reveal-2 mb-4">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-              Casos de Éxito Empresarial con Xertica.ai
+        <div class="flex-1 flex flex-col justify-center max-w-[1360px] mx-auto w-full my-auto">
+          <div class="anim-reveal reveal-2 mb-6">
+            <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-slate-900 tracking-tight leading-[1.12] mb-3">
+              Impacto Comprobado en Grandes Empresas
             </h2>
-            <p class="text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed">
-              Respaldados por transformaciones masivas de adopción de IA y nube en los grupos empresariales líderes de México.
+            <p class="text-base lg:text-lg text-slate-600 max-w-3xl leading-relaxed">
+              Resultados reales de adopción de IA en las operaciones más grandes del país.
             </p>
           </div>
 
-          <!-- Métricas de Alto Nivel -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
-            <div class="anim-reveal reveal-3 executive-card p-5 text-center flex flex-col justify-center min-h-[130px]">
-              <div class="text-3xl lg:text-4xl font-black text-blue-700 mb-1">+85%</div>
-              <div class="text-sm font-bold text-slate-900 mb-0.5">Tasa de Adopción Sostenida</div>
+          <!-- Métricas Grandes de Impacto -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="anim-reveal reveal-3 executive-card p-6 text-center flex flex-col justify-center min-h-[140px]">
+              <div class="text-4xl lg:text-5xl font-black text-blue-700 mb-1 tracking-tight">+85%</div>
+              <div class="text-base font-bold text-slate-900 mb-0.5">Adopción Sostenida</div>
               <div class="text-xs text-slate-500">Liverpool & Coppel a los 90 días</div>
             </div>
 
-            <div class="anim-reveal reveal-4 executive-card p-5 text-center flex flex-col justify-center min-h-[130px]">
-              <div class="text-3xl lg:text-4xl font-black text-blue-700 mb-1">4.2 hrs</div>
-              <div class="text-sm font-bold text-slate-900 mb-0.5">Ahorro Promedio Semanal</div>
+            <div class="anim-reveal reveal-4 executive-card p-6 text-center flex flex-col justify-center min-h-[140px]">
+              <div class="text-4xl lg:text-5xl font-black text-blue-700 mb-1 tracking-tight">4.2 hrs</div>
+              <div class="text-base font-bold text-slate-900 mb-0.5">Ahorro Semanal</div>
               <div class="text-xs text-slate-500">Por colaborador capacitado en IA</div>
             </div>
 
-            <div class="anim-reveal reveal-5 executive-card p-5 text-center flex flex-col justify-center min-h-[130px]">
-              <div class="text-3xl lg:text-4xl font-black text-blue-700 mb-1">100%</div>
-              <div class="text-sm font-bold text-slate-900 mb-0.5">Convivencia Transparente</div>
-              <div class="text-xs text-slate-500">Integración sin fricción con M365 y Azure AD</div>
+            <div class="anim-reveal reveal-5 executive-card p-6 text-center flex flex-col justify-center min-h-[140px]">
+              <div class="text-4xl lg:text-5xl font-black text-blue-700 mb-1 tracking-tight">100%</div>
+              <div class="text-base font-bold text-slate-900 mb-0.5">Convivencia M365</div>
+              <div class="text-xs text-slate-500">Cero impacto en infraestructura de TI</div>
             </div>
           </div>
 
-          <!-- Casos de Referencia Directos -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="anim-reveal reveal-5 executive-card p-6 flex flex-col justify-between min-h-[190px]">
+          <!-- 2 Casos de Referencia -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="anim-reveal reveal-5 executive-card p-7 lg:p-8 flex flex-col justify-between min-h-[200px]">
               <div>
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-lg font-bold text-slate-900">Liverpool</span>
-                  <span class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Retail Líder</span>
+                  <span class="text-xl font-bold text-slate-900">Liverpool</span>
+                  <span class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/80">Retail Líder</span>
                 </div>
-                <div class="text-sm font-semibold text-slate-800 mb-1">Transformación Cultural & Eficiencia en Operaciones</div>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Programa de adopción para más de 15,000 colaboradores. Implementación de células de campeones y medición de impacto en flujos comerciales.
+                <h4 class="text-base font-bold text-slate-800 mb-2">Transformación Cultural en Operaciones</h4>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Adopción masiva en +15,000 colaboradores con redes de campeones y optimización de flujos comerciales.
                 </p>
               </div>
               <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
@@ -809,15 +732,15 @@
               </div>
             </div>
 
-            <div class="anim-reveal reveal-6 executive-card p-6 flex flex-col justify-between min-h-[190px]">
+            <div class="anim-reveal reveal-6 executive-card p-7 lg:p-8 flex flex-col justify-between min-h-[200px]">
               <div>
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-lg font-bold text-slate-900">Coppel</span>
-                  <span class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Omnicanal & Banca</span>
+                  <span class="text-xl font-bold text-slate-900">Coppel</span>
+                  <span class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/80">Omnicanal & Banca</span>
                 </div>
-                <div class="text-sm font-semibold text-slate-800 mb-1">Habilitación Masiva & Gobernanza de Datos</div>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Despliegue integral con foco en privacidad, gestión del cambio y programas de capacitación práctica 70/20/10 para equipos operativos y de soporte.
+                <h4 class="text-base font-bold text-slate-800 mb-2">Gobernanza y Privacidad Estricta</h4>
+                <p class="text-sm lg:text-base text-slate-600 leading-relaxed">
+                  Habilitación 70/20/10 para equipos operativos y soporte, con riguroso cumplimiento de seguridad y gobierno de datos.
                 </p>
               </div>
               <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
@@ -846,96 +769,90 @@
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-6xl">
-          <div class="anim-reveal reveal-2 mb-4">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-              Cómo Podemos Empezar Ya: Enfoque 300
+        <div class="flex-1 flex flex-col justify-center max-w-[1360px] mx-auto w-full my-auto">
+          <div class="anim-reveal reveal-2 mb-6">
+            <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-slate-900 tracking-tight leading-[1.12] mb-3">
+              Cómo Empezar Ya: Enfoque 300
             </h2>
-            <p class="text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed">
-              Oferta comercial de entrada co-financiada con fondos del Google Cloud Enterprise Transformation Fund (GET).
+            <p class="text-base lg:text-lg text-slate-600 max-w-3xl leading-relaxed">
+              Propuesta de arranque de alto impacto co-financiada por Google Cloud.
             </p>
           </div>
 
-          <!-- 3 Tarjetas en Grid 3 Columnas Proporcionales -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-3">
-            <div class="anim-reveal reveal-3 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[290px]">
+          <!-- 3 Tarjetas Grandes, Poderosas y Comerciales -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7 pt-4">
+            <div class="anim-reveal reveal-3 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[310px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Bloque 01</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Licenciamiento</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">300 Licencias Gemini Enterprise</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Habilitación Inmediata</span>
+                <div class="text-3xl font-black text-blue-700 mt-4 mb-2">300</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Licencias Gemini Enterprise</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>300 asientos activos para la capa de liderazgo y equipos clave.</span>
+                    <span>Asientos activos para líderes y equipos clave de People & Culture.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Acceso a Agent Designer, Skills y Projects sin código.</span>
+                    <span>Acceso a creación de agentes sin código (Agent Designer).</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Conexión segura a fuentes corporativas sin modificar M365.</span>
+                    <span>Conexión segura a datos corporativos sin tocar Microsoft 365.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Población: Líderes & Equipos Clave
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Población: Líderes y Equipos Clave de Modelo
               </div>
             </div>
 
-            <div class="anim-reveal reveal-4 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[290px]">
+            <div class="anim-reveal reveal-4 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[310px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Bloque 02</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Inversión</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Fondo Estratégico GET</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
-                    <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Inversión co-financiada por Google Cloud para Grupo Modelo.</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/80">Co-Financiamiento</span>
+                <div class="text-3xl font-black text-emerald-700 mt-4 mb-2">Fondo GET</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Inversión Google Cloud</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald-700 font-bold">&bull;</span>
+                    <span>Google co-financia los recursos para acelerar a Grupo Modelo.</span>
                   </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Recursos destinados a MVPs de agentes sobre procesos reales.</span>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald-700 font-bold">&bull;</span>
+                    <span>Fondos aplicados al desarrollo de MVPs de agentes sobre procesos reales.</span>
                   </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Vouchers post-venta para despliegue técnico y adopción.</span>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-emerald-700 font-bold">&bull;</span>
+                    <span>Vouchers oficiales para despliegue técnico y activación.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
                 Aporte: Capital de Innovación Google Cloud
               </div>
             </div>
 
-            <div class="anim-reveal reveal-5 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[290px]">
+            <div class="anim-reveal reveal-5 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[310px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Bloque 03</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Consultoría</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Servicio Integral Xertica.ai</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
-                    <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Acompañamiento metodológico bajo el modelo 70/20/10.</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200/80">Acompañamiento Experto</span>
+                <div class="text-3xl font-black text-indigo-700 mt-4 mb-2">90 Días</div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Servicio Integral Xertica.ai</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-indigo-700 font-bold">&bull;</span>
+                    <span>Facilitación ejecutiva intensiva bajo el marco práctico 70/20/10.</span>
                   </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Construcción de los primeros agentes de alto impacto en P&C.</span>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-indigo-700 font-bold">&bull;</span>
+                    <span>Construcción de los 3 primeros agentes de alto impacto en P&C.</span>
                   </li>
-                  <li class="flex items-start gap-2">
-                    <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Medición continua de retorno y entrega de métricas ejecutivas.</span>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-indigo-700 font-bold">&bull;</span>
+                    <span>Medición y entrega de métricas ejecutivas de ROI para Dicky Sá.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Resultado: Casos de Éxito en 90 Días
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Garantía: Casos de Éxito y Retorno en 90 Días
               </div>
             </div>
           </div>
@@ -960,96 +877,87 @@
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-6xl">
-          <div class="anim-reveal reveal-2 mb-4">
-            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-              Ruta de Ejecución Inmediata en 3 Semanas
+        <div class="flex-1 flex flex-col justify-center max-w-[1360px] mx-auto w-full my-auto">
+          <div class="anim-reveal reveal-2 mb-6">
+            <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-slate-900 tracking-tight leading-[1.12] mb-3">
+              Plan de Arranque en 3 Semanas
             </h2>
-            <p class="text-base lg:text-lg text-slate-600 max-w-4xl leading-relaxed">
-              Plan de acción ágil y concreto para formalizar el arranque de la estrategia.
+            <p class="text-base lg:text-lg text-slate-600 max-w-3xl leading-relaxed">
+              Ruta clara y concreta para formalizar el inicio del proyecto de inmediato.
             </p>
           </div>
 
           <!-- 3 Semanas en Grid 3 Columnas Proporcionales -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-3">
-            <div class="anim-reveal reveal-3 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[280px]">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7 pt-4">
+            <div class="anim-reveal reveal-3 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Semana 01</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Alineación</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Alineación Ejecutiva</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Semana 01</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-4 mb-3">Alineación Ejecutiva</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
                     <span>Presentación del roadmap a Dicky Sá y equipo directivo.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Selección de la célula inicial de líderes participantes.</span>
+                    <span>Selección de los primeros líderes participantes del piloto.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Solicitud formal de los fondos co-financiados GET.</span>
+                    <span>Solicitud formal de fondos co-financiados GET a Google.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Entregable: Carta de Inicio y Alcance
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Entregable: Carta de Inicio y Alcance Aprobado
               </div>
             </div>
 
-            <div class="anim-reveal reveal-4 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[280px]">
+            <div class="anim-reveal reveal-4 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Semana 02</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700">Técnica</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Alineación Técnica TI</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Semana 02</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-4 mb-3">Alineación Técnica TI</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
                     <span>Sesión técnica con TI Central de Grupo Modelo.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Validación de autenticación Azure AD (Single Sign-On).</span>
+                    <span>Configuración de Single Sign-On (Azure AD) sin fricción.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Confirmación de cero impacto sobre Microsoft 365.</span>
+                    <span>Validación de política de cero impacto sobre Microsoft 365.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Entregable: Visto Bueno de Arquitectura
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Entregable: Visto Bueno de TI Central de Modelo
               </div>
             </div>
 
-            <div class="anim-reveal reveal-5 executive-card p-6 lg:p-7 flex flex-col justify-between min-h-[280px]">
+            <div class="anim-reveal reveal-5 executive-card p-8 lg:p-9 flex flex-col justify-between min-h-[300px]">
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700 font-mono">Semana 03</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800">Kickoff</span>
-                </div>
-                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Kickoff & Casos Iniciales</h3>
-                <ul class="text-sm lg:text-[15px] text-slate-600 space-y-2 mb-4">
-                  <li class="flex items-start gap-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200/80">Semana 03</span>
+                <h3 class="text-xl font-bold text-slate-900 mt-4 mb-3">Kickoff & Casos Iniciales</h3>
+                <ul class="text-sm lg:text-base text-slate-600 space-y-2.5 mb-4">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
                     <span>Taller de inducción práctica con los líderes seleccionados.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Identificación de los 3 casos de uso iniciales en P&C.</span>
+                    <span>Priorización y arranque de los 3 casos iniciales en P&C.</span>
                   </li>
-                  <li class="flex items-start gap-2">
+                  <li class="flex items-start gap-2.5">
                     <span class="text-blue-700 font-bold">&bull;</span>
-                    <span>Activación de tableros de adopción y horas ahorradas.</span>
+                    <span>Activación del monitoreo de adopción y horas ahorradas.</span>
                   </li>
                 </ul>
               </div>
-              <div class="text-xs font-semibold text-slate-500 pt-3 border-t border-slate-100">
-                Entregable: Arranque Operativo del Piloto
+              <div class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-100">
+                Entregable: Piloto Oficial en Marcha y Monitoreo Activo
               </div>
             </div>
           </div>
@@ -1063,6 +971,7 @@
           </button>
         </div>
       </section>
+
     </div>
   </main>
 
@@ -1074,33 +983,33 @@
   <!-- FOOTER INFERIOR DOCK FLOTANTE CON VIDRIO ESMERILADO (64px) -->
   <footer class="w-full h-16 border-t border-slate-200/80 px-8 lg:px-14 flex items-center justify-center bg-[#FAF9F5]/95 backdrop-blur-md z-50 text-xs shrink-0">
     <div class="flex items-center space-x-2 p-1.5 rounded-full bg-slate-200/50 border border-slate-200/80 backdrop-blur-lg">
-      <button onclick="goToSlide(1)" id="dock-pill-1" class="dock-pill active px-3.5 py-2 rounded-full bg-white text-blue-700 font-bold shadow-sm border border-blue-200/80 transition-all flex items-center gap-2 text-xs lg:text-sm">
+      <button onclick="goToSlide(1)" id="dock-pill-1" class="dock-pill active px-4 py-2 rounded-full bg-white text-blue-700 font-bold shadow-sm border border-blue-200/80 transition-all flex items-center gap-2 text-xs lg:text-sm">
         <span class="dock-dot w-2 h-2 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(29,78,216,0.6)]"></span>
         <span>01 Portada</span>
       </button>
-      <button onclick="goToSlide(2)" id="dock-pill-2" class="dock-pill px-3.5 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+      <button onclick="goToSlide(2)" id="dock-pill-2" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
         <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
         <span>02 Diagnóstico</span>
       </button>
-      <button onclick="goToSlide(3)" id="dock-pill-3" class="dock-pill px-3.5 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+      <button onclick="goToSlide(3)" id="dock-pill-3" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
         <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
-        <span>03 Valor Xertica</span>
+        <span>03 Propuesta</span>
       </button>
-      <button onclick="goToSlide(4)" id="dock-pill-4" class="dock-pill px-3.5 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+      <button onclick="goToSlide(4)" id="dock-pill-4" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
         <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
         <span>04 Roadmap</span>
       </button>
-      <button onclick="goToSlide(5)" id="dock-pill-5" class="dock-pill px-3.5 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+      <button onclick="goToSlide(5)" id="dock-pill-5" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
         <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
         <span>05 Impacto</span>
       </button>
-      <button onclick="goToSlide(6)" id="dock-pill-6" class="dock-pill px-3.5 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+      <button onclick="goToSlide(6)" id="dock-pill-6" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
         <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
-        <span>06 Oferta GET</span>
+        <span>06 Oferta 300</span>
       </button>
-      <button onclick="goToSlide(7)" id="dock-pill-7" class="dock-pill px-3.5 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+      <button onclick="goToSlide(7)" id="dock-pill-7" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
         <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
-        <span>07 Próximos Pasos</span>
+        <span>07 Arranque</span>
       </button>
     </div>
   </footer>
@@ -1129,63 +1038,42 @@
       }
 
       if (instant) {
-        for (let i = 1; i <= totalSlides; i++) {
-          const s = document.getElementById('slide-screen-' + i);
-          if (s) {
-            s.className = 'slide-screen' + (i === currentSlide ? ' active' : '');
-          }
+        document.querySelectorAll('.slide-screen').forEach(el => {
+          el.className = 'slide-screen';
+        });
+        if (nextSlideEl) {
+          nextSlideEl.className = 'slide-screen active';
         }
+        isTransitioning = false;
       } else {
         isTransitioning = true;
 
-        // Resetear otros slides inactivos
-        for (let i = 1; i <= totalSlides; i++) {
-          if (i !== prevSlide && i !== currentSlide) {
-            const s = document.getElementById('slide-screen-' + i);
-            if (s) s.className = 'slide-screen';
-          }
-        }
-
-        // Animar salida del slide previo
         if (prevSlideEl) {
-          prevSlideEl.className = 'slide-screen ' + (isForward ? 'exit-to-left' : 'exit-to-right');
+          prevSlideEl.className = isForward ? 'slide-screen exit-to-left' : 'slide-screen exit-to-right';
         }
 
-        // Animar entrada del nuevo slide con reflow sincronizado
         if (nextSlideEl) {
-          nextSlideEl.className = 'slide-screen ' + (isForward ? 'enter-from-right' : 'enter-from-left');
-          void nextSlideEl.offsetWidth; // Sincronización de layout
-
-          requestAnimationFrame(() => {
-            nextSlideEl.className = 'slide-screen active';
-          });
+          nextSlideEl.className = isForward ? 'slide-screen enter-from-right' : 'slide-screen enter-from-left';
+          void nextSlideEl.offsetWidth; // Forzar reflow limpio
+          nextSlideEl.className = 'slide-screen active';
         }
 
-        // Limpieza de clases al terminar la transición
         transitionTimer = setTimeout(() => {
-          if (prevSlideEl && prevSlideEl !== nextSlideEl) {
-            prevSlideEl.className = 'slide-screen';
-          }
+          document.querySelectorAll('.slide-screen').forEach(el => {
+            if (el.id !== 'slide-screen-' + currentSlide) {
+              el.className = 'slide-screen';
+            }
+          });
           isTransitioning = false;
-        }, 300);
+        }, 380);
       }
 
-      // Evitar scroll nativo del navegador
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-      const container = document.getElementById('viewport-container');
-      if (container) container.scrollTop = 0;
-
-      // Animación en indicador numérico
+      // Actualizar contador
       const indicator = document.getElementById('slide-indicator');
       if (indicator) {
         indicator.innerText = 
           (currentSlide < 10 ? '0' + currentSlide : currentSlide) + ' / ' + 
           (totalSlides < 10 ? '0' + totalSlides : totalSlides);
-        indicator.classList.remove('counter-bump');
-        void indicator.offsetWidth;
-        indicator.classList.add('counter-bump');
       }
 
       // Barra de progreso
@@ -1212,7 +1100,7 @@
         }
       }
 
-      // Actualizar hash de URL sin scroll
+      // Actualizar hash de URL
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', '#slide-' + currentSlide);
       }
@@ -1242,7 +1130,7 @@
       }
     }
 
-    // Navegación por teclado fluida (Keynote / Presenter Remote)
+    // Teclado
     document.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === 'Enter') {
         e.preventDefault();
@@ -1258,12 +1146,12 @@
         goToSlide(totalSlides);
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullScreen();
-      } else if (e.key >= '1' && e.key <= '6') {
+      } else if (e.key >= '1' && e.key <= '7') {
         goToSlide(parseInt(e.key));
       }
     });
 
-    // Soporte para gestos táctiles (Touch swipe en tablets/móvil)
+    // Touch Swipe
     let touchStartX = 0;
     let touchEndX = 0;
     document.addEventListener('touchstart', (e) => {
@@ -1278,36 +1166,13 @@
       }
     }, { passive: true });
 
-    // Spotlight sutil sobre tarjetas .executive-card (sin inclinación ni distorsión)
-    document.querySelectorAll('.executive-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    // Carga inicial y navegación basada en hash de URL
-    document.body.classList.add('is-initial');
+    // Carga inicial
     window.addEventListener('DOMContentLoaded', () => {
       const match = window.location.hash.match(/slide-(\d+)/);
       if (match && match[1]) {
         goToSlide(parseInt(match[1]), true);
       } else {
         goToSlide(1, true);
-      }
-      setTimeout(() => {
-        document.body.classList.remove('is-initial');
-      }, 60);
-    });
-
-    window.addEventListener('hashchange', () => {
-      const match = window.location.hash.match(/slide-(\d+)/);
-      if (match && match[1]) {
-        const target = parseInt(match[1]);
-        if (target !== currentSlide) {
-          goToSlide(target);
-        }
       }
     });
   </script>
