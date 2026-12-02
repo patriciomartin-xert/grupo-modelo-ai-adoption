@@ -1,0 +1,13 @@
+# Large video recordings
+*.mp4
+*.mov
+*.avi
+
+# Vercel & build artifacts
+.vercel
+*.log
+
+# OS generated
+.DS_Store
+Thumbs.db
+desktop.ini

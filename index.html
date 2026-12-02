@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo Modelo · Adopción de IA | Xertica.ai</title>
+  
+  <!-- Tipografía Suiza Xertica: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            xertica: {
+              marfil: '#FAF9F5',
+              surface: '#FFFFFF',
+              negro: '#0B0F19',
+              slate: '#1E293B',
+              muted: '#64748B',
+              border: '#E2E8F0',
+              azul: '#1D4ED8',
+              azulBright: '#2563EB',
+              azulLight: '#EFF6FF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --x-marfil: #FAF9F5;
+      --x-negro: #0B0F19;
+      --x-azul: #1D4ED8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      background-color: var(--x-marfil);
+      color: var(--x-negro);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* VIEWPORT Y STAGE CINEMATOGRÁFICO 3D (Apple Keynote Luxury Physics) */
+    #viewport-container {
+      width: 100vw;
+      height: calc(100vh - 128px);
+      overflow: hidden;
+      position: relative;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+
+    #slider-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    /* DESTELLO CINEMATOGRÁFICO DE TRANSICIÓN (Luxury Light Sweep) */
+    #luxury-light-sweep {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    #luxury-light-sweep.sweeping {
+      animation: lightSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes lightSweep {
+      0% {
+        opacity: 0;
+        transform: translateX(-100%) skewX(-18deg);
+      }
+      30% {
+        opacity: 0.65;
+      }
+      65% {
+        opacity: 0.65;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(200%) skewX(-18deg);
+      }
+    }
+
+    .sweep-beam {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(37, 99, 235, 0.05) 25%, 
+        rgba(255, 255, 255, 0.5) 50%, 
+        rgba(59, 130, 246, 0.08) 75%, 
+        transparent 100%
+      );
+      filter: blur(12px);
+    }
+
+    .slide-screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem 3.5rem;
+      background-color: transparent;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.55s;
+    }
+
+    @media (min-width: 1600px) {
+      .slide-screen {
+        padding: 2rem 5.5rem;
+      }
+    }
+
+    /* ESTADO ACTIVO: Plano central nítido */
+    .slide-screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+      filter: blur(0px);
+      z-index: 10;
+    }
+
+    /* TRANSICIÓN DE SALIDA CINEMÁTICA HACIA LA IZQUIERDA (Siguiente Slide) */
+    .slide-screen.exit-to-left {
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transform: translate3d(-65px, 0, -80px) rotateY(-4.5deg) scale(0.96);
+      filter: blur(4px);
+      z-index: 5;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* TRANSICIÓN DE SALIDA CINEMÁTICA HACIA LA DERECHA (Slide Anterior) */
+    .slide-screen.exit-to-right {
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transform: translate3d(65px, 0, -80px) rotateY(4.5deg) scale(0.96);
+      filter: blur(4px);
+      z-index: 5;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ENTRADA CINEMÁTICA DESDE LA DERECHA (Siguiente Slide) */
+    .slide-screen.enter-from-right {
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transform: translate3d(65px, 0, 80px) rotateY(4.5deg) scale(1.02);
+      filter: blur(5px);
+      z-index: 10;
+      transition: none !important;
+    }
+
+    /* ENTRADA CINEMÁTICA DESDE LA IZQUIERDA (Slide Anterior) */
+    .slide-screen.enter-from-left {
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transform: translate3d(-65px, 0, 80px) rotateY(-4.5deg) scale(1.02);
+      filter: blur(5px);
+      z-index: 10;
+      transition: none !important;
+    }
+
+    /* Al salir, los elementos internos se mantienen estables mientras la diapositiva se desvanece */
+    .slide-screen.exit-to-left .anim-reveal,
+    .slide-screen.exit-to-right .anim-reveal {
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+      filter: none !important;
+      transition: none !important;
+    }
+
+    /* REVELACIONES ESCALONADAS LÍQUIDAS CON PROFUNDIDAD Y DESENFOQUE ÓPTICO */
+    .anim-reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      filter: blur(3px);
+      transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    .slide-screen.active .reveal-1 { transition-delay: 0.04s; opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .slide-screen.active .reveal-2 { transition-delay: 0.09s; opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .slide-screen.active .reveal-3 { transition-delay: 0.15s; opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .slide-screen.active .reveal-4 { transition-delay: 0.20s; opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .slide-screen.active .reveal-5 { transition-delay: 0.25s; opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .slide-screen.active .reveal-6 { transition-delay: 0.30s; opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+    /* TARJETAS GLASS / CERAMIC EXECUTIVE CON 3D TILT Y SPOTLIGHT */
+    .executive-card {
+      position: relative;
+      background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(37, 99, 235, 0.045), transparent 50%), rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 18px;
+      box-shadow: 0 2px 4px rgba(11, 15, 25, 0.02), 0 8px 24px -4px rgba(11, 15, 25, 0.04);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  border-color 0.25s ease;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .executive-card:hover {
+      border-color: rgba(37, 99, 235, 0.45);
+      box-shadow: 0 24px 40px -10px rgba(11, 15, 25, 0.1), 
+                  0 8px 20px -4px rgba(29, 78, 216, 0.09);
+    }
+
+    .executive-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.9), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .executive-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ORBES AMBIENTALES DINÁMICOS */
+    .ambient-orb {
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+      will-change: transform;
+    }
+
+    /* SOPORTE PREFERS-REDUCED-MOTION (Accesibilidad) */
+    @media (prefers-reduced-motion: reduce) {
+      .slide-screen,
+      .slide-screen.exit-to-left,
+      .slide-screen.exit-to-right,
+      .slide-screen.enter-from-right,
+      .slide-screen.enter-from-left {
+        transform: none !important;
+        filter: none !important;
+        transition: opacity 0.2s ease !important;
+      }
+      .anim-reveal {
+        transform: none !important;
+        filter: none !important;
+        transition: opacity 0.2s ease !important;
+      }
+      #luxury-light-sweep {
+        display: none !important;
+      }
+      .executive-card:hover {
+        transform: none !important;
+      }
+    }
+
+    /* MÉTRICAS NUMÉRICAS CON ANIMACIÓN POP */
+    @keyframes metricPulse {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      60% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .metric-val {
+      display: inline-block;
+      transform-origin: left center;
+    }
+    .slide-screen.active .metric-val {
+      animation: metricPulse 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* BUMP EN CONTADOR DE DIAPOSITIVA */
+    @keyframes counterBump {
+      0% { transform: scale(0.92); }
+      50% { transform: scale(1.08); color: #1D4ED8; }
+      100% { transform: scale(1); }
+    }
+    .counter-bump {
+      animation: counterBump 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* PROGRESS BAR ULTRA CLEAN */
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #1D4ED8 0%, #2563EB 50%, #60A5FA 100%);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* DOCK PILLS INFERIORES */
+    .dock-btn {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dock-btn:hover {
+      transform: translateY(-1px);
+    }
+    .dock-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* BADGES MINIMALISTAS SUIZOS */
+    .swiss-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: rgba(239, 246, 255, 0.9);
+      border: 1px solid rgba(191, 219, 254, 0.85);
+      color: #1D4ED8;
+    }
+  </style>
+</head>
+<body class="select-none flex flex-col justify-between relative bg-[#FAF9F5]">
+
+  <!-- AMBIENT GLOW MESH ELEGANTE Y SUTIL -->
+  <div id="ambient-orb-1" class="ambient-orb fixed top-[-10%] right-[-5%] w-[720px] h-[720px] rounded-full pointer-events-none opacity-35 blur-[130px] bg-gradient-to-br from-blue-500/20 to-indigo-400/10 z-0"></div>
+  <div id="ambient-orb-2" class="ambient-orb fixed bottom-[-10%] left-[-5%] w-[680px] h-[680px] rounded-full pointer-events-none opacity-25 blur-[130px] bg-gradient-to-tr from-sky-400/15 to-blue-600/10 z-0"></div>
+
+  <!-- TOP HEADER EJECUTIVO (64px) -->
+  <header class="w-full h-16 border-b border-slate-200/80 px-8 lg:px-14 flex items-center justify-between bg-[#FAF9F5]/90 backdrop-blur-md z-50 shrink-0">
+    <div class="flex items-center space-x-4">
+      <img src="assets/Logo Xertica.ai - Black.png" alt="Xertica.ai" class="h-6 lg:h-7 object-contain" onerror="this.onerror=null; this.src='assets/simbolo-xertica.png';">
+      <span class="text-slate-300 text-base font-light">/</span>
+      <span class="text-base font-bold tracking-tight text-slate-900">Grupo Modelo</span>
+      <span class="text-xs lg:text-sm text-slate-500 font-medium hidden sm:inline">&middot; People & Culture</span>
+    </div>
+
+    <!-- Controles de Diapositiva -->
+    <div class="flex items-center space-x-3">
+      <div class="text-xs lg:text-sm text-slate-800 font-bold font-mono bg-white px-3.5 py-1.5 rounded-lg border border-slate-200/90 shadow-sm" id="slide-indicator">
+        01 / 06
+      </div>
+
+      <div class="flex items-center space-x-1 border border-slate-200/90 rounded-lg p-1 bg-white shadow-sm">
+        <button onclick="prevSlide()" title="Anterior (←)" class="dock-btn p-1.5 hover:bg-slate-100 rounded text-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button onclick="nextSlide()" title="Siguiente (→ / Espacio)" class="dock-btn p-1.5 hover:bg-slate-100 rounded text-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+
+      <button onclick="toggleFullScreen()" title="Pantalla Completa (F)" class="dock-btn p-2 text-slate-700 hover:bg-slate-100 rounded-lg border border-slate-200/90 bg-white shadow-sm transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- VIEWPORT DEL SLIDER CINEMATOGRÁFICO -->
+  <main class="w-full overflow-hidden relative" id="viewport-container">
+    <!-- DESTELLO CINEMATOGRÁFICO DE TRANSICIÓN (Luxury Light Sweep) -->
+    <div id="luxury-light-sweep" class="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+      <div class="sweep-beam"></div>
+    </div>
+
+    <div id="slider-track">
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 01: PORTADA EJECUTIVA                              -->
+      <!-- ======================================================== -->
+      <section class="slide-screen active" id="slide-screen-1">
+        <div class="anim-reveal reveal-1 flex items-center justify-between shrink-0">
+          <div class="swiss-badge">
+            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+            Alineación Estratégica &middot; Grupo Modelo
+          </div>
+          <span class="text-xs lg:text-sm font-mono text-slate-500 font-medium">Dicky Sá &middot; VP People & Culture</span>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center max-w-6xl my-auto">
+          <div class="anim-reveal reveal-2 mb-3">
+            <span class="text-xs lg:text-sm font-bold uppercase tracking-wider text-blue-700 bg-blue-50/90 px-3.5 py-1.5 rounded-md border border-blue-200">
+              AI Adoption Platform &middot; Change Management (CHM)
+            </span>
+          </div>
+
+          <h1 class="anim-reveal reveal-2 text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight text-slate-900 leading-[1.12] mb-4">
+            Estrategia de Adopción de IA en Grupo Modelo
+          </h1>
+
+          <p class="anim-reveal reveal-3 text-lg lg:text-xl text-slate-600 font-normal leading-relaxed mb-8 max-w-5xl">
+            Transformación de mentalidad organizacional, gobernanza corporativa y convivencia pacífica con Microsoft 365, apalancando la experiencia probada de Liverpool y Coppel.
+          </p>
+
+          <!-- 3 Puntos Clave Grandes y Claros -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-slate-200/80">
+            <div class="anim-reveal reveal-4 executive-card p-5 group">
+              <div class="text-2xl lg:text-3xl font-black text-blue-700 mb-1.5 group-hover:translate-x-1 transition-transform">01</div>
+              <div class="text-base lg:text-lg font-bold text-slate-900 mb-1.5">Cambio de Mindset</div>
+              <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
+                Tratamos la IA como un cambio en las personas, no en licencias. Integrado formalmente al track oficial de desarrollo bajo el modelo <strong>70/20/10</strong>.
+              </p>
+            </div>
+
+            <div class="anim-reveal reveal-5 executive-card p-5 group">
+              <div class="text-2xl lg:text-3xl font-black text-blue-700 mb-1.5 group-hover:translate-x-1 transition-transform">02</div>
+              <div class="text-base lg:text-lg font-bold text-slate-900 mb-1.5">Convivencia M365</div>
+              <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
+                Cero riesgo técnico. Outlook y directorios intactos mediante Single Sign-On corporativo (Azure AD) sin migraciones forzadas para TI Central.
+              </p>
+            </div>
+
+            <div class="anim-reveal reveal-6 executive-card p-5 group">
+              <div class="text-2xl lg:text-3xl font-black text-blue-700 mb-1.5 group-hover:translate-x-1 transition-transform">03</div>
+              <div class="text-base lg:text-lg font-bold text-slate-900 mb-1.5">Roadmap Gradual</div>
+              <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed">
+                Piloto inicial en líderes de People (~100 licencias trial) para validar resultados tangibles antes de comprometer escala comercial hacia 2027.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="anim-reveal reveal-6 flex items-center justify-between text-xs lg:text-sm text-slate-400 pt-2 border-t border-slate-200/80 shrink-0">
+          <span>Navega con flechas &larr; &rarr; o barra espaciadora</span>
+          <button onclick="nextSlide()" class="dock-btn text-blue-700 font-bold hover:text-blue-900 flex items-center gap-1.5 text-sm lg:text-base group">
+            <span>Ver Diagnóstico & Prioridades</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 02: DIAGNÓSTICO & PRIORIDADES                      -->
+      <!-- ======================================================== -->
+      <section class="slide-screen" id="slide-screen-2">
+        <div class="anim-reveal reveal-1 flex items-center justify-between shrink-0">
+          <div class="swiss-badge">
+            01. Diagnóstico & Contexto
+          </div>
+          <span class="text-xs lg:text-sm font-mono text-slate-500 font-medium">Requerimientos Clave &middot; Endeavor</span>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-[1400px]">
+          <div class="anim-reveal reveal-2 mb-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 mb-1">
+              Las 4 Prioridades de People & Culture
+            </h2>
+            <p class="text-sm lg:text-base text-slate-600 max-w-4xl leading-relaxed">
+              Alineación directa con los requerimientos compartidos por Dicky Sá tras el panel de Endeavor.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
+            
+            <!-- PRIORIDAD 1 -->
+            <div class="anim-reveal reveal-3 executive-card p-5 lg:p-6 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                  Prioridad 01
+                </div>
+                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Convivencia Híbrida frente al Reto del "Big Bang"</h3>
+                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed mb-3">
+                  Grupo Modelo opera sobre Microsoft 365 y una migración completa no es viable. Se requiere un entorno donde Google y Gemini convivan pacíficamente con Outlook y Azure AD sin fricción con TI Central.
+                </p>
+              </div>
+              <div class="text-xs lg:text-sm font-semibold text-slate-700 pt-3 border-t border-slate-100 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span><strong>Enfoque Xertica:</strong> Convivencia pacífica federada vía Single Sign-On (Azure AD).</span>
+              </div>
+            </div>
+
+            <!-- PRIORIDAD 2 -->
+            <div class="anim-reveal reveal-4 executive-card p-5 lg:p-6 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                  Prioridad 02
+                </div>
+                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">La IA como Cambio Estructural de Personas</h3>
+                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed mb-3">
+                  Comprar licencias sin acompañamiento genera uso superficial o abandono. La adopción exige transformar hábitos y vincular el programa formalmente al track de desarrollo y aprendizaje de Grupo Modelo.
+                </p>
+              </div>
+              <div class="text-xs lg:text-sm font-semibold text-slate-700 pt-3 border-t border-slate-100 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span><strong>Enfoque Xertica:</strong> Change Management (CHM) integrado a la plataforma de People.</span>
+              </div>
+            </div>
+
+            <!-- PRIORIDAD 3 -->
+            <div class="anim-reveal reveal-5 executive-card p-5 lg:p-6 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                  Prioridad 03
+                </div>
+                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Gobernanza Corporativa frente al "Shadow AI"</h3>
+                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed mb-3">
+                  Los ejecutivos ya experimentan de forma aislada con herramientas públicas de IA sin directrices corporativas. Urge un marco de gobierno con políticas claras de privacidad y seguridad enterprise estricta.
+                </p>
+              </div>
+              <div class="text-xs lg:text-sm font-semibold text-slate-700 pt-3 border-t border-slate-100 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span><strong>Enfoque Xertica:</strong> Comité de gobierno de IA; los datos de Modelo nunca entrenan modelos públicos.</span>
+              </div>
+            </div>
+
+            <!-- PRIORIDAD 4 -->
+            <div class="anim-reveal reveal-6 executive-card p-5 lg:p-6 flex flex-col justify-between border-l-4 border-l-blue-600">
+              <div>
+                <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                  Prioridad 04 &middot; Modelo 70 / 20 / 10
+                </div>
+                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-2">Metodología Práctica de Adopción (70 / 20 / 10)</h3>
+                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed mb-3">
+                  Los cursos teóricos no cambian el comportamiento diario. La apropiación real ocurre en el terreno: <strong>70% práctica resolviendo tareas reales, 20% aprendizaje colaborativo con Champions y 10% formación conceptual estructurada.</strong>
+                </p>
+              </div>
+              <div class="text-xs lg:text-sm font-semibold text-slate-700 pt-3 border-t border-slate-100 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span><strong>Enfoque Xertica:</strong> Formación de Champions internos para autonomía de las áreas.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="anim-reveal reveal-6 flex items-center justify-between text-xs lg:text-sm text-slate-400 pt-2 border-t border-slate-200/80 shrink-0">
+          <button onclick="prevSlide()" class="dock-btn hover:text-slate-900 font-bold flex items-center gap-1.5">&larr; Anterior</button>
+          <button onclick="nextSlide()" class="dock-btn text-blue-700 font-bold hover:text-blue-900 flex items-center gap-1.5 text-sm lg:text-base group">
+            <span>Propuesta de Valor</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 03: VALOR XERTICA                                  -->
+      <!-- ======================================================== -->
+      <section class="slide-screen" id="slide-screen-3">
+        <div class="anim-reveal reveal-1 flex items-center justify-between shrink-0">
+          <div class="swiss-badge">
+            02. Propuesta de Valor
+          </div>
+          <span class="text-xs lg:text-sm font-mono text-slate-500 font-medium">Capacidades Sostenibles &middot; Xertica.ai</span>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-[1400px]">
+          <div class="anim-reveal reveal-2 mb-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 mb-1">
+              El Modelo de Transformación de Xertica
+            </h2>
+            <p class="text-sm lg:text-base text-slate-600 max-w-4xl leading-relaxed">
+              La diferencia crítica entre habilitar software suelto y construir capacidades sostenibles en la organización.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            
+            <div class="anim-reveal reveal-3 executive-card p-5 flex flex-col justify-between min-h-[280px]">
+              <div>
+                <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">Pilar 01</div>
+                <h3 class="text-base lg:text-lg font-bold text-slate-900 mb-2">Gestión de Cambio Humano (CHM)</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Acompañamiento cercano con facilitadores dedicados. Sesiones prácticas orientadas a resolver flujos cotidianos de People & Culture bajo el modelo pedagógico 70/20/10.
+                </p>
+              </div>
+              <div class="text-xs lg:text-[13px] font-bold text-blue-700 pt-3 border-t border-slate-100 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span>Hábitos sostenibles</span>
+              </div>
+            </div>
+
+            <div class="anim-reveal reveal-4 executive-card p-5 flex flex-col justify-between min-h-[280px]">
+              <div>
+                <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">Pilar 02</div>
+                <h3 class="text-base lg:text-lg font-bold text-slate-900 mb-2">Track de Desarrollo Modelo</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Vinculación formal del programa de IA con las plataformas corporativas de aprendizaje y planes de carrera de Grupo Modelo, tal como se implementó en Liverpool y Coppel.
+                </p>
+              </div>
+              <div class="text-xs lg:text-[13px] font-bold text-blue-700 pt-3 border-t border-slate-100 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span>Integración curricular</span>
+              </div>
+            </div>
+
+            <div class="anim-reveal reveal-5 executive-card p-5 flex flex-col justify-between min-h-[280px]">
+              <div>
+                <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">Pilar 03</div>
+                <h3 class="text-base lg:text-lg font-bold text-slate-900 mb-2">Convivencia Híbrida con M365</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Cero impacto técnico. El correo corporativo y calendarios permanecen en Outlook. El acceso se autentica vía Single Sign-On (Azure AD) sin sobrecarga para TI Central.
+                </p>
+              </div>
+              <div class="text-xs lg:text-[13px] font-bold text-blue-700 pt-3 border-t border-slate-100 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span>Cero riesgo TI</span>
+              </div>
+            </div>
+
+            <div class="anim-reveal reveal-6 executive-card p-5 flex flex-col justify-between min-h-[280px]">
+              <div>
+                <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">Pilar 04</div>
+                <h3 class="text-base lg:text-lg font-bold text-slate-900 mb-2">Gobernanza y Privacidad Total</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Estructuración del comité de gobierno de IA y políticas DLP. Garantía absoluta de que la información de Grupo Modelo jamás se utiliza para entrenar modelos públicos.
+                </p>
+              </div>
+              <div class="text-xs lg:text-[13px] font-bold text-blue-700 pt-3 border-t border-slate-100 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                <span>Seguridad estricta</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="anim-reveal reveal-6 flex items-center justify-between text-xs lg:text-sm text-slate-400 pt-2 border-t border-slate-200/80 shrink-0">
+          <button onclick="prevSlide()" class="dock-btn hover:text-slate-900 font-bold flex items-center gap-1.5">&larr; Anterior</button>
+          <button onclick="nextSlide()" class="dock-btn text-blue-700 font-bold hover:text-blue-900 flex items-center gap-1.5 text-sm lg:text-base group">
+            <span>Roadmap Estratégico</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 04: ROADMAP ESCALONADO HACIA 2027                  -->
+      <!-- ======================================================== -->
+      <section class="slide-screen" id="slide-screen-4">
+        <div class="anim-reveal reveal-1 flex items-center justify-between shrink-0">
+          <div class="swiss-badge">
+            03. Hoja de Ruta Estratégica
+          </div>
+          <span class="text-xs lg:text-sm font-mono text-slate-500 font-medium">Escalamiento Gradual &middot; Hacia 2027</span>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-[1400px]">
+          <div class="anim-reveal reveal-2 mb-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 mb-1">
+              Ruta de Adopción Escalonada hacia 2027
+            </h2>
+            <p class="text-sm lg:text-base text-slate-600 max-w-4xl leading-relaxed">
+              Planteamiento por etapas acordado para validar resultados en líderes antes de comprometer escala comercial.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            
+            <!-- FASE 1 -->
+            <div class="anim-reveal reveal-3 executive-card p-5 lg:p-6 flex flex-col justify-between min-h-[300px] border-l-4 border-l-blue-600">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs lg:text-sm font-bold uppercase tracking-wider text-blue-700">Fase 1 &middot; Meses 1 a 4</span>
+                  <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Arranque</span>
+                </div>
+                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-1">Piloto de Liderazgo & Mindset</h3>
+                <div class="text-xs lg:text-sm font-semibold text-slate-500 mb-3">Directores y Líderes de People & Culture</div>
+                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed mb-3">
+                  <strong>Cambiar el mindset y perderle el miedo a la IA para volverla parte natural del día a día y de la rutina de trabajo.</strong> Activación de ~100 licencias trial de Google Workspace con Gemini, facilitación cercana y convivencia pacífica con Outlook.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 text-xs lg:text-sm font-semibold text-slate-700 space-y-1.5">
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span><span><strong>Propósito:</strong> Perder el miedo e incorporar la IA a la rutina</span></div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span><span><strong>Meta:</strong> &gt;85% adopción activa y 3-4 hrs ahorradas/sem</span></div>
+              </div>
+            </div>
+
+            <!-- FASE 2 -->
+            <div class="anim-reveal reveal-4 executive-card p-5 lg:p-6 flex flex-col justify-between min-h-[300px] border-l-4 border-l-slate-400">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs lg:text-sm font-bold uppercase tracking-wider text-slate-500">Fase 2 &middot; Meses 5 a 8</span>
+                  <span class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">Expansión</span>
+                </div>
+                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-1">Gemini Enterprise en Equipos Clave</h3>
+                <div class="text-xs lg:text-sm font-semibold text-slate-500 mb-3">Desarrollo, Analítica y Operaciones</div>
+                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed mb-3">
+                  Introducción de capacidades avanzadas de Gemini Enterprise en un segundo nivel organizativo (50 a 100 personas). Formación y activación de la red interna de Champions para transferir autonomía a las áreas.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 text-xs lg:text-sm font-semibold text-slate-700 space-y-1.5">
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span><strong>Entregable:</strong> Red de Champions + Casos avanzados</span></div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span><strong>Meta:</strong> Autonomía interna en generación de asistentes</span></div>
+              </div>
+            </div>
+
+            <!-- FASE 3 -->
+            <div class="anim-reveal reveal-5 executive-card p-5 lg:p-6 flex flex-col justify-between min-h-[300px] border-l-4 border-l-slate-400">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs lg:text-sm font-bold uppercase tracking-wider text-slate-500">Fase 3 &middot; Hacia 2027</span>
+                  <span class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">Escala</span>
+                </div>
+                <h3 class="text-lg lg:text-xl font-bold text-slate-900 mb-1">Cargas Estratégicas & Soluciones</h3>
+                <div class="text-xs lg:text-sm font-semibold text-slate-500 mb-3">Soluciones a Medida & Google Cloud (GCP)</div>
+                <p class="text-sm lg:text-[15px] text-slate-600 leading-relaxed mb-3">
+                  Desarrollo de soluciones especializadas y migración paulatina de cargas a GCP, replicando el modelo exitoso de Aeroméxico (POCs controladas conviviendo pacíficamente con O365).
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 text-xs lg:text-sm font-semibold text-slate-700 space-y-1.5">
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span><strong>Entregable:</strong> Arquitectura moderna y escalable</span></div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span><strong>Meta:</strong> Madurez digital y gobierno corporativo pleno</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="anim-reveal reveal-6 flex items-center justify-between text-xs lg:text-sm text-slate-400 pt-2 border-t border-slate-200/80 shrink-0">
+          <button onclick="prevSlide()" class="dock-btn hover:text-slate-900 font-bold flex items-center gap-1.5">&larr; Anterior</button>
+          <button onclick="nextSlide()" class="dock-btn text-blue-700 font-bold hover:text-blue-900 flex items-center gap-1.5 text-sm lg:text-base group">
+            <span>Credenciales & Impacto</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 05: IMPACTO & CREDENCIALES COMPROBADAS             -->
+      <!-- ======================================================== -->
+      <section class="slide-screen" id="slide-screen-5">
+        <div class="anim-reveal reveal-1 flex items-center justify-between shrink-0">
+          <div class="swiss-badge">
+            04. Impacto & Credenciales
+          </div>
+          <span class="text-xs lg:text-sm font-mono text-slate-500 font-medium">Track Record Comprobado &middot; Tier 1</span>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-[1400px]">
+          <div class="anim-reveal reveal-2 mb-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 mb-1">
+              Resultados Probados en Gran Escala
+            </h2>
+            <p class="text-sm lg:text-base text-slate-600 max-w-4xl leading-relaxed">
+              Las credenciales de Xertica respaldan por qué la gestión del cambio humano garantiza adopción activa.
+            </p>
+          </div>
+
+          <!-- 3 Métricas Grandes Limpias con Pop Dinámico -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-4">
+            <div class="anim-reveal reveal-3 executive-card p-5 group">
+              <div class="text-4xl lg:text-5xl font-black text-blue-700 mb-1 tracking-tight metric-val group-hover:scale-105 transition-transform origin-left">3 a 4 hrs</div>
+              <div class="text-sm lg:text-base font-bold text-slate-900 mb-1">Ahorro Semanal por Líder</div>
+              <p class="text-xs lg:text-sm text-slate-600 leading-relaxed">
+                Tiempo recuperado en redacción de comunicaciones, síntesis de minutas, análisis cualitativo y gestión de equipos.
+              </p>
+            </div>
+
+            <div class="anim-reveal reveal-4 executive-card p-5 group">
+              <div class="text-4xl lg:text-5xl font-black text-blue-700 mb-1 tracking-tight metric-val group-hover:scale-105 transition-transform origin-left">&gt; 85%</div>
+              <div class="text-sm lg:text-base font-bold text-slate-900 mb-1">Adopción Semanal Activa</div>
+              <p class="text-xs lg:text-sm text-slate-600 leading-relaxed">
+                Tasa de uso activo sostenido lograda en Liverpool frente al promedio menor al 20% habitual en rollouts sin facilitación.
+              </p>
+            </div>
+
+            <div class="anim-reveal reveal-5 executive-card p-5 group">
+              <div class="text-4xl lg:text-5xl font-black text-blue-700 mb-1 tracking-tight metric-val group-hover:scale-105 transition-transform origin-left">5 Años</div>
+              <div class="text-sm lg:text-base font-bold text-slate-900 mb-1">Acompañamiento Continuo</div>
+              <p class="text-xs lg:text-sm text-slate-600 leading-relaxed">
+                Relación estratégica con clientes Tier 1 Enterprise (Liverpool y Coppel) orquestando su evolución cultural y tecnológica.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2 Casos de Referencia Limpios -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="anim-reveal reveal-5 p-4 lg:p-5 rounded-xl bg-white border border-slate-200/80 hover:border-blue-200 transition-colors shadow-sm">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Caso Liverpool &middot; 97k Colaboradores</span>
+                <span class="text-xs text-slate-500 font-medium">Referencia Endeavor</span>
+              </div>
+              <div class="text-sm lg:text-base font-bold text-slate-900 mb-1.5">El Origen del Interés Compartido con Tony Grajales</div>
+              <p class="text-xs lg:text-sm text-slate-600 leading-relaxed">
+                Transformación integral del modelo operativo integrando la adopción tecnológica a la Universidad Virtual de Liverpool (UVL). Change Management sostenido por Xertica a lo largo de 5 años.
+              </p>
+            </div>
+
+            <div class="anim-reveal reveal-6 p-4 lg:p-5 rounded-xl bg-white border border-slate-200/80 hover:border-blue-200 transition-colors shadow-sm">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold text-blue-700 uppercase tracking-wider">Caso Coppel &middot; 65k+ Usuarios</span>
+                <span class="text-xs text-slate-500 font-medium">Adopción Operativa</span>
+              </div>
+              <div class="text-sm lg:text-base font-bold text-slate-900 mb-1.5">Evolución Digital Masiva e Integración de Aprendizaje</div>
+              <p class="text-xs lg:text-sm text-slate-600 leading-relaxed">
+                Despliegue y adopción masiva vinculada directamente a las plataformas corporativas de entrenamiento de colaboradores, logrando cambio cultural sostenible y digitalización en piso.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="anim-reveal reveal-6 flex items-center justify-between text-xs lg:text-sm text-slate-400 pt-2 border-t border-slate-200/80 shrink-0">
+          <button onclick="prevSlide()" class="dock-btn hover:text-slate-900 font-bold flex items-center gap-1.5">&larr; Anterior</button>
+          <button onclick="nextSlide()" class="dock-btn text-blue-700 font-bold hover:text-blue-900 flex items-center gap-1.5 text-sm lg:text-base group">
+            <span>Plan de Arranque</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 06: PLAN DE ARRANQUE INMEDIATO                     -->
+      <!-- ======================================================== -->
+      <section class="slide-screen" id="slide-screen-6">
+        <div class="anim-reveal reveal-1 flex items-center justify-between shrink-0">
+          <div class="swiss-badge">
+            05. Acuerdo de Trabajo Inmediato
+          </div>
+          <span class="text-xs lg:text-sm font-mono text-slate-500 font-medium">Ruta de Ejecución Q1 2026</span>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center my-auto w-full max-w-[1400px]">
+          <div class="anim-reveal reveal-2 mb-4">
+            <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 mb-1">
+              Plan de Arranque del Piloto de Liderazgo
+            </h2>
+            <p class="text-sm lg:text-base text-slate-600 max-w-4xl leading-relaxed">
+              Ruta de coordinación acordada para activar el grupo inicial en People & Culture en Q1 2026 sin compromisos comerciales prematuros.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-4">
+            
+            <div class="anim-reveal reveal-3 executive-card p-5 lg:p-6 flex flex-col justify-between min-h-[250px] group">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl lg:text-3xl font-black text-blue-700 group-hover:scale-105 transition-transform origin-left">01</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded">Semana 1</span>
+                </div>
+                <h3 class="text-base lg:text-lg font-bold text-slate-900 mb-1">Alineación del Grupo Inicial</h3>
+                <div class="text-xs lg:text-sm font-semibold text-blue-700 mb-2">Definición de Líderes y Directores</div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Mapeo conjunto de directores y coordinadores clave de People & Culture que conformarán el grupo piloto (~100 licencias trial) y acuerdo de calendario.
+                </p>
+              </div>
+              <div class="text-xs lg:text-sm font-semibold text-slate-700 pt-3 border-t border-slate-100">
+                Entregable: Lista de participantes + Calendario
+              </div>
+            </div>
+
+            <div class="anim-reveal reveal-4 executive-card p-5 lg:p-6 flex flex-col justify-between min-h-[250px] group">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl lg:text-3xl font-black text-blue-700 group-hover:scale-105 transition-transform origin-left">02</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded">Semana 2</span>
+                </div>
+                <h3 class="text-base lg:text-lg font-bold text-slate-900 mb-1">Priorización de Casos de Uso</h3>
+                <div class="text-xs lg:text-sm font-semibold text-blue-700 mb-2">Alineación con Track Formativo</div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Sesión ejecutiva de 45 minutos para priorizar casos de mayor retorno inmediato (encuestas de clima, síntesis de minutas) bajo el modelo <strong>70/20/10</strong>.
+                </p>
+              </div>
+              <div class="text-xs lg:text-sm font-semibold text-slate-700 pt-3 border-t border-slate-100">
+                Entregable: Matriz de casos prioritarios
+              </div>
+            </div>
+
+            <div class="anim-reveal reveal-5 executive-card p-5 lg:p-6 flex flex-col justify-between min-h-[250px] group">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl lg:text-3xl font-black text-blue-700 group-hover:scale-105 transition-transform origin-left">03</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded">Semana 2-3</span>
+                </div>
+                <h3 class="text-base lg:text-lg font-bold text-slate-900 mb-1">Alineación Técnica con TI Central</h3>
+                <div class="text-xs lg:text-sm font-semibold text-blue-700 mb-2">Convivencia y Seguridad con Outlook</div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Sesión técnica breve con el equipo de TI de Grupo Modelo para ratificar Single Sign-On (Azure AD) y certificar cero impacto en la infraestructura de Outlook.
+                </p>
+              </div>
+              <div class="text-xs lg:text-sm font-semibold text-slate-700 pt-3 border-t border-slate-100">
+                Entregable: Validación de TI y accesos listos
+              </div>
+            </div>
+
+          </div>
+
+          <!-- BANNER DE CIERRE CON VOLVER A PORTADA -->
+          <div class="anim-reveal reveal-6 p-4 px-6 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-between">
+            <div class="text-xs lg:text-sm text-slate-700 flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span><strong>Premisa del Piloto:</strong> Validar resultados tangibles y documentar horas ahorradas antes de cualquier decisión de escala comercial.</span>
+            </div>
+            <button onclick="goToSlide(1)" class="dock-btn px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs lg:text-sm tracking-wider uppercase transition shadow-sm">
+              Volver a Portada
+            </button>
+          </div>
+        </div>
+
+        <div class="anim-reveal reveal-6 flex items-center justify-between text-xs lg:text-sm text-slate-400 pt-2 border-t border-slate-200/80 shrink-0">
+          <button onclick="prevSlide()" class="dock-btn hover:text-slate-900 font-bold flex items-center gap-1.5">&larr; Anterior</button>
+          <span class="text-slate-500 font-medium">Fin de la Presentación &middot; Xertica.ai</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- PROGRESS BAR INFERIOR -->
+  <div class="w-full bg-slate-200/70 h-1 z-50 shrink-0">
+    <div id="progress-bar" class="progress-bar-fill h-1" style="width: 16.66%;"></div>
+  </div>
+
+  <!-- FOOTER INFERIOR DOCK FLOTANTE CON VIDRIO ESMERILADO (64px) -->
+  <footer class="w-full h-16 border-t border-slate-200/80 px-8 lg:px-14 flex items-center justify-between bg-[#FAF9F5]/95 backdrop-blur-md z-50 text-xs shrink-0">
+    <div class="flex items-center space-x-2 p-1.5 rounded-full bg-slate-200/50 border border-slate-200/80 backdrop-blur-lg">
+      <button onclick="goToSlide(1)" id="dock-pill-1" class="dock-pill active px-4 py-2 rounded-full bg-white text-blue-700 font-bold shadow-sm border border-blue-200/80 transition-all flex items-center gap-2 text-xs lg:text-sm">
+        <span class="dock-dot w-2 h-2 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(29,78,216,0.6)]"></span>
+        <span>01 Portada</span>
+      </button>
+      <button onclick="goToSlide(2)" id="dock-pill-2" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+        <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
+        <span>02 Diagnóstico</span>
+      </button>
+      <button onclick="goToSlide(3)" id="dock-pill-3" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+        <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
+        <span>03 Valor Xertica</span>
+      </button>
+      <button onclick="goToSlide(4)" id="dock-pill-4" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+        <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
+        <span>04 Roadmap</span>
+      </button>
+      <button onclick="goToSlide(5)" id="dock-pill-5" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+        <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
+        <span>05 Impacto</span>
+      </button>
+      <button onclick="goToSlide(6)" id="dock-pill-6" class="dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm">
+        <span class="dock-dot w-2 h-2 rounded-full bg-slate-300"></span>
+        <span>06 Próximos Pasos</span>
+      </button>
+    </div>
+
+    <div class="text-slate-500 font-medium hidden lg:flex items-center gap-2 text-xs lg:text-sm">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Consultoría Estratégica &middot; Xertica.ai</span>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DE CONTROL CINEMATOGRÁFICO Y NAVEGACIÓN -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 6;
+    let isTransitioning = false;
+    let transitionTimer = null;
+
+    function goToSlide(n, instant = false) {
+      if (n < 1 || n > totalSlides) return;
+      if (n === currentSlide && !instant) return;
+
+      const prevSlide = currentSlide;
+      currentSlide = n;
+      const isForward = currentSlide > prevSlide;
+
+      const prevSlideEl = document.getElementById('slide-screen-' + prevSlide);
+      const nextSlideEl = document.getElementById('slide-screen-' + currentSlide);
+
+      if (transitionTimer) {
+        clearTimeout(transitionTimer);
+        transitionTimer = null;
+      }
+
+      if (instant) {
+        for (let i = 1; i <= totalSlides; i++) {
+          const s = document.getElementById('slide-screen-' + i);
+          if (s) {
+            s.className = 'slide-screen' + (i === currentSlide ? ' active' : '');
+          }
+        }
+      } else {
+        isTransitioning = true;
+
+        // Resetear otros slides inactivos
+        for (let i = 1; i <= totalSlides; i++) {
+          if (i !== prevSlide && i !== currentSlide) {
+            const s = document.getElementById('slide-screen-' + i);
+            if (s) s.className = 'slide-screen';
+          }
+        }
+
+        // Animar salida del slide previo
+        if (prevSlideEl) {
+          prevSlideEl.className = 'slide-screen ' + (isForward ? 'exit-to-left' : 'exit-to-right');
+        }
+
+        // Animar entrada del nuevo slide con reflow sincronizado
+        if (nextSlideEl) {
+          nextSlideEl.className = 'slide-screen ' + (isForward ? 'enter-from-right' : 'enter-from-left');
+          void nextSlideEl.offsetWidth; // Sincronización de layout
+
+          requestAnimationFrame(() => {
+            nextSlideEl.className = 'slide-screen active';
+          });
+        }
+
+        // Destello cinemático de lujo (Light Sweep)
+        const sweep = document.getElementById('luxury-light-sweep');
+        if (sweep) {
+          sweep.classList.remove('sweeping');
+          void sweep.offsetWidth;
+          sweep.classList.add('sweeping');
+        }
+
+        // Movimiento de orbes ambientales
+        const orb1 = document.getElementById('ambient-orb-1');
+        const orb2 = document.getElementById('ambient-orb-2');
+        const orbOffsets = [
+          { x1: 0, y1: 0, x2: 0, y2: 0 },
+          { x1: -120, y1: 80, x2: 100, y2: -60 },
+          { x1: -40, y1: 160, x2: 60, y2: -140 },
+          { x1: -160, y1: 40, x2: 120, y2: -80 },
+          { x1: -80, y1: 120, x2: 80, y2: -100 },
+          { x1: 0, y1: 0, x2: 0, y2: 0 }
+        ];
+        const off = orbOffsets[currentSlide - 1] || orbOffsets[0];
+        if (orb1) orb1.style.transform = `translate3d(${off.x1}px, ${off.y1}px, 0)`;
+        if (orb2) orb2.style.transform = `translate3d(${off.x2}px, ${off.y2}px, 0)`;
+
+        // Limpieza de clases al terminar la transición
+        transitionTimer = setTimeout(() => {
+          if (prevSlideEl && prevSlideEl !== nextSlideEl) {
+            prevSlideEl.className = 'slide-screen';
+          }
+          isTransitioning = false;
+        }, 530);
+      }
+
+      // Evitar scroll nativo del navegador
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      const container = document.getElementById('viewport-container');
+      if (container) container.scrollTop = 0;
+
+      // Animación en indicador numérico
+      const indicator = document.getElementById('slide-indicator');
+      if (indicator) {
+        indicator.innerText = 
+          (currentSlide < 10 ? '0' + currentSlide : currentSlide) + ' / ' + 
+          (totalSlides < 10 ? '0' + totalSlides : totalSlides);
+        indicator.classList.remove('counter-bump');
+        void indicator.offsetWidth;
+        indicator.classList.add('counter-bump');
+      }
+
+      // Barra de progreso
+      const pct = (currentSlide / totalSlides) * 100;
+      const prog = document.getElementById('progress-bar');
+      if (prog) prog.style.width = pct + '%';
+
+      // Actualización de dock pills
+      for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.getElementById('dock-pill-' + i);
+        if (dot) {
+          const dotCircle = dot.querySelector('.dock-dot');
+          if (i === currentSlide) {
+            dot.className = 'dock-pill active px-4 py-2 rounded-full bg-white text-blue-700 font-bold shadow-sm border border-blue-200/80 transition-all flex items-center gap-2 text-xs lg:text-sm';
+            if (dotCircle) {
+              dotCircle.className = 'dock-dot w-2 h-2 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(29,78,216,0.6)]';
+            }
+          } else {
+            dot.className = 'dock-pill px-4 py-2 rounded-full text-slate-600 font-medium hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-2 text-xs lg:text-sm';
+            if (dotCircle) {
+              dotCircle.className = 'dock-dot w-2 h-2 rounded-full bg-slate-300';
+            }
+          }
+        }
+      }
+
+      // Actualizar hash de URL sin scroll
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#slide-' + currentSlide);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        goToSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.warn('Error fullscreen:', err);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Navegación por teclado fluida (Keynote / Presenter Remote)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowDown' || e.key === 'Enter') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp' || e.key === 'Backspace') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      } else if (e.key >= '1' && e.key <= '6') {
+        goToSlide(parseInt(e.key));
+      }
+    });
+
+    // Soporte para gestos táctiles (Touch swipe en tablets/móvil)
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) {
+        nextSlide();
+      } else if (touchEndX - touchStartX > 50) {
+        prevSlide();
+      }
+    }, { passive: true });
+
+    // Spotlight interactivo y 3D Tilt físico sobre tarjetas .executive-card
+    document.querySelectorAll('.executive-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -3;
+        const rotateY = ((x - centerX) / centerX) * 3;
+
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Carga inicial basada en hash de URL
+    window.addEventListener('DOMContentLoaded', () => {
+      const match = window.location.hash.match(/slide-(\d+)/);
+      if (match && match[1]) {
+        goToSlide(parseInt(match[1]), true);
+      } else {
+        goToSlide(1, true);
+      }
+    });
+  </script>
+</body>
+</html>
