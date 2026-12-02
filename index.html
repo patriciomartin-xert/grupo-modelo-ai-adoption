@@ -61,68 +61,21 @@
       width: 100vw;
     }
 
-    /* VIEWPORT Y STAGE CINEMATOGRÁFICO 3D (Apple Keynote Luxury Physics) */
+    /* VIEWPORT Y STAGE LIMPIO (Executive Presentation Canvas) */
     #viewport-container {
       width: 100vw;
       height: calc(100vh - 128px);
       overflow: hidden;
       position: relative;
-      perspective: 1400px;
-      perspective-origin: 50% 50%;
-      transform-style: preserve-3d;
     }
 
     #slider-track {
       position: relative;
       width: 100%;
       height: 100%;
-      transform-style: preserve-3d;
     }
 
-    /* DESTELLO CINEMATOGRÁFICO DE TRANSICIÓN (Luxury Light Sweep) */
-    #luxury-light-sweep {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 25;
-      overflow: hidden;
-      opacity: 0;
-    }
-
-    #luxury-light-sweep.sweeping {
-      animation: lightSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes lightSweep {
-      0% {
-        opacity: 0;
-        transform: translateX(-100%) skewX(-18deg);
-      }
-      30% {
-        opacity: 0.65;
-      }
-      65% {
-        opacity: 0.65;
-      }
-      100% {
-        opacity: 0;
-        transform: translateX(200%) skewX(-18deg);
-      }
-    }
-
-    .sweep-beam {
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, 
-        transparent 0%, 
-        rgba(37, 99, 235, 0.05) 25%, 
-        rgba(255, 255, 255, 0.5) 50%, 
-        rgba(59, 130, 246, 0.08) 75%, 
-        transparent 100%
-      );
-      filter: blur(12px);
-    }
-
+    /* DIAPOSITIVA: ESTRUCTURA Y TRANSICIÓN LIMPIA / EJECUTIVA */
     .slide-screen {
       position: absolute;
       inset: 0;
@@ -136,14 +89,11 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(0, 0, 0) scale(1);
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      will-change: transform, opacity, filter;
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                  filter 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                  visibility 0.6s;
+      transform: translateX(0);
+      will-change: opacity, transform;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.28s;
     }
 
     @media (min-width: 1600px) {
@@ -152,48 +102,40 @@
       }
     }
 
-    /* ESTADO ACTIVO: Nitidez pura y presencia etérea */
+    /* ESTADO ACTIVO: Totalmente visible, sólido y en posición */
     .slide-screen.active {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: blur(0px);
+      transform: translateX(0);
       z-index: 10;
     }
 
-    /* TRANSICIÓN DE SALIDA CINEMÁTICA CON DISOLUCIÓN EN NIEBLA */
+    /* SALIDA DE SLIDE: Desvanecimiento suave y mínimo desplazamiento */
     .slide-screen.exit-to-left {
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translate3d(-35px, 0, -50px) scale(0.975);
-      filter: blur(16px);
+      transform: translateX(-14px);
       z-index: 5;
-      transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                  transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                  filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: opacity 0.22s ease-out, transform 0.22s ease-out;
     }
 
     .slide-screen.exit-to-right {
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translate3d(35px, 0, -50px) scale(0.975);
-      filter: blur(16px);
+      transform: translateX(14px);
       z-index: 5;
-      transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                  transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                  filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: opacity 0.22s ease-out, transform 0.22s ease-out;
     }
 
-    /* ENTRADA CINEMÁTICA DESDE LA NIEBLA ETÉREA */
+    /* ENTRADA DE SLIDE: Posición previa para animar suavemente */
     .slide-screen.enter-from-right {
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translate3d(35px, 0, 40px) scale(1.02);
-      filter: blur(16px);
+      transform: translateX(14px);
       z-index: 10;
       transition: none !important;
     }
@@ -202,88 +144,86 @@
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translate3d(-35px, 0, 40px) scale(1.02);
-      filter: blur(16px);
+      transform: translateX(-14px);
       z-index: 10;
       transition: none !important;
     }
 
-    /* En carga inicial o direct link, resolver de inmediato para máxima nitidez instantánea */
-    body.is-initial .anim-reveal {
+    /* En carga inicial o recarga, resolver instantáneamente sin animaciones */
+    body.is-initial .anim-reveal,
+    body.is-initial .slide-screen.active h1,
+    body.is-initial .slide-screen.active h2 {
       transition: none !important;
+      animation: none !important;
       opacity: 1 !important;
-      filter: none !important;
       transform: none !important;
+      clip-path: none !important;
     }
 
-    /* REVELACIONES TIPOGRÁFICAS ETÉREAS (Desvanecimiento óptico y aparición vaporosa) */
+    /* APARICIÓN SUTIL TIPO ESCRITURA PARA TÍTULOS PRINCIPALES (Sutil Typewriter Mask Reveal) */
+    .slide-screen.active h1,
+    .slide-screen.active h2 {
+      animation: subtleWriteReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: clip-path, opacity;
+    }
+
+    @keyframes subtleWriteReveal {
+      0% {
+        opacity: 0.15;
+        clip-path: inset(0 100% 0 0);
+      }
+      100% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    /* REVELACIONES SUAVES Y LIMPIAS DE TEXTOS Y ELEMENTOS (Sin distorsión, sin blur, sin desalineación) */
     .anim-reveal {
       opacity: 0;
-      transform: translate3d(0, 22px, 0) scale(0.985);
-      filter: blur(12px);
-      letter-spacing: -0.012em;
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                  filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                  letter-spacing 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform, filter, letter-spacing;
+      transform: translateY(6px);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
     }
 
-    .slide-screen.active .reveal-1 { transition-delay: 0.04s; opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); letter-spacing: normal; }
-    .slide-screen.active .reveal-2 { transition-delay: 0.10s; opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); letter-spacing: normal; }
-    .slide-screen.active .reveal-3 { transition-delay: 0.16s; opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); letter-spacing: normal; }
-    .slide-screen.active .reveal-4 { transition-delay: 0.22s; opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); letter-spacing: normal; }
-    .slide-screen.active .reveal-5 { transition-delay: 0.28s; opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); letter-spacing: normal; }
-    .slide-screen.active .reveal-6 { transition-delay: 0.34s; opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); letter-spacing: normal; }
+    .slide-screen.active .reveal-1 { transition-delay: 0.03s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-2 { transition-delay: 0.07s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-3 { transition-delay: 0.12s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-4 { transition-delay: 0.17s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-5 { transition-delay: 0.22s; opacity: 1; transform: translateY(0); }
+    .slide-screen.active .reveal-6 { transition-delay: 0.27s; opacity: 1; transform: translateY(0); }
 
-    /* DESVANECIMIENTO AL SALIR DEL SLIDE: Las letras se disuelven como humo/vapor */
+    /* DESVANECIMIENTO LIMPIO AL SALIR */
     .slide-screen.exit-to-left .anim-reveal,
     .slide-screen.exit-to-right .anim-reveal {
       opacity: 0 !important;
-      transform: translate3d(0, -14px, 0) scale(0.98) !important;
-      filter: blur(14px) !important;
-      letter-spacing: 0.015em !important;
-      transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                  transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                  filter 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                  letter-spacing 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      transform: translateY(-4px) !important;
+      transition: opacity 0.18s ease-out, transform 0.18s ease-out !important;
     }
 
-    /* DESTELLO ETÉREO LÍQUIDO EN TÍTULOS (Aurora Shimmer) */
+    /* DEGRADE ELEGANTE EN TÍTULOS (Sólido y sobrio) */
     .ethereal-sheen {
-      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 35%, #2563EB 50%, #1E3A8A 65%, #0F172A 100%);
-      background-size: 250% 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: etherealSheen 12s ease-in-out infinite alternate;
+      color: #0F172A;
     }
 
-    @keyframes etherealSheen {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-
-    /* TARJETAS GLASS / CERAMIC EXECUTIVE CON 3D TILT Y SPOTLIGHT */
+    /* TARJETAS EJECUTIVAS: SÓLIDAS, NIVELADAS Y ESTABLES (Cero inclinación 3D, cero flotación asíncrona) */
     .executive-card {
       position: relative;
-      background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(37, 99, 235, 0.045), transparent 50%), rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.98);
       border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 18px;
-      box-shadow: 0 2px 4px rgba(11, 15, 25, 0.02), 0 8px 24px -4px rgba(11, 15, 25, 0.04);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
-                  box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
-                  border-color 0.25s ease;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(11, 15, 25, 0.02), 0 4px 14px -2px rgba(11, 15, 25, 0.04);
+      transition: transform 0.2s ease, 
+                  box-shadow 0.2s ease, 
+                  border-color 0.2s ease;
       overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform;
     }
 
     .executive-card:hover {
+      transform: translateY(-2px);
       border-color: rgba(37, 99, 235, 0.45);
-      box-shadow: 0 24px 40px -10px rgba(11, 15, 25, 0.1), 
-                  0 8px 20px -4px rgba(29, 78, 216, 0.09);
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
     }
 
     .executive-card::before {
@@ -292,123 +232,39 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.9), transparent);
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.8), transparent);
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.2s ease;
     }
 
     .executive-card:hover::before {
       opacity: 1;
     }
 
-    /* LEVITACIÓN SUAVE Y RESPIRACIÓN ORGÁNICA DE TARJETAS (Ethereal Levitation) */
-    @keyframes etherealLevitateA {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes etherealLevitateB {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    @keyframes etherealLevitateC {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3.5px); }
-    }
-
-    .slide-screen.active .executive-card:nth-of-type(3n+1) {
-      animation: etherealLevitateA 7.5s ease-in-out infinite 0.65s;
-    }
-    .slide-screen.active .executive-card:nth-of-type(3n+2) {
-      animation: etherealLevitateB 9s ease-in-out infinite 0.85s;
-    }
-    .slide-screen.active .executive-card:nth-of-type(3n+3) {
-      animation: etherealLevitateC 8s ease-in-out infinite 1.05s;
-    }
-
-    .executive-card:hover {
-      animation-play-state: paused !important;
-    }
-
-    /* ENTES ETÉREOS VIVOS (Morphing organic plasma entities) */
+    /* AMBIENTE SUAVE DE FONDO (Elegante y estático) */
     .ethereal-entity {
       position: fixed;
       pointer-events: none;
-      filter: blur(110px);
-      -webkit-filter: blur(110px);
-      will-change: transform, border-radius;
-      opacity: 0.38;
-      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+      filter: blur(140px);
+      -webkit-filter: blur(140px);
+      opacity: 0.14;
       mix-blend-mode: multiply;
     }
 
     #ethereal-entity-1 {
-      background: radial-gradient(circle at 35% 35%, rgba(59, 130, 246, 0.45), rgba(99, 102, 241, 0.25) 55%, transparent 80%);
-      animation: morphEntity1 24s ease-in-out infinite alternate;
+      background: radial-gradient(circle at 35% 35%, rgba(59, 130, 246, 0.35), transparent 75%);
     }
 
     #ethereal-entity-2 {
-      background: radial-gradient(circle at 65% 65%, rgba(14, 165, 233, 0.4), rgba(37, 99, 235, 0.22) 50%, transparent 80%);
-      animation: morphEntity2 30s ease-in-out infinite alternate;
-      opacity: 0.32;
+      background: radial-gradient(circle at 65% 65%, rgba(14, 165, 233, 0.3), transparent 75%);
     }
 
     #ethereal-entity-3 {
-      background: radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.25), rgba(56, 189, 248, 0.15) 60%, transparent 80%);
-      animation: morphEntity3 20s ease-in-out infinite alternate;
-      opacity: 0.25;
+      background: radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.2), transparent 75%);
     }
 
-    @keyframes morphEntity1 {
-      0% {
-        border-radius: 58% 42% 65% 35% / 48% 62% 38% 52%;
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-      }
-      33% {
-        border-radius: 42% 58% 36% 64% / 64% 38% 62% 36%;
-        transform: translate3d(50px, -40px, 0) rotate(110deg) scale(1.08);
-      }
-      66% {
-        border-radius: 68% 32% 54% 46% / 38% 56% 44% 62%;
-        transform: translate3d(-35px, 45px, 0) rotate(220deg) scale(0.95);
-      }
-      100% {
-        border-radius: 46% 54% 38% 62% / 58% 44% 56% 42%;
-        transform: translate3d(20px, -25px, 0) rotate(360deg) scale(1.04);
-      }
-    }
-
-    @keyframes morphEntity2 {
-      0% {
-        border-radius: 44% 56% 42% 58% / 56% 42% 58% 44%;
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-      }
-      50% {
-        border-radius: 62% 38% 68% 32% / 38% 64% 36% 62%;
-        transform: translate3d(-60px, 50px, 0) rotate(-180deg) scale(1.12);
-      }
-      100% {
-        border-radius: 50% 50% 36% 64% / 62% 38% 62% 38%;
-        transform: translate3d(40px, -40px, 0) rotate(-360deg) scale(0.96);
-      }
-    }
-
-    @keyframes morphEntity3 {
-      0% {
-        border-radius: 50% 50% 50% 50%;
-        transform: translate3d(0, 0, 0) scale(0.92);
-      }
-      50% {
-        border-radius: 35% 65% 60% 40% / 45% 55% 45% 55%;
-        transform: translate3d(30px, 30px, 0) scale(1.15);
-      }
-      100% {
-        border-radius: 65% 35% 40% 60% / 55% 45% 55% 45%;
-        transform: translate3d(-30px, -20px, 0) scale(0.98);
-      }
-    }
-
-    /* SOPORTE PREFERS-REDUCED-MOTION (Accesibilidad) */
+    /* SOPORTE PREFERS-REDUCED-MOTION */
     @media (prefers-reduced-motion: reduce) {
       .slide-screen,
       .slide-screen.exit-to-left,
@@ -416,34 +272,25 @@
       .slide-screen.enter-from-right,
       .slide-screen.enter-from-left {
         transform: none !important;
-        filter: none !important;
-        transition: opacity 0.2s ease !important;
+        transition: opacity 0.15s ease !important;
       }
       .anim-reveal {
         transform: none !important;
-        filter: none !important;
-        transition: opacity 0.2s ease !important;
+        transition: opacity 0.15s ease !important;
       }
-      #luxury-light-sweep {
-        display: none !important;
+      .slide-screen.active h1,
+      .slide-screen.active h2 {
+        animation: none !important;
+        clip-path: none !important;
       }
       .executive-card:hover {
         transform: none !important;
       }
     }
 
-    /* MÉTRICAS NUMÉRICAS CON ANIMACIÓN POP */
-    @keyframes metricPulse {
-      0% { transform: scale(0.95); opacity: 0.85; }
-      60% { transform: scale(1.02); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
+    /* MÉTRICAS NUMÉRICAS */
     .metric-val {
       display: inline-block;
-      transform-origin: left center;
-    }
-    .slide-screen.active .metric-val {
-      animation: metricPulse 0.48s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* BUMP EN CONTADOR DE DIAPOSITIVA */
@@ -529,13 +376,8 @@
     </div>
   </header>
 
-  <!-- VIEWPORT DEL SLIDER CINEMATOGRÁFICO -->
+  <!-- VIEWPORT DEL SLIDER EJECUTIVO -->
   <main class="w-full overflow-hidden relative" id="viewport-container">
-    <!-- DESTELLO CINEMATOGRÁFICO DE TRANSICIÓN (Luxury Light Sweep) -->
-    <div id="luxury-light-sweep" class="pointer-events-none absolute inset-0 z-20 overflow-hidden">
-      <div class="sweep-beam"></div>
-    </div>
-
     <div id="slider-track">
 
       <!-- ======================================================== -->
@@ -1266,38 +1108,13 @@
           });
         }
 
-        // Destello cinemático de lujo (Light Sweep)
-        const sweep = document.getElementById('luxury-light-sweep');
-        if (sweep) {
-          sweep.classList.remove('sweeping');
-          void sweep.offsetWidth;
-          sweep.classList.add('sweeping');
-        }
-
-        // Movimiento de entes etéreos ambientales
-        const ent1 = document.getElementById('ethereal-entity-1');
-        const ent2 = document.getElementById('ethereal-entity-2');
-        const ent3 = document.getElementById('ethereal-entity-3');
-        const entityOffsets = [
-          { x1: 0, y1: 0, x2: 0, y2: 0, x3: 0, y3: 0 },
-          { x1: -140, y1: 90, x2: 120, y2: -70, x3: -50, y3: 60 },
-          { x1: -60, y1: 170, x2: 70, y2: -150, x3: 60, y3: -80 },
-          { x1: -180, y1: 50, x2: 140, y2: -90, x3: -80, y3: 100 },
-          { x1: -90, y1: 130, x2: 90, y2: -110, x3: 50, y3: -60 },
-          { x1: 0, y1: 0, x2: 0, y2: 0, x3: 0, y3: 0 }
-        ];
-        const off = entityOffsets[currentSlide - 1] || entityOffsets[0];
-        if (ent1) ent1.style.transform = `translate3d(${off.x1}px, ${off.y1}px, 0)`;
-        if (ent2) ent2.style.transform = `translate3d(${off.x2}px, ${off.y2}px, 0)`;
-        if (ent3) ent3.style.transform = `translate3d(${off.x3}px, ${off.y3}px, 0)`;
-
         // Limpieza de clases al terminar la transición
         transitionTimer = setTimeout(() => {
           if (prevSlideEl && prevSlideEl !== nextSlideEl) {
             prevSlideEl.className = 'slide-screen';
           }
           isTransitioning = false;
-        }, 530);
+        }, 300);
       }
 
       // Evitar scroll nativo del navegador
@@ -1408,52 +1225,14 @@
       }
     }, { passive: true });
 
-    // Spotlight interactivo y 3D Tilt físico sobre tarjetas .executive-card
+    // Spotlight sutil sobre tarjetas .executive-card (sin inclinación ni distorsión)
     document.querySelectorAll('.executive-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -3;
-        const rotateY = ((x - centerX) / centerX) * 3;
-
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
       });
     });
-
-    // Gravedad e inercia etérea con el movimiento del ratón
-    let mouseX = 0, mouseY = 0;
-    let targetX = 0, targetY = 0;
-    window.addEventListener('mousemove', (e) => {
-      const halfW = window.innerWidth / 2;
-      const halfH = window.innerHeight / 2;
-      targetX = (e.clientX - halfW) / halfW;
-      targetY = (e.clientY - halfH) / halfH;
-    }, { passive: true });
-
-    function renderEtherealInertia() {
-      mouseX += (targetX - mouseX) * 0.035;
-      mouseY += (targetY - mouseY) * 0.035;
-
-      const ent1 = document.getElementById('ethereal-entity-1');
-      const ent2 = document.getElementById('ethereal-entity-2');
-      const ent3 = document.getElementById('ethereal-entity-3');
-
-      if (ent1) ent1.style.translate = `${mouseX * 40}px ${mouseY * 30}px`;
-      if (ent2) ent2.style.translate = `${-mouseX * 35}px ${-mouseY * 25}px`;
-      if (ent3) ent3.style.translate = `${mouseX * 20}px ${mouseY * 20}px`;
-
-      requestAnimationFrame(renderEtherealInertia);
-    }
-    requestAnimationFrame(renderEtherealInertia);
 
     // Carga inicial y navegación basada en hash de URL
     document.body.classList.add('is-initial');
