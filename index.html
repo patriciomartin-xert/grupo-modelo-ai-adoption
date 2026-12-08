@@ -943,6 +943,11 @@
 
       window.addEventListener('resize', fit);
       document.addEventListener('fullscreenchange', fit);
+      window.addEventListener('hashchange', function () {
+        var m = location.hash.match(/(\d+)/);
+        if (m) go(Math.min(Math.max(parseInt(m[1], 10), 1), total) - 1);
+      });
+      window.__go = go;
 
       var m = location.hash.match(/(\d+)/);
       fit();
