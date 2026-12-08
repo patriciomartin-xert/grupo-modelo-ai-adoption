@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grupo Modelo · Roadmap Estratégico IA 2027 | Xertica.ai</title>
+  <title>Grupo Modelo · Roadmap estratégico de IA 2027 | Xertica.ai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -63,6 +63,9 @@
 
     * { box-sizing: border-box; }
 
+    /* Escala tipográfica ligada al alto de pantalla: en laptops con poca altura todo se reduce en proporción y nada se corta */
+    html { font-size: min(16px, 1.98vh); }
+
     body {
       background-color: var(--xe-slide-bg);
       color: var(--xe-ink);
@@ -107,17 +110,17 @@
 
     .slide {
       position: absolute;
-      top: 4.75rem;
-      bottom: 2rem;
-      left: 3rem;
-      right: 3rem;
-      max-width: 1380px;
+      top: 4.5rem;
+      bottom: 1.5rem;
+      left: clamp(1.5rem, 4vw, 4rem);
+      right: clamp(1.5rem, 4vw, 4rem);
+      max-width: 1320px;
       margin-left: auto;
       margin-right: auto;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(14px);
-      transition: opacity 0.35s var(--ease-premium), transform 0.35s var(--ease-premium), visibility 0.35s;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease-premium), transform 0.45s var(--ease-premium), visibility 0.45s;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -200,10 +203,10 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       color: #6E6B65;
     }
     .xe-dot {
@@ -411,6 +414,32 @@
       box-shadow: 0 4px 14px rgba(24, 153, 175, 0.15);
     }
 
+    /* Entrada escalonada: encabezado, cuerpo y pie entran en secuencia al cambiar de slide */
+    .slide > * {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s var(--ease-premium), transform 0.5s var(--ease-premium);
+    }
+    .slide.active > * { opacity: 1; transform: none; }
+    .slide.active > *:nth-child(2) { transition-delay: 0.06s; }
+    .slide.active > *:nth-child(3) { transition-delay: 0.12s; }
+    .slide.active > *:nth-child(4) { transition-delay: 0.18s; }
+
+    /* Indicador de teclado visible */
+    button:focus-visible, [onclick]:focus-visible {
+      outline: 2px solid #3D63AC;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0s !important;
+      }
+    }
+
     #interactiveBg {
       position: fixed;
       top: 0;
@@ -430,7 +459,7 @@
 
   <!-- Top Progress Bar -->
   <div class="progress-track">
-    <div id="progressFill" class="progress-fill" style="width: 12.5%;"></div>
+    <div id="progressFill" class="progress-fill" style="width: 14.3%;"></div>
   </div>
 
   <!-- Global Header -->
@@ -439,24 +468,23 @@
       <img src="assets/Logo Xertica.ai - Black.png" alt="Xertica.ai" class="h-5 object-contain" />
       <span class="text-xe-borderDark font-mono">|</span>
       <span class="text-xs font-semibold tracking-tight text-xe-ink font-display">Grupo Modelo</span>
-      <span class="text-[11px] font-mono text-xe-muted">· AI Roadmap 2027</span>
+      <span class="text-[11px] text-xe-muted">Roadmap de IA 2027</span>
     </div>
 
     <!-- Center Slide Dots -->
     <div class="flex items-center space-x-1.5" id="slideDots">
       <button onclick="goToSlide(1)" class="w-2.5 h-2.5 rounded-full bg-xe-blue transition-all" title="01. Portada"></button>
-      <button onclick="goToSlide(2)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="02. La Fórmula"></button>
-      <button onclick="goToSlide(3)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="03. Coexistencia M365"></button>
-      <button onclick="goToSlide(4)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="04. Motor 70-20-10 & Red"></button>
-      <button onclick="goToSlide(5)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="05. Agentes & Fondo GET"></button>
-      <button onclick="goToSlide(6)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="06. ¿Cómo Empezar Ya?"></button>
-      <button onclick="goToSlide(7)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="07. Roadmap 2026-2027"></button>
-      <button onclick="goToSlide(8)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="08. Cierre Estratégico"></button>
+      <button onclick="goToSlide(2)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="02. Habilitación y diagnóstico"></button>
+      <button onclick="goToSlide(3)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="03. Arquitectura de coexistencia"></button>
+      <button onclick="goToSlide(4)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="04. Roadmap 2026-2027"></button>
+      <button onclick="goToSlide(5)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="05. Motor cultural"></button>
+      <button onclick="goToSlide(6)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="06. Cómo empezar"></button>
+      <button onclick="goToSlide(7)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="07. Cierre"></button>
     </div>
 
     <!-- Right Controls -->
     <div class="flex items-center space-x-4">
-      <span id="slideCounter" class="text-xs font-mono font-bold text-xe-ink">01 / 08</span>
+      <span id="slideCounter" class="text-xs font-mono font-bold text-xe-ink">01 / 07</span>
       <div class="flex items-center space-x-1 nav-controls">
         <button onclick="prevSlide()" class="p-1.5 rounded hover:bg-[#E9E4D9] text-xe-ink transition-colors" title="Slide anterior (←)">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
@@ -485,41 +513,41 @@
           </div>
           <div class="xe-eyebrow">
             <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
-            <span>PROGRAMA ESTRATÉGICO · GRUPO MODELO 2026-2027</span>
+            <span>Programa estratégico Grupo Modelo 2026-2027</span>
           </div>
           
           <h1 class="display-title text-4xl lg:text-5xl xl:text-6xl text-xe-ink leading-tight">
-            Roadmap Estratégico 2027:<br>
+            Roadmap estratégico 2027:<br>
             <span class="text-xe-blue">Grupo Modelo</span>
           </h1>
 
           <p class="text-base lg:text-lg text-xe-gray max-w-xl leading-relaxed">
-            Habilitación de <strong>300 superusuarios</strong> con Gemini Enterprise, adopción cultural y cofinanciamiento de Google Cloud (Fondo GET).
+            Habilitación de <strong>300 superusuarios</strong> con Gemini Enterprise, diagnóstico de automatización de procesos y un programa de adopción cultural.
           </p>
 
           <!-- Minimal Serigraphic Badges -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-semibold text-xe-ink shadow-xs">
               <span class="w-2 h-2 rounded-full bg-xe-blue mr-2"></span>
-              300 Superusuarios
+              300 superusuarios
             </span>
             <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-semibold text-xe-ink shadow-xs">
               <span class="w-2 h-2 rounded-full bg-xe-celeste mr-2"></span>
-              Coexistencia M365
+              Coexistencia con Microsoft 365
             </span>
             <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-semibold text-xe-ink shadow-xs">
               <span class="w-2 h-2 rounded-full bg-xe-green mr-2"></span>
-              Subsidio Fondo GET
+              Diagnóstico de procesos
             </span>
           </div>
 
           <!-- CTAs -->
           <div class="flex items-center gap-3 pt-2">
             <button onclick="nextSlide()" class="btn-xe-yellow text-base font-bold shadow-sm !px-7 !py-3.5">
-              Comenzar Presentación →
+              Comenzar presentación
             </button>
             <button onclick="goToSlide(6)" class="btn-xe-outline text-sm font-semibold !px-5 !py-3.5">
-              Ir a Propuesta Inmediata
+              Ver cómo empezar
             </button>
           </div>
         </div>
@@ -535,7 +563,7 @@
             <div class="flex items-center justify-between border-b border-xe-border pb-3">
               <div class="flex items-center space-x-2">
                 <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
-                <span class="text-xs font-mono uppercase tracking-wider text-xe-gray font-bold">HORIZONTE TRIENAL</span>
+                <span class="text-sm text-xe-gray font-semibold">Horizonte en tres fases</span>
               </div>
               <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold border border-blue-200">Grupo Modelo</span>
             </div>
@@ -547,10 +575,10 @@
                 <span class="w-8 h-8 rounded-lg bg-xe-blue text-white font-mono font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">01</span>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between">
-                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase 1: Fundación y Cultura</span>
+                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase 1: Habilitación y cultura</span>
                     <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold shrink-0">Q4-Q1</span>
                   </div>
-                  <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">300 AI Champions, SSO Azure AD y primer MVP operativo.</div>
+                  <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">300 licencias, red de 50 AI Champions y acceso seguro con Azure AD.</div>
                 </div>
               </div>
 
@@ -559,7 +587,7 @@
                 <span class="w-8 h-8 rounded-lg bg-xe-celeste text-white font-mono font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">02</span>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between">
-                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase 2: Despliegue y Optimización</span>
+                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase 2: Despliegue y optimización</span>
                     <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-xe-celeste font-bold shrink-0">2026-2027</span>
                   </div>
                   <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">Célula de co-creación y automatización de procesos clave.</div>
@@ -571,7 +599,7 @@
                 <span class="w-8 h-8 rounded-lg bg-xe-green text-white font-mono font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">03</span>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between">
-                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase 3: Transformación Total</span>
+                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase 3: Evolución cultural</span>
                     <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-green-50 text-xe-green font-bold shrink-0">2027</span>
                   </div>
                   <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">Ecosistema cognitivo integrado con Vertex AI y agentes.</div>
@@ -581,7 +609,7 @@
 
             <!-- Footer Badge -->
             <div class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs text-xe-muted font-mono">
-              <span>Alianza Tecnológica Xertica.ai</span>
+              <span>Alianza tecnológica Xertica.ai</span>
               <span class="font-mono text-xe-ink font-semibold">Google Cloud Premier</span>
             </div>
           </div>
@@ -590,8 +618,8 @@
 
       <!-- Slide Footer -->
       <footer class="pt-3 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
-        <span>01 / 08</span>
-        <span class="tracking-wide">«Roadmap Estratégico Grupo Modelo 2027 — Xertica.ai»</span>
+        <span>01 / 07</span>
+        <span class="tracking-wide">Roadmap estratégico Grupo Modelo 2027 · Xertica.ai</span>
         <span class="font-mono text-xs text-xe-muted font-mono">Confidencial · Grupo Modelo</span>
       </footer>
     </section>
@@ -602,15 +630,15 @@
         <div class="flex items-center justify-between">
           <div class="xe-eyebrow">
             <span class="xe-dot bg-xe-blue"></span>
-            <span>02. ESTRATEGIA DE ENTRADA Y APALANCAMIENTO FINANCIERO</span>
+            <span>02. Estrategia de entrada</span>
           </div>
-          <span class="text-xs font-mono text-xe-gray">Presupuesto Remanente Q4 · Fondo GET Google Cloud</span>
+          <span class="text-xs font-mono text-xe-gray">Gemini Enterprise · 300 licencias</span>
         </div>
         <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
-          Habilitación Estratégica para 300 Usuarios Clave
+          Habilitación estratégica para 300 usuarios clave
         </h2>
         <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
-          La fórmula de máxima eficiencia: capturar el remanente de fin de año de Grupo Modelo y apalancar fondos de preventa de Google Cloud para subsidiar el 100% de la arquitectura y desarrollo del MVP.
+          Arrancamos con la activación de licencias y una evaluación de automatización de procesos, para saber desde el inicio dónde la IA aporta más valor a cada área.
         </p>
       </div>
 
@@ -622,9 +650,9 @@
           
           <!-- Term 1: Activación Modelo -->
           <div class="flex-1 bg-[#F5F0E8]/70 border border-xe-border rounded-lg p-3 w-full">
-            <div class="text-xs font-mono uppercase tracking-wider text-xe-gray font-bold">INVERSIÓN MODELO</div>
-            <div class="text-lg font-bold text-xe-ink font-display mt-0.5">Activación 300 Licencias</div>
-            <div class="text-sm text-xe-gray">Gemini Enterprise Standalone (Q4)</div>
+            <div class="text-xs text-xe-gray font-semibold">Licenciamiento</div>
+            <div class="text-lg font-bold text-xe-ink font-display mt-0.5">Activación de 300 licencias</div>
+            <div class="text-sm text-xe-gray">Gemini Enterprise (Q4 2026)</div>
           </div>
 
           <!-- Operator + -->
@@ -634,9 +662,9 @@
 
           <!-- Term 2: Subsidios Google GET -->
           <div class="flex-1 bg-blue-50/60 border border-blue-200 rounded-lg p-3 w-full">
-            <div class="text-xs font-mono uppercase tracking-wider text-xe-blue font-bold">SUBSIDIO GOOGLE</div>
-            <div class="text-lg font-bold text-xe-ink font-display mt-0.5">Fondo Estratégico GET</div>
-            <div class="text-sm text-xe-gray">100% de arquitectura & MVP financiado</div>
+            <div class="text-xs text-xe-blue font-semibold">Diagnóstico</div>
+            <div class="text-lg font-bold text-xe-ink font-display mt-0.5">Evaluación de automatización de procesos</div>
+            <div class="text-sm text-xe-gray">Procesos y casos de uso con mayor potencial</div>
           </div>
 
           <!-- Operator = -->
@@ -646,9 +674,9 @@
 
           <!-- Term 3: Resultado Inmediato -->
           <div class="flex-1 bg-yellow-50/70 border-2 border-xe-yellow rounded-lg p-3 w-full shadow-sm">
-            <div class="text-xs font-mono uppercase tracking-wider text-amber-900 font-bold">RESULTADO INMEDIATO</div>
-            <div class="text-lg font-bold text-xe-ink font-display mt-0.5">Despliegue MVP Financiado</div>
-            <div class="text-sm text-xe-gray">Agentes en producción en 30 días</div>
+            <div class="text-xs text-amber-900 font-semibold">Resultado</div>
+            <div class="text-lg font-bold text-xe-ink font-display mt-0.5">Habilitación y diagnóstico inicial de usuarios</div>
+            <div class="text-sm text-xe-gray">Base para definir los siguientes pasos</div>
           </div>
 
         </div>
@@ -680,23 +708,23 @@
                     </svg>
                   </div>
                   <div>
-                    <span class="text-xs font-mono font-bold text-xe-blue bg-blue-50 px-2.5 py-1 rounded border border-blue-200">CERO FRICCIÓN</span>
+                    <span class="text-xs font-mono font-bold text-xe-blue bg-blue-50 px-2.5 py-1 rounded border border-blue-200">Coexistencia</span>
                   </div>
                 </div>
                 </div>
-              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Tecnología de Coexistencia</h3>
+              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Tecnología de coexistencia</h3>
               <ul class="text-sm lg:text-[15px] text-xe-gray space-y-3 leading-relaxed">
                 <li class="flex items-start">
                   <span class="text-xe-blue mr-1.5 font-bold">▸</span>
-                  <span><strong>Despliegue Standalone:</strong> 300 licencias activadas sin tocar Exchange ni correo.</span>
+                  <span><strong>Despliegue independiente:</strong> 300 licencias activadas sin tocar Exchange ni correo.</span>
                 </li>
                 <li class="flex items-start">
                   <span class="text-xe-blue mr-1.5 font-bold">▸</span>
-                  <span><strong>SSO Azure AD:</strong> Autenticación directa con las credenciales corporativas existentes.</span>
+                  <span><strong>SSO con Azure AD:</strong> autenticación directa con las credenciales corporativas existentes.</span>
                 </li>
                 <li class="flex items-start">
                   <span class="text-xe-blue mr-1.5 font-bold">▸</span>
-                  <span><strong>Gobernanza DLP:</strong> Datos estrictamente aislados sin entrenamiento público.</span>
+                  <span><strong>Gobierno de datos (DLP):</strong> datos estrictamente aislados sin entrenamiento público.</span>
                 </li>
               </ul>
             </div>
@@ -716,23 +744,23 @@
                     </svg>
                   </div>
                   <div>
-                    <span class="text-xs font-mono font-bold text-xe-celeste bg-teal-50 px-2.5 py-1 rounded border border-teal-200">ADOPCIÓN RÁPIDA</span>
+                    <span class="text-xs font-mono font-bold text-xe-celeste bg-teal-50 px-2.5 py-1 rounded border border-teal-200">Adopción</span>
                   </div>
                 </div>
                 </div>
-              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Cultura & People Mindset</h3>
+              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Cultura y adopción</h3>
               <ul class="text-sm lg:text-[15px] text-xe-gray space-y-3 leading-relaxed">
                 <li class="flex items-start">
                   <span class="text-xe-celeste mr-1.5 font-bold">▸</span>
-                  <span><strong>People & Culture Focus:</strong> 140 licencias para reclutamiento, onboarding y clima.</span>
+                  <span><strong>People & Culture:</strong> 140 licencias para reclutamiento, incorporación y clima.</span>
                 </li>
                 <li class="flex items-start">
                   <span class="text-xe-celeste mr-1.5 font-bold">▸</span>
-                  <span><strong>Líderes y Operaciones:</strong> 110 licencias para Finanzas, Compras y Logística.</span>
+                  <span><strong>Líderes y operaciones:</strong> 110 licencias para finanzas, compras y logística.</span>
                 </li>
                 <li class="flex items-start">
                   <span class="text-xe-celeste mr-1.5 font-bold">▸</span>
-                  <span><strong>Red de 50 Champions:</strong> Célula interna multiplicadora con acompañamiento metodológico.</span>
+                  <span><strong>Red de 50 AI Champions:</strong> célula interna multiplicadora con acompañamiento metodológico.</span>
                 </li>
               </ul>
             </div>
@@ -750,23 +778,23 @@
                     </svg>
                   </div>
                   <div>
-                    <span class="text-xs font-mono font-bold text-xe-green bg-green-50 px-2.5 py-1 rounded border border-green-200">ROI ACELERADO</span>
+                    <span class="text-xs font-mono font-bold text-xe-green bg-green-50 px-2.5 py-1 rounded border border-green-200">Diagnóstico</span>
                   </div>
                 </div>
                 </div>
-              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Finanzas & Fondo GET</h3>
+              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Diagnóstico de procesos</h3>
               <ul class="text-sm lg:text-[15px] text-xe-gray space-y-3 leading-relaxed">
                 <li class="flex items-start">
                   <span class="text-xe-green mr-1.5 font-bold">▸</span>
-                  <span><strong>Captura Presupuestal:</strong> Ejecución inmediata del remanente 2024/2025.</span>
+                  <span><strong>Mapeo de procesos:</strong> revisión con cada área para ubicar tareas repetitivas y de alto volumen.</span>
                 </li>
                 <li class="flex items-start">
                   <span class="text-xe-green mr-1.5 font-bold">▸</span>
-                  <span><strong>Fondo GET de Google:</strong> Cobertura total de horas de arquitectura y desarrollo.</span>
+                  <span><strong>Priorización:</strong> casos de uso ordenados por impacto y facilidad de implementación.</span>
                 </li>
                 <li class="flex items-start">
                   <span class="text-xe-green mr-1.5 font-bold">▸</span>
-                  <span><strong>Riesgo Cero:</strong> Grupo Modelo no desembolsa costos de ingeniería para el MVP.</span>
+                  <span><strong>Siguientes pasos:</strong> base para definir los primeros casos de uso de la fase 1.</span>
                 </li>
               </ul>
             </div>
@@ -778,10 +806,10 @@
 
       <!-- Slide Footer -->
       <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
-        <span>02 / 08</span>
-        <span class="tracking-wide">«Habilitación Estratégica · Grupo Modelo 2027»</span>
+        <span>02 / 07</span>
+        <span class="tracking-wide">Habilitación estratégica · Grupo Modelo 2027</span>
         <button onclick="goToSlide(3)" class="btn-xe-outline !py-1 text-xs">
-          Ver Arquitectura de Coexistencia →
+          Ver arquitectura de coexistencia
         </button>
       </footer>
     </section>
@@ -792,12 +820,12 @@
         <div class="flex items-center justify-between">
           <div class="xe-eyebrow">
             <span class="xe-dot bg-xe-celeste"></span>
-            <span>03. ARQUITECTURA TÉCNICA · CERO FRICCIÓN</span>
+            <span>03. Arquitectura técnica</span>
           </div>
-          <span class="text-xs font-mono text-xe-gray">Coexistencia M365 + Gemini Enterprise</span>
+          <span class="text-xs font-mono text-xe-gray">Microsoft 365 + Gemini Enterprise</span>
         </div>
         <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
-          La Arquitectura de Coexistencia
+          La arquitectura de coexistencia
         </h2>
         <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
           Gemini opera como una capa de inteligencia superior. Coexiste directamente con las herramientas de Microsoft 365, respetando permisos y protegiendo los datos con políticas DLP estrictas.
@@ -814,9 +842,9 @@
             <div class="flex items-center justify-between border-b border-xe-border pb-2.5">
               <div class="flex items-center space-x-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-xe-blue"></span>
-                <span class="text-xs font-mono uppercase tracking-wider text-xe-ink font-bold">STACK ARQUITECTÓNICO MODELO</span>
+                <span class="text-sm text-xe-ink font-semibold">Capas de la arquitectura</span>
               </div>
-              <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-green-50 text-xe-green font-bold border border-green-200">100% CERO IMPACTO EN CORREO</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-green-50 text-xe-green font-bold border border-green-200">Cero impacto en correo</span>
             </div>
 
                         <!-- SVG Isometric Sandwich with Living Levitation Motion -->
@@ -851,13 +879,13 @@
                 <polygon points="420,181 560,157 560,162 420,186" fill="rgba(146, 64, 14, 0.35)"/>
                 <!-- Central Security Shield Emblem -->
                 <circle cx="420" cy="156" r="16" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
-                <text x="420" y="161" font-family="'JetBrains Mono', monospace" font-size="14" fill="#B45309" text-anchor="middle" font-weight="bold">🛡️</text>
+                <path d="M420 146 l8 3 v6 c0 5 -3.5 8 -8 10 c-4.5 -2 -8 -5 -8 -10 v-6 z" fill="#D97706"/>
 
                 <!-- Callout Pointer & Label for Layer 2 (Floats together on right) -->
                 <line x1="560" y1="157" x2="595" y2="157" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
                 <circle cx="560" cy="157" r="4.5" fill="#D97706"/>
-                <text x="610" y="153" font-family="'Arimo', sans-serif" font-weight="700" font-size="15" fill="#92400E" text-anchor="start">Capa de Seguridad</text>
-                <text x="610" y="171" font-family="'Inter', sans-serif" font-size="13" fill="#B45309" text-anchor="start">SSO Azure AD & DLP Estricto</text>
+                <text x="610" y="153" font-family="'Arimo', sans-serif" font-weight="700" font-size="15" fill="#92400E" text-anchor="start">Capa de seguridad</text>
+                <text x="610" y="171" font-family="'Inter', sans-serif" font-size="13" fill="#B45309" text-anchor="start">SSO con Azure AD y DLP</text>
               </g>
 
               <!-- Conduits Up to Layer 1 -->
@@ -884,7 +912,7 @@
                 <line x1="280" y1="93" x2="245" y2="93" stroke="#3D63AC" stroke-width="1.5" stroke-dasharray="3 2"/>
                 <circle cx="280" cy="93" r="4.5" fill="#3D63AC"/>
                 <text x="230" y="89" font-family="'Arimo', sans-serif" font-weight="700" font-size="15" fill="#1E40AF" text-anchor="end">Gemini Enterprise</text>
-                <text x="230" y="107" font-family="'Inter', sans-serif" font-size="13" fill="#1E293B" text-anchor="end">Standalone · 300 Superusuarios</text>
+                <text x="230" y="107" font-family="'Inter', sans-serif" font-size="13" fill="#1E293B" text-anchor="end">300 superusuarios</text>
               </g>
             </svg>
 
@@ -901,7 +929,7 @@
           <div class="xe-card p-4 ribbon-green bg-[#FFFEF8] space-y-1.5">
             <div class="flex items-center space-x-2">
               <span class="w-5 h-5 rounded-full bg-green-50 text-xe-green font-mono font-bold text-xs flex items-center justify-center border border-green-200">✓</span>
-              <h4 class="font-display font-bold text-base text-xe-ink">Privacidad y Cumplimiento Total</h4>
+              <h4 class="font-display font-bold text-base text-xe-ink">Privacidad y cumplimiento total</h4>
             </div>
             <p class="text-sm text-xe-gray leading-relaxed pl-7">
               Google Cloud garantiza contractualmente que los datos, prompts y documentos de Grupo Modelo <strong>jamás se utilizan para reentrenar modelos públicos</strong> ni son accesibles por otras entidades.
@@ -911,7 +939,7 @@
           <div class="xe-card p-4 ribbon-blue bg-[#FFFEF8] space-y-1.5">
             <div class="flex items-center space-x-2">
               <span class="w-5 h-5 rounded-full bg-blue-50 text-xe-blue font-mono font-bold text-xs flex items-center justify-center border border-blue-200">✓</span>
-              <h4 class="font-display font-bold text-base text-xe-ink">Cero Migración ni Cambio de Hábitos</h4>
+              <h4 class="font-display font-bold text-base text-xe-ink">Cero migración ni cambio de hábitos</h4>
             </div>
             <p class="text-sm text-xe-gray leading-relaxed pl-7">
               Los 300 usuarios continúan utilizando su cliente de correo Outlook y Teams de forma habitual. Gemini se consume como portal de trabajo web inteligente, eliminando la resistencia al cambio.
@@ -921,10 +949,10 @@
           <div class="xe-card p-4 ribbon-gold bg-[#FFFEF8] space-y-1.5">
             <div class="flex items-center space-x-2">
               <span class="w-5 h-5 rounded-full bg-amber-50 text-amber-700 font-mono font-bold text-xs flex items-center justify-center border border-amber-200">✓</span>
-              <h4 class="font-display font-bold text-base text-xe-ink">Conexión Segura a Repositorios Corporativos</h4>
+              <h4 class="font-display font-bold text-base text-xe-ink">Conectores nativos con Microsoft 365</h4>
             </div>
             <p class="text-sm text-xe-gray leading-relaxed pl-7">
-              GE App indexa de forma nativa SharePoint, Google Drive y sistemas internos, <strong>heredando los mismos permisos y listas de control de acceso (ACLs)</strong> ya definidos en Azure AD.
+              Gemini Enterprise tiene conectores nativos al ecosistema Microsoft 365, como SharePoint, OneDrive, Outlook y Teams, <strong>respetando los mismos permisos y listas de control de acceso</strong> ya definidos en Azure AD.
             </p>
           </div>
 
@@ -934,30 +962,208 @@
 
       <!-- Slide Footer -->
       <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
-        <span>03 / 08</span>
-        <span class="tracking-wide">«Arquitectura de Coexistencia · Grupo Modelo 2027»</span>
+        <span>03 / 07</span>
+        <span class="tracking-wide">Arquitectura de coexistencia · Grupo Modelo 2027</span>
         <button onclick="goToSlide(4)" class="btn-xe-outline !py-1 text-xs">
-          Ver Metodología 70/20/10 →
+          Ver roadmap
         </button>
       </footer>
     </section>
 
-    <!-- ==================== SLIDE 4: MOTOR CULTURAL 70-20-10 & RED CHAMPIONS (PDF P.4 & P.6) ==================== -->
+    <!-- ==================== SLIDE 4: ROADMAP 2026-2027 (MATRIZ MULTIANUAL - PDF P.7 & 9-11) ==================== -->
     <section class="slide" data-slide="4">
-      <!-- Xertica Cuadrados watermark -->
-      <div class="absolute -bottom-8 -right-8 w-44 h-44 opacity-15 pointer-events-none -z-0">
-        <img src="assets/Figura Xertica.ai - Cuadrados 1.png" alt="" class="w-full h-full object-contain" />
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-blue"></span>
+            <span>04. Horizonte de ejecución</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs text-xe-gray hidden md:inline">Usa <kbd class="px-1 py-0.5 rounded bg-white border border-xe-border font-mono text-[10px]">←</kbd> <kbd class="px-1 py-0.5 rounded bg-white border border-xe-border font-mono text-[10px]">→</kbd> para recorrer las fases</span>
+            <button onclick="toggleRoadmapViewMode()" id="viewModeToggleBtn" class="px-3 py-1 rounded-lg border border-xe-border bg-[#FFFEF8] hover:bg-[#F5F0E8] text-xs font-mono font-semibold text-xe-ink transition-colors flex items-center gap-1.5 shadow-sm">
+              
+              <span id="viewModeText">Ver matriz completa</span>
+            </button>
+          </div>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          Roadmap estratégico 2026-2027
+        </h2>
       </div>
+
+      <!-- ROADMAP ENGINE CONTAINER -->
+      <div class="my-auto py-2 space-y-3">
+        
+        <!-- Interactive Phase Stepper Rail with Dedicated Xertica Progress Bar -->
+        <div class="relative bg-[#FFFEF8] border border-xe-borderDark rounded-xl p-2.5 shadow-sm z-10">
+          
+          <!-- 4 Interactive Node Buttons (Clean, Solid Cards with Zero Overlap) -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5" id="roadmapNodeList">
+            
+            <!-- Node 0 -->
+            <button onclick="setRoadmapPhase(0)" id="nodeBtn0" class="roadmap-node-btn active-node p-3 rounded-lg border-2 border-xe-ink bg-white flex items-center space-x-2.5 text-left shadow-sm transition-all cursor-pointer">
+              <span class="node-badge w-7 h-7 rounded-lg bg-xe-blue text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">0</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-xe-ink font-display truncate">Fase 0: Fundación</div>
+                <div class="text-[11px] font-mono text-xe-muted truncate">Q4 2026 · 300 superusuarios</div>
+              </div>
+            </button>
+
+            <!-- Node 1 -->
+            <button onclick="setRoadmapPhase(1)" id="nodeBtn1" class="roadmap-node-btn p-3 rounded-lg border border-xe-border bg-[#F5F0E8]/70 flex items-center space-x-2.5 text-left opacity-80 hover:opacity-100 transition-all cursor-pointer">
+              <span class="node-badge w-7 h-7 rounded-lg bg-xe-celeste text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">1</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-xe-ink font-display truncate">Fase 1: Habilitación</div>
+                <div class="text-[11px] font-mono text-xe-muted truncate">Q1 2027 · Champions y casos de uso</div>
+              </div>
+            </button>
+
+            <!-- Node 2 -->
+            <button onclick="setRoadmapPhase(2)" id="nodeBtn2" class="roadmap-node-btn p-3 rounded-lg border border-xe-border bg-[#F5F0E8]/70 flex items-center space-x-2.5 text-left opacity-80 hover:opacity-100 transition-all cursor-pointer">
+              <span class="node-badge w-7 h-7 rounded-lg bg-amber-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-xe-ink font-display truncate">Fase 2: Despliegue y optimización</div>
+                <div class="text-[11px] font-mono text-xe-muted truncate">Q2 2027 · Automatización y operaciones</div>
+              </div>
+            </button>
+
+            <!-- Node 3 -->
+            <button onclick="setRoadmapPhase(3)" id="nodeBtn3" class="roadmap-node-btn p-3 rounded-lg border border-xe-border bg-[#F5F0E8]/70 flex items-center space-x-2.5 text-left opacity-80 hover:opacity-100 transition-all cursor-pointer">
+              <span class="node-badge w-7 h-7 rounded-lg bg-xe-green text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">3</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-xe-ink font-display truncate">Fase 3: Evolución cultural</div>
+                <div class="text-[11px] font-mono text-xe-muted truncate">S2 2027 · Agentes y CoE</div>
+              </div>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- DYNAMIC CINEMATIC STAGE (Interactive Phase View - Centered Spotlight with Xertica Brand Geometry) -->
+        <div id="roadmapStageContainer" class="relative flex items-center justify-center">
+          
+          
+
+          <!-- Ambient Frosted Halo Backdrop -->
+          <div class="absolute inset-0 max-w-2xl mx-auto rounded-3xl bg-gradient-to-r from-blue-100/30 via-teal-100/20 to-green-100/20 blur-xl pointer-events-none -z-10"></div>
+          
+          <!-- Focused Centered Stage Card with Frosted Glass -->
+          <div id="roadmapStageCard" class="w-full max-w-3xl mx-auto xe-card p-5 bg-[#FFFEF8]/95 backdrop-blur-xl border border-xe-borderDark/25 shadow-xl rounded-2xl space-y-3 relative z-10">
+            <!-- Dynamic concentrated phase details injected by renderRoadmapPhase() -->
+          </div>
+        </div>
+
+        <!-- FULL COMPARATIVE MATRIX TABLE (Toggled View) -->
+        <div id="roadmapMatrixContainer" class="hidden xe-card overflow-hidden border-xe-borderDark bg-[#FFFEF8]">
+          <div class="grid grid-cols-12 border-b border-xe-border bg-[#F5F0E8]/70 text-xs lg:text-sm font-mono font-bold text-xe-ink py-2.5 px-4">
+            <div class="col-span-3">Dimensión</div>
+            <div class="col-span-2 text-center text-xe-blue">Fase 0 (Q4 2026)</div>
+            <div class="col-span-2 text-center text-xe-celeste">Fase 1 (Q1 2027)</div>
+            <div class="col-span-2 text-center text-amber-600">Fase 2 (Q2 2027)</div>
+            <div class="col-span-3 text-center text-xe-green">Fase 3 (S2 2027)</div>
+          </div>
+
+          <!-- Row 1: Licenciamiento y diagnóstico -->
+          <div class="grid grid-cols-12 border-b border-xe-border py-2.5 px-4 text-xs items-center hover:bg-[#F5F0E8]/30">
+            <div class="col-span-3 font-display font-bold text-sm lg:text-base text-xe-ink">
+              1. Licenciamiento y diagnóstico
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Activación de 300 licencias y diagnóstico de procesos
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Definición de primeros casos de uso
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Seguimiento de uso por área
+            </div>
+            <div class="col-span-3 text-center text-sm text-xe-gray">
+              Plan de escala con base en resultados
+            </div>
+          </div>
+
+          <!-- Row 2: Despliegue Técnico -->
+          <div class="grid grid-cols-12 border-b border-xe-border py-2.5 px-4 text-xs items-center bg-white">
+            <div class="col-span-3 font-display font-bold text-sm lg:text-base text-xe-ink">
+              2. Despliegue técnico
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              SSO con Azure AD y políticas DLP
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Integración con SharePoint y Drive
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Integración con sistemas core
+            </div>
+            <div class="col-span-3 text-center text-sm text-xe-gray">
+              BigQuery, Vertex AI y agentes autónomos
+            </div>
+          </div>
+
+          <!-- Row 3: Adopción Cultural -->
+          <div class="grid grid-cols-12 border-b border-xe-border py-2.5 px-4 text-xs items-center hover:bg-[#F5F0E8]/30">
+            <div class="col-span-3 font-display font-bold text-sm lg:text-base text-xe-ink">
+              3. Adopción cultural
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Selección de 50 AI Champions
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Despliegue de la metodología 70-20-10
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Retos de innovación y foros de co-creación
+            </div>
+            <div class="col-span-3 text-center text-sm text-xe-gray">
+              Cultura de IA y centro de excelencia (CoE)
+            </div>
+          </div>
+
+          <!-- Row 4: Impacto de Negocio -->
+          <div class="grid grid-cols-12 py-2.5 px-4 text-xs items-center bg-white">
+            <div class="col-span-3 font-display font-bold text-sm lg:text-base text-xe-ink">
+              4. Impacto de negocio
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Mapa de procesos con potencial de automatización
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Casos de uso para posibles MVP en People & Culture
+            </div>
+            <div class="col-span-2 text-center text-sm text-xe-gray">
+              Primeras automatizaciones en compras y finanzas
+            </div>
+            <div class="col-span-3 text-center text-sm text-xe-gray font-medium text-xe-ink">
+              Escala a operaciones y logística
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slide Footer -->
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>04 / 07</span>
+        <span class="tracking-wide">Roadmap 2026-2027 · Grupo Modelo</span>
+        <button onclick="goToSlide(5)" class="btn-xe-outline !py-1 text-xs">
+          Ver motor cultural
+        </button>
+      </footer>
+</section>
+
+    <!-- ==================== SLIDE 5: MOTOR CULTURAL 70-20-10 & RED CHAMPIONS (PDF P.4 & P.6) ==================== -->
+    <section class="slide" data-slide="5">
       <div class="space-y-1">
         <div class="flex items-center justify-between">
           <div class="xe-eyebrow">
             <span class="xe-dot bg-xe-coral"></span>
-            <span>04. GOBERNANZA Y TRANSFORMACIÓN CULTURAL</span>
+            <span>05. Gobierno y transformación cultural</span>
           </div>
           <span class="text-xs font-mono text-xe-gray">Metodología 70-20-10 · Red AI Champions</span>
         </div>
         <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
-          Motor Cultural: 70-20-10 y Red de Champions
+          Motor cultural: 70-20-10 y red de champions
         </h2>
         <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
           La adopción no se logra con manuales teóricos, sino integrando la IA en la práctica operativa diaria y creando una red de líderes internos guiados por la célula de arquitectura de Xertica.
@@ -965,18 +1171,18 @@
       </div>
 
       <!-- 2 BESPOKE DIAGRAMS SIDE BY SIDE: GEARS (PDF P.4) + RADIAL MIND MAP (PDF P.6) -->
-      <div class="grid grid-cols-12 gap-6 my-auto items-stretch py-2">
+      <div class="grid grid-cols-12 gap-5 my-auto items-stretch py-1">
         
         <!-- Left: Motor 70-20-10 with 3 Interlocking Rotating Gears (PDF P.4) -->
-        <div class="col-span-12 lg:col-span-6 xe-card p-5 bg-[#FFFEF8] flex flex-col justify-between space-y-4">
+        <div class="col-span-12 lg:col-span-6 xe-card p-4 bg-[#FFFEF8] flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between border-b border-xe-border pb-2">
-            <span class="text-xs font-mono uppercase tracking-wider text-xe-gray font-bold">MOTOR DE TRANSFORMACIÓN CULTURAL (70-20-10)</span>
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-blue-50 text-xe-blue font-bold border border-blue-200">APRENDIZAJE EN ACCIÓN</span>
+            <span class="text-sm text-xe-gray font-semibold">Motor de transformación cultural (70-20-10)</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-blue-50 text-xe-blue font-bold border border-blue-200">Aprendizaje en acción</span>
           </div>
 
           <!-- Interlocking Gears Animated SVG -->
-          <div class="flex items-center justify-center py-2">
-            <svg class="w-full max-w-[340px] h-32" viewBox="0 0 300 130" fill="none">
+          <div class="flex items-center justify-center">
+            <svg class="w-full max-w-[320px] h-28" viewBox="0 0 300 130" fill="none">
               <!-- Big Gear: 70% (Azul Xertica) -->
               <g class="rotate-cw">
                 <circle cx="65" cy="65" r="46" fill="#3D63AC" opacity="0.15"/>
@@ -1004,29 +1210,29 @@
           </div>
 
           <!-- 3 Structured Methodology Bands -->
-          <div class="space-y-2.5">
-            <div class="p-2.5 rounded-lg border-l-4 border-l-xe-blue bg-[#F5F0E8]/70 border border-xe-border">
-              <div class="text-base font-bold text-xe-ink font-display">70% Experiencia Práctica (El Día a Día)</div>
-              <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Creación de agentes sin código para Talento, Finanzas, Compras y Cadena de Suministro.</div>
+          <div class="space-y-2">
+            <div class="p-2 rounded-lg border-l-4 border-l-xe-blue bg-[#F5F0E8]/70 border border-xe-border">
+              <div class="text-base font-bold text-xe-ink font-display">70% experiencia práctica (el día a día)</div>
+              <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Creación de agentes sin código para talento, finanzas, compras y cadena de suministro.</div>
             </div>
 
-            <div class="p-2.5 rounded-lg border-l-4 border-l-xe-celeste bg-[#F5F0E8]/70 border border-xe-border">
-              <div class="text-base font-bold text-xe-ink font-display">20% Aprendizaje Interactivo (Talleres en Vivo)</div>
+            <div class="p-2 rounded-lg border-l-4 border-l-xe-celeste bg-[#F5F0E8]/70 border border-xe-border">
+              <div class="text-base font-bold text-xe-ink font-display">20% aprendizaje interactivo (talleres en vivo)</div>
               <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Ingeniería de prompts, retos departamentales, gamificación y cápsulas asincrónicas.</div>
             </div>
 
-            <div class="p-2.5 rounded-lg border-l-4 border-l-amber-600 bg-[#F5F0E8]/70 border border-xe-border">
-              <div class="text-base font-bold text-xe-ink font-display">10% Soporte Especializado (Mentoría 1:1)</div>
+            <div class="p-2 rounded-lg border-l-4 border-l-amber-600 bg-[#F5F0E8]/70 border border-xe-border">
+              <div class="text-base font-bold text-xe-ink font-display">10% soporte especializado (mentoría 1:1)</div>
               <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Arquitectos de Xertica desbloqueando casos complejos de negocio con los líderes.</div>
             </div>
           </div>
         </div>
 
         <!-- Right: Radial Mind Map (Colleague's Page 6) -->
-        <div class="col-span-12 lg:col-span-6 xe-card p-5 bg-[#FFFEF8] flex flex-col justify-between space-y-4">
+        <div class="col-span-12 lg:col-span-6 xe-card p-4 bg-[#FFFEF8] flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between border-b border-xe-border pb-2">
-            <span class="text-xs font-mono uppercase tracking-wider text-xe-gray font-bold">GOBERNANZA Y RED "AI CHAMPIONS"</span>
-            <span class="text-xs font-mono px-2.5 py-1 rounded bg-green-50 text-xe-green font-bold border border-green-200">50 LÍDERES MULTIPLICADORES</span>
+            <span class="text-sm text-xe-gray font-semibold">Gobierno y red de AI Champions</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-green-50 text-xe-green font-bold border border-green-200">50 líderes multiplicadores</span>
           </div>
 
           <!-- Mind Map Graphic Area with SVG Conduit Connections -->
@@ -1045,11 +1251,11 @@
             </svg>
 
             <!-- Center Core Hub -->
-            <div class="flex justify-center mb-6 relative z-10">
+            <div class="flex justify-center mb-4 relative z-10">
               <div class="px-4 py-2 rounded-lg bg-[#1E1E1E] text-white text-center shadow-md border border-neutral-700">
-                <div class="text-[10px] font-mono text-xe-yellow uppercase tracking-wider font-bold">CÉLULA DE ARQUITECTURA E IA</div>
+                <div class="text-[11px] text-xe-yellow font-semibold">Célula de arquitectura e IA</div>
                 <div class="text-xs font-bold font-display mt-0.5 flex items-center justify-center gap-1.5">
-                  <span>Alianza Tecnológica Xertica.ai</span>
+                  <span>Alianza tecnológica Xertica.ai</span>
                 </div>
               </div>
             </div>
@@ -1061,31 +1267,31 @@
                   <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
                   <span class="font-bold text-base text-xe-ink font-display">People & Culture</span>
                 </div>
-                <div class="text-sm text-xe-gray">15 Champions · Clima y HR</div>
+                <div class="text-sm text-xe-gray">15 champions · Clima y RH</div>
               </div>
 
               <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-teal-200 shadow-sm">
                 <div class="flex items-center space-x-1.5 mb-1">
                   <span class="w-2 h-2 rounded-full bg-xe-celeste"></span>
-                  <span class="font-bold text-base text-xe-ink font-display">Finanzas & Control</span>
+                  <span class="font-bold text-base text-xe-ink font-display">Finanzas y control</span>
                 </div>
-                <div class="text-sm text-xe-gray">12 Champions · Presupuestos</div>
+                <div class="text-sm text-xe-gray">12 champions · Presupuestos</div>
               </div>
 
               <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-green-200 shadow-sm">
                 <div class="flex items-center space-x-1.5 mb-1">
                   <span class="w-2 h-2 rounded-full bg-xe-green"></span>
-                  <span class="font-bold text-base text-xe-ink font-display">Compras & Abastecimiento</span>
+                  <span class="font-bold text-base text-xe-ink font-display">Compras y abastecimiento</span>
                 </div>
-                <div class="text-sm text-xe-gray">13 Champions · Contratos</div>
+                <div class="text-sm text-xe-gray">13 champions · Contratos</div>
               </div>
 
               <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-orange-200 shadow-sm">
                 <div class="flex items-center space-x-1.5 mb-1">
                   <span class="w-2 h-2 rounded-full bg-xe-orange"></span>
-                  <span class="font-bold text-base text-xe-ink font-display">Operaciones & Supply</span>
+                  <span class="font-bold text-base text-xe-ink font-display">Operaciones y logística</span>
                 </div>
-                <div class="text-sm text-xe-gray">10 Champions · Logística</div>
+                <div class="text-sm text-xe-gray">10 champions · Cadena de suministro</div>
               </div>
             </div>
 
@@ -1093,7 +1299,7 @@
 
           <!-- Multiplier Impact Statement -->
           <div class="text-xs lg:text-sm text-xe-gray font-medium bg-[#FFFEF8] p-3.5 rounded-lg border border-xe-border">
-            <strong>Impacto Directo:</strong> Cada Champion lidera la adopción de 5 a 6 usuarios en su área, alcanzando <strong>>85% de uso semanal activo</strong> en los primeros 60 días.
+            <strong>Impacto directo:</strong> cada champion lidera la adopción de 5 a 6 usuarios en su área, alcanzando <strong>>85% de uso semanal activo</strong> en los primeros 60 días.
           </div>
         </div>
 
@@ -1101,26 +1307,225 @@
 
       <!-- Slide Footer -->
       <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
-        <span>04 / 08</span>
-        <span class="tracking-wide">«Motor Cultural y Red Champions · Grupo Modelo 2027»</span>
-        <button onclick="goToSlide(5)" class="btn-xe-outline !py-1 text-xs">
-          Ver Ecosistema de Agentes y GET →
+        <span>05 / 07</span>
+        <span class="tracking-wide">Motor cultural y red de champions · Grupo Modelo 2027</span>
+        <button onclick="goToSlide(6)" class="btn-xe-yellow !py-1 text-xs font-bold">
+          Ver cómo empezar
         </button>
       </footer>
     </section>
 
-    <!-- ==================== SLIDE 5: ECOSISTEMA DE AGENTES & FONDO GET (PDF P.11 & GET GUIDELINES) ==================== -->
-    <section class="slide" data-slide="5">
+    <!-- ==================== SLIDE 6: ¿CÓMO PODEMOS EMPEZAR YA? (ASCENDING RAIL CONVEYOR - PDF P.8 & P.14) ==================== -->
+    <section class="slide" data-slide="6">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-coral"></span>
+            <span>06. Propuesta de arranque</span>
+          </div>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          ¿Cómo podemos empezar ya?
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          Propuesta de arranque: <strong>300 licencias de Gemini Enterprise</strong> con acompañamiento metodológico de Xertica, un programa de adopción y un diagnóstico de automatización de procesos.
+        </p>
+      </div>
+
+      <!-- BESPOKE ASCENDING RAIL / INDUSTRIAL CONVEYOR PIPELINE -->
+      <div class="my-auto py-3 space-y-5">
+        
+        <!-- Rail Track Assembly with 4 Industrial Nodes (Colleague's Page 8 & 14) -->
+        <div class="relative bg-[#FFFEF8] border border-xe-borderDark rounded-2xl p-6 shadow-sm overflow-hidden">
+          
+          <!-- Background Subway / Conveyor Track Line -->
+          <div class="hidden md:block absolute top-[44px] left-12 right-12 h-1 bg-[#E3DFD5] z-0">
+            <!-- Animated Progress Filament -->
+            <div class="h-full bg-gradient-to-r from-xe-blue via-xe-celeste to-xe-green w-full"></div>
+          </div>
+
+          <!-- 4 Connected Pipeline Stations -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+            
+            <!-- Station 1: Formalizar Contrato -->
+            <div class="rail-node flex flex-col justify-between space-y-3">
+              <div>
+                <!-- Top Node Badge on Track -->
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-12 h-12 rounded-xl bg-xe-blue text-white font-mono font-bold text-base flex items-center justify-center shadow-md">
+                    01
+                  </div>
+                  <span class="text-xs font-mono font-bold text-xe-blue bg-blue-50 px-2.5 py-1 rounded border border-blue-200">Q4 2026</span>
+                </div>
+                <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Formalizar licenciamiento</h4>
+                <p class="text-sm lg:text-[15px] text-xe-gray font-medium mt-1 leading-relaxed">
+                  Formalización de las 300 licencias de Gemini Enterprise para los usuarios clave.
+                </p>
+              </div>
+              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed font-medium">
+                <strong>Entregable:</strong> activación de licencias en consola.
+              </div>
+            </div>
+
+            <!-- Station 2: Registro Proyecto GET -->
+            <div class="rail-node flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-12 h-12 rounded-xl bg-xe-celeste text-white font-mono font-bold text-base flex items-center justify-center shadow-md">
+                    02
+                  </div>
+                  <span class="text-xs font-mono font-bold text-xe-celeste bg-teal-50 px-2.5 py-1 rounded border border-teal-200">Días 1-5</span>
+                </div>
+                <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Programa de adopción</h4>
+                <p class="text-sm lg:text-[15px] text-xe-gray font-medium mt-1 leading-relaxed">
+                  Arranque del programa AI Champions y del modelo 70-20-10 con los líderes de cada área.
+                </p>
+              </div>
+              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed font-medium">
+                <strong>Entregable:</strong> red de champions y plan de adopción.
+              </div>
+            </div>
+
+            <!-- Station 3: Habilitación SSO & DLP -->
+            <div class="rail-node flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-12 h-12 rounded-xl bg-xe-green text-white font-mono font-bold text-base flex items-center justify-center shadow-md">
+                    03
+                  </div>
+                  <span class="text-xs font-mono font-bold text-xe-green bg-green-50 px-2.5 py-1 rounded border border-green-200">Semanas 1-2</span>
+                </div>
+                <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Diagnóstico</h4>
+                <p class="text-sm lg:text-[15px] text-xe-gray font-medium mt-1 leading-relaxed">
+                  Evaluación de automatización de procesos con cada área para identificar y priorizar casos de uso.
+                </p>
+              </div>
+              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed font-medium">
+                <strong>Entregable:</strong> mapa de procesos y casos de uso priorizados.
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Slide Footer (NO "Alianza Tecnológica · Xertica.ai") -->
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>06 / 07</span>
+        <span class="tracking-wide">Propuesta de arranque · Grupo Modelo 2027</span>
+        <button onclick="goToSlide(7)" class="btn-xe-outline !py-1 text-xs">
+          Ver cierre
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 7: CIERRE ESTRATÉGICO · VISIÓN 2027 ==================== -->
+    <section class="slide" data-slide="7">
+      
+      <!-- Top Eyebrow -->
+      <div class="flex items-center justify-between border-b border-xe-border/60 pb-2">
+        <div class="xe-eyebrow">
+          <span class="xe-dot bg-xe-coral"></span>
+          <span>07. Cierre y visión 2027</span>
+        </div>
+        <span class="text-xs font-mono text-xe-gray font-medium">Grupo Modelo · Google Cloud · Xertica</span>
+      </div>
+
+      <!-- Main Stage: Official Website Hero Layout -->
+      <div class="grid grid-cols-12 gap-8 lg:gap-12 my-auto items-center py-2">
+        
+        <!-- Left: Massive Display Swiss Typography -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col justify-center space-y-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-stone-100 border border-stone-200">
+              <span class="w-2 h-2 rounded-full bg-xe-coral"></span>
+              <span class="text-xs font-semibold text-xe-ink">Alianza estratégica 2026-2027</span>
+            </div>
+
+            <!-- Massive Display Typography identical to official xertica.ai -->
+            <h1 class="display-title font-black text-5xl sm:text-6xl lg:text-[72px] text-xe-ink tracking-tight leading-[0.92]">
+              Activa los<br>
+              superpoderes<br>
+              de la IA
+            </h1>
+
+            <p class="text-xl sm:text-2xl font-display font-medium text-xe-gray tracking-tight pt-1">
+              Construyamos juntos una empresa impulsada por agentes.
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-xe-gray leading-relaxed max-w-lg">
+            Habilitación de <strong>300 usuarios clave</strong> sobre Microsoft 365, con un programa de adopción cultural y un diagnóstico de procesos para definir los siguientes pasos.
+          </p>
+
+          <!-- Key Metrics Pills -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-bold text-xe-ink shadow-2xs">
+              <span class="text-xe-blue">●</span> 300 licencias
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-bold text-xe-ink shadow-2xs">
+              <span class="text-xe-green">●</span> 50 AI Champions
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-bold text-xe-ink shadow-2xs">
+              <span class="text-xe-celeste">●</span> Coexistencia con Microsoft 365
+            </span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 flex items-center space-x-3.5">
+            <button onclick="goToSlide(4)" class="btn-xe-yellow text-sm font-bold !py-3 !px-6 shadow-sm hover:shadow transition-all">
+              Revisar el roadmap
+            </button>
+            <button onclick="goToSlide(1)" class="btn-xe-outline text-xs !py-3 !px-4 hover:border-xe-ink transition-all">
+              Volver a la portada
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Official Geometric Artwork (Mosaico) -->
+        <div class="col-span-12 lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[420px] aspect-square rounded-2xl overflow-hidden shadow-lg border border-xe-borderDark">
+            <img src="assets/Figura Xertica.ai - Mosaico.png" alt="Xertica Geometric Artwork" class="w-full h-full object-cover" />
+            
+            <!-- Floating Executive Seal Badge -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-xe-border rounded-xl p-3.5 shadow-md flex items-center justify-between">
+              <div class="space-y-0.5">
+                <div class="text-[11px] font-semibold text-xe-muted">Alianza tecnológica</div>
+                <div class="text-xs sm:text-sm font-display font-bold text-xe-ink">Grupo Modelo · Google Cloud · Xertica</div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-1 rounded bg-green-50 text-xe-green border border-green-200 shrink-0">
+                Fase 0 lista
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slide Footer -->
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>07 / 07</span>
+        <span class="tracking-wide">Grupo Modelo · Roadmap de IA 2027 · Xertica y Google Cloud</span>
+        <button onclick="goToSlide(8)" class="btn-xe-outline !py-1 text-xs">
+          Ver anexo
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 8 (ANEXO): ECOSISTEMA DE AGENTES & FONDO GET (PDF P.11 & GET GUIDELINES) ==================== -->
+    <section class="slide" data-slide="8">
       <div class="space-y-1">
         <div class="flex items-center justify-between">
           <div class="xe-eyebrow">
             <span class="xe-dot bg-xe-green"></span>
-            <span>05. CAPACIDADES DE AGENTES Y FONDO DE TRANSFORMACIÓN GET</span>
+            <span>Anexo · Capacidades de agentes y fondo GET</span>
           </div>
-          <span class="text-xs font-mono text-xe-gray">Cofinanciamiento Oficial Google Cloud</span>
+          <span class="text-xs font-mono text-xe-gray">Material de referencia</span>
         </div>
         <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
-          Ecosistema de Agentes y Apalancamiento GET
+          Ecosistema de agentes y apalancamiento GET
         </h2>
         <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
           El Fondo GET de Google Cloud subvenciona el desarrollo de MVPs de agentes sobre la suite de Gemini Enterprise, conectando fuentes de datos sin costo adicional de desarrollo o arquitectura para Grupo Modelo.
@@ -1136,7 +1541,7 @@
             
             <!-- Left: GE App (Punto de Entrada) -->
             <div class="md:col-span-3 bg-neutral-800/90 border border-neutral-700 rounded-lg p-3 text-center md:text-left">
-              <span class="text-xs font-mono text-xe-celeste font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">EMPLEADOS</span>
+              <span class="text-xs font-mono text-xe-celeste font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">Empleados</span>
               <div class="text-base font-bold font-display mt-1 text-white">GE App</div>
               <div class="text-xs text-neutral-300 mt-0.5">Agent Designer sin código · Búsqueda empresarial unificada</div>
             </div>
@@ -1150,9 +1555,9 @@
 
             <!-- Center: Conectores y Fuentes de Datos -->
             <div class="md:col-span-4 bg-neutral-800/90 border border-neutral-700 rounded-lg p-3 text-center md:text-left">
-              <span class="text-xs font-mono text-xe-yellow font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">CONEXIÓN SEGURA</span>
-              <div class="text-base font-bold font-display mt-1 text-white">Conectores de Datos Modelo</div>
-              <div class="text-xs text-neutral-300 mt-0.5">SharePoint · SAP · OneDrive · Google Drive · DLP Aislado</div>
+              <span class="text-xs font-mono text-xe-yellow font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">Conexión segura</span>
+              <div class="text-base font-bold font-display mt-1 text-white">Conectores de datos de Grupo Modelo</div>
+              <div class="text-xs text-neutral-300 mt-0.5">SharePoint · SAP · OneDrive · Google Drive · DLP aislado</div>
             </div>
 
             <!-- Conduit 2 -->
@@ -1164,9 +1569,9 @@
 
             <!-- Right: GE Agent Platform / Vertex AI / BigQuery -->
             <div class="md:col-span-3 bg-neutral-800/90 border border-neutral-700 rounded-lg p-3 text-center md:text-left">
-              <span class="text-xs font-mono text-xe-green font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">PLATAFORMA CORE</span>
+              <span class="text-xs font-mono text-xe-green font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">Plataforma central</span>
               <div class="text-base font-bold font-display mt-1 text-white">GE Agent Platform</div>
-              <div class="text-xs text-neutral-300 mt-0.5">BigQuery · Vertex AI · Runtime de larga duración</div>
+              <div class="text-xs text-neutral-300 mt-0.5">BigQuery · Vertex AI · Ejecución de larga duración</div>
             </div>
 
           </div>
@@ -1178,7 +1583,7 @@
           <!-- Box 1: GE App Financiado -->
           <div class="xe-card p-4 ribbon-blue bg-[#FFFEF8] space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-base lg:text-lg font-bold text-xe-blue font-display">1. GE App (Empleados)</span>
+              <span class="text-base lg:text-lg font-bold text-xe-blue font-display">1. GE App (empleados)</span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold">Subsidio GET</span>
             </div>
             <p class="text-sm lg:text-[15px] text-xe-gray font-medium leading-relaxed">
@@ -1192,11 +1597,11 @@
           <!-- Box 2: GE CX Financiado -->
           <div class="xe-card p-4 ribbon-celeste bg-[#FFFEF8] space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-base lg:text-lg font-bold text-xe-celeste font-display">2. GE CX (Servicio & Soporte)</span>
+              <span class="text-base lg:text-lg font-bold text-xe-celeste font-display">2. GE CX (servicio y soporte)</span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-xe-celeste font-bold">Subsidio GET</span>
             </div>
             <p class="text-sm lg:text-[15px] text-xe-gray font-medium leading-relaxed">
-              Agentes multimodales y de voz para contact centers y mesas de ayuda internas: Agent Assist para asesores y CX Insights.
+              Agentes multimodales y de voz para centros de contacto y mesas de ayuda internas: Agent Assist para asesores y CX Insights.
             </p>
             <div class="p-2 rounded bg-teal-50/50 border border-teal-100 text-sm text-xe-ink leading-relaxed">
               <strong>Qué financia GET aquí:</strong> MVP de agente virtual en 2 o 3 casos de uso de alto volumen o célula piloto de Agent Assist.
@@ -1223,428 +1628,11 @@
 
       <!-- Slide Footer -->
       <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
-        <span>05 / 08</span>
-        <span class="tracking-wide">«Ecosistema de Agentes y Fondo GET — Google Cloud & Xertica.ai»</span>
-        <button onclick="goToSlide(6)" class="btn-xe-yellow !py-1 text-xs font-bold">
-          Ver Propuesta de Arranque Inmediato →
-        </button>
-      </footer>
-    </section>
-
-    <!-- ==================== SLIDE 6: ¿CÓMO PODEMOS EMPEZAR YA? (ASCENDING RAIL CONVEYOR - PDF P.8 & P.14) ==================== -->
-    <section class="slide" data-slide="6">
-      <div class="space-y-1">
-        <div class="flex items-center justify-between">
-          <div class="xe-eyebrow">
-            <span class="xe-dot bg-xe-coral"></span>
-            <span>06. RUTA DE ACCESO INMEDIATO · PROPUESTA EJECUTIVA</span>
-          </div>
-          <span class="text-xs font-mono text-xe-gray">Ventana de Cierre Q4 · Arranque en 30 Días</span>
-        </div>
-        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
-          ¿Cómo Podemos Empezar Ya?
-        </h2>
-        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
-          Propuesta de arranque rápido: <strong>300 licencias de Gemini Enterprise</strong> con acompañamiento metodológico de Xertica y <strong>100% de desarrollo y arquitectura subvencionados</strong> por Google Cloud (Fondo GET).
-        </p>
-      </div>
-
-      <!-- BESPOKE ASCENDING RAIL / INDUSTRIAL CONVEYOR PIPELINE -->
-      <div class="my-auto py-3 space-y-5">
-        
-        <!-- Rail Track Assembly with 4 Industrial Nodes (Colleague's Page 8 & 14) -->
-        <div class="relative bg-[#FFFEF8] border border-xe-borderDark rounded-2xl p-6 shadow-sm overflow-hidden">
-          
-          <!-- Background Subway / Conveyor Track Line -->
-          <div class="hidden md:block absolute top-[44px] left-12 right-12 h-1 bg-[#E3DFD5] z-0">
-            <!-- Animated Progress Filament -->
-            <div class="h-full bg-gradient-to-r from-xe-blue via-xe-celeste to-xe-green w-3/4"></div>
-          </div>
-
-          <!-- 4 Connected Pipeline Stations -->
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
-            
-            <!-- Station 1: Formalizar Contrato -->
-            <div class="rail-node flex flex-col justify-between space-y-3">
-              <div>
-                <!-- Top Node Badge on Track -->
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-12 h-12 rounded-xl bg-xe-blue text-white font-mono font-bold text-base flex items-center justify-center shadow-md">
-                    01
-                  </div>
-                  <span class="text-xs font-mono font-bold text-xe-blue bg-blue-50 px-2.5 py-1 rounded border border-blue-200">Q4 INMEDIATO</span>
-                </div>
-                <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Formalizar Contrato</h4>
-                <p class="text-sm lg:text-[15px] text-xe-gray font-medium mt-1 leading-relaxed">
-                  Firma comercial de 300 licencias Gemini Enterprise Standalone para capturar presupuesto remanente.
-                </p>
-              </div>
-              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed font-medium">
-                <strong>Entregable:</strong> Activación de licencias en consola.
-              </div>
-            </div>
-
-            <!-- Station 2: Registro Proyecto GET -->
-            <div class="rail-node flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-12 h-12 rounded-xl bg-xe-celeste text-white font-mono font-bold text-base flex items-center justify-center shadow-md">
-                    02
-                  </div>
-                  <span class="text-xs font-mono font-bold text-xe-celeste bg-teal-50 px-2.5 py-1 rounded border border-teal-200">DÍAS 1-5</span>
-                </div>
-                <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Registro Proyecto GET</h4>
-                <p class="text-sm lg:text-[15px] text-xe-gray font-medium mt-1 leading-relaxed">
-                  Bloqueo oficial de fondos de preventa GET de Google, destinados íntegramente a financiar el MVP de Xertica.
-                </p>
-              </div>
-              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed font-medium">
-                <strong>Entregable:</strong> Subsidio 100% formalizado por Google.
-              </div>
-            </div>
-
-            <!-- Station 3: Habilitación SSO & DLP -->
-            <div class="rail-node flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-12 h-12 rounded-xl bg-xe-green text-white font-mono font-bold text-base flex items-center justify-center shadow-md">
-                    03
-                  </div>
-                  <span class="text-xs font-mono font-bold text-xe-green bg-green-50 px-2.5 py-1 rounded border border-green-200">SEMANAS 1-2</span>
-                </div>
-                <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Habilitación SSO & DLP</h4>
-                <p class="text-sm lg:text-[15px] text-xe-gray font-medium mt-1 leading-relaxed">
-                  Configuración de federación de identidades con Azure AD y aplicación de políticas de gobierno de datos corporativos.
-                </p>
-              </div>
-              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed font-medium">
-                <strong>Entregable:</strong> Acceso seguro para 300 usuarios.
-              </div>
-            </div>
-
-            <!-- Station 4: Entrega MVP & Red -->
-            <div class="rail-node flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <div class="w-12 h-12 rounded-xl bg-amber-600 text-white font-mono font-bold text-base flex items-center justify-center shadow-md">
-                    04
-                  </div>
-                  <span class="text-xs font-mono font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded border border-amber-200">DÍAS 30-45</span>
-                </div>
-                <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Entrega MVP & Red</h4>
-                <p class="text-sm lg:text-[15px] text-xe-gray font-medium mt-1 leading-relaxed">
-                  Lanzamiento de la red de 50 AI Champions y entrega del primer MVP de agentes sobre GE App en producción.
-                </p>
-              </div>
-              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed font-medium">
-                <strong>Entregable:</strong> MVP operando y cobro de subsidio GET.
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- Slide Footer (NO "Alianza Tecnológica · Xertica.ai") -->
-      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
-        <span>06 / 08</span>
-        <span class="tracking-wide">«Propuesta Ejecutiva de Arranque Rápido · Grupo Modelo 2027»</span>
+        <span>Anexo</span>
+        <span class="tracking-wide">Ecosistema de agentes y fondo GET · Google Cloud y Xertica.ai</span>
         <button onclick="goToSlide(7)" class="btn-xe-outline !py-1 text-xs">
-          Ver Roadmap Multianual →
+          Volver al cierre
         </button>
-      </footer>
-    </section>
-
-    <!-- ==================== SLIDE 7: ROADMAP 2026-2027 (MATRIZ MULTIANUAL - PDF P.7 & 9-11) ==================== -->
-    <section class="slide" data-slide="7">
-      <div class="space-y-1">
-        <div class="flex items-center justify-between">
-          <div class="xe-eyebrow">
-            <span class="xe-dot bg-xe-blue"></span>
-            <span>07. HORIZONTE DE EJECUCIÓN MULTIANUAL</span>
-          </div>
-          <div class="flex items-center space-x-2">
-            <span class="text-xs font-mono text-xe-gray hidden md:inline">Vista Interactiva de Fases</span>
-            <button onclick="toggleRoadmapViewMode()" id="viewModeToggleBtn" class="px-3 py-1 rounded-lg border border-xe-border bg-[#FFFEF8] hover:bg-[#F5F0E8] text-xs font-mono font-semibold text-xe-ink transition-colors flex items-center gap-1.5 shadow-sm">
-              
-              <span id="viewModeText">Ver Matriz Completa</span>
-            </button>
-          </div>
-        </div>
-        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
-          Roadmap Estratégico 2026-2027
-        </h2>
-        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
-          Haz clic en cada fase o presiona <kbd class="px-1.5 py-0.5 rounded bg-white border border-xe-border font-mono text-xs">Espacio / →</kbd> para avanzar secuencialmente en el roadmap de Grupo Modelo.
-        </p>
-      </div>
-
-      <!-- ROADMAP ENGINE CONTAINER -->
-      <div class="my-auto py-2 space-y-3">
-        
-        <!-- Interactive Phase Stepper Rail with Dedicated Xertica Progress Bar -->
-        <div class="relative bg-[#FFFEF8] border border-xe-borderDark rounded-xl p-3.5 shadow-sm space-y-3 z-10">
-          
-          <!-- Top Progress Indicator Strip (Clean, Elevated, Above Text) -->
-          <div class="flex items-center justify-between gap-3 px-1 border-b border-xe-border/50 pb-2">
-            <div class="flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
-              <span class="text-[11px] font-mono uppercase tracking-wider text-xe-gray font-bold">HORIZONTE MULTIANUAL · 4 HITOS</span>
-            </div>
-            
-            <!-- Segmented Progress Bar -->
-            <div class="flex-1 max-w-sm h-2 bg-[#EBE7DF] rounded-full overflow-hidden flex p-0.5">
-              <div id="roadmapProgressBar" class="h-full rounded-full transition-all duration-400 ease-out bg-gradient-to-r from-xe-blue via-xe-celeste to-xe-green" style="width: 25%;"></div>
-            </div>
-            
-            <span id="roadmapProgressPct" class="text-[11px] font-mono font-bold text-xe-ink px-2 py-0.5 rounded bg-[#F5F0E8] border border-xe-border shrink-0">Fase 0 · Q4 2026</span>
-          </div>
-
-          <!-- 4 Interactive Node Buttons (Clean, Solid Cards with Zero Overlap) -->
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5" id="roadmapNodeList">
-            
-            <!-- Node 0 -->
-            <button onclick="setRoadmapPhase(0)" id="nodeBtn0" class="roadmap-node-btn active-node p-3 rounded-lg border-2 border-xe-ink bg-white flex items-center space-x-2.5 text-left shadow-sm transition-all cursor-pointer">
-              <span class="node-badge w-7 h-7 rounded-lg bg-xe-blue text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">0</span>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-xe-ink font-display truncate">Fase 0: Fundación</div>
-                <div class="text-[11px] font-mono text-xe-muted truncate">Q4 2026 · 300 Superusuarios</div>
-              </div>
-            </button>
-
-            <!-- Node 1 -->
-            <button onclick="setRoadmapPhase(1)" id="nodeBtn1" class="roadmap-node-btn p-3 rounded-lg border border-xe-border bg-[#F5F0E8]/70 flex items-center space-x-2.5 text-left opacity-80 hover:opacity-100 transition-all cursor-pointer">
-              <span class="node-badge w-7 h-7 rounded-lg bg-xe-celeste text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">1</span>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-xe-ink font-display truncate">Fase 1: Desembarco</div>
-                <div class="text-[11px] font-mono text-xe-muted truncate">Q1 2027 · MVP & 70-20-10</div>
-              </div>
-            </button>
-
-            <!-- Node 2 -->
-            <button onclick="setRoadmapPhase(2)" id="nodeBtn2" class="roadmap-node-btn p-3 rounded-lg border border-xe-border bg-[#F5F0E8]/70 flex items-center space-x-2.5 text-left opacity-80 hover:opacity-100 transition-all cursor-pointer">
-              <span class="node-badge w-7 h-7 rounded-lg bg-amber-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-xe-ink font-display truncate">Fase 2: Co-creación</div>
-                <div class="text-[11px] font-mono text-xe-muted truncate">Q2 2027 · Célula & Supply</div>
-              </div>
-            </button>
-
-            <!-- Node 3 -->
-            <button onclick="setRoadmapPhase(3)" id="nodeBtn3" class="roadmap-node-btn p-3 rounded-lg border border-xe-border bg-[#F5F0E8]/70 flex items-center space-x-2.5 text-left opacity-80 hover:opacity-100 transition-all cursor-pointer">
-              <span class="node-badge w-7 h-7 rounded-lg bg-xe-green text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">3</span>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-xe-ink font-display truncate">Fase 3: Escala Global</div>
-                <div class="text-[11px] font-mono text-xe-muted truncate">S2 2027 · Agentes & CoE</div>
-              </div>
-            </button>
-
-          </div>
-        </div>
-
-        <!-- DYNAMIC CINEMATIC STAGE (Interactive Phase View - Centered Spotlight with Xertica Brand Geometry) -->
-        <div id="roadmapStageContainer" class="relative py-2 flex items-center justify-center min-h-[370px]">
-          
-          
-
-          <!-- Ambient Frosted Halo Backdrop -->
-          <div class="absolute inset-0 max-w-2xl mx-auto rounded-3xl bg-gradient-to-r from-blue-100/30 via-teal-100/20 to-green-100/20 blur-xl pointer-events-none -z-10"></div>
-          
-          <!-- Focused Centered Stage Card with Frosted Glass -->
-          <div id="roadmapStageCard" class="w-full max-w-2xl mx-auto xe-card p-6 lg:p-7 bg-[#FFFEF8]/95 backdrop-blur-xl border border-xe-borderDark/25 shadow-xl rounded-2xl space-y-4 relative z-10">
-            <!-- Dynamic concentrated phase details injected by renderRoadmapPhase() -->
-          </div>
-        </div>
-
-        <!-- FULL COMPARATIVE MATRIX TABLE (Toggled View) -->
-        <div id="roadmapMatrixContainer" class="hidden xe-card overflow-hidden border-xe-borderDark bg-[#FFFEF8]">
-          <div class="grid grid-cols-12 border-b border-xe-border bg-[#F5F0E8]/70 text-xs lg:text-sm font-mono font-bold text-xe-ink py-2.5 px-4">
-            <div class="col-span-3">TRACK / DIMENSIÓN</div>
-            <div class="col-span-2 text-center text-xe-blue">FASE 0 (Q4 2026)</div>
-            <div class="col-span-2 text-center text-xe-celeste">FASE 1 (Q1 2027)</div>
-            <div class="col-span-2 text-center text-amber-600">FASE 2 (Q2 2027)</div>
-            <div class="col-span-3 text-center text-xe-green">FASE 3 (S2 2027)</div>
-          </div>
-
-          <!-- Row 1: Finanzas & Fondo GET -->
-          <div class="grid grid-cols-12 border-b border-xe-border py-2.5 px-4 text-xs items-center hover:bg-[#F5F0E8]/30">
-            <div class="col-span-3 font-display font-bold text-sm lg:text-base text-xe-ink">
-              1. Finanzas & Fondo GET
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Firma 300 licencias & bloqueo subsidio GET
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Cobro subsidio GET ante entrega de MVP
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Cofinanciamiento de célula conjunta
-            </div>
-            <div class="col-span-3 text-center text-sm text-xe-gray">
-              Consolidación de contrato multianual
-            </div>
-          </div>
-
-          <!-- Row 2: Despliegue Técnico -->
-          <div class="grid grid-cols-12 border-b border-xe-border py-2.5 px-4 text-xs items-center bg-white">
-            <div class="col-span-3 font-display font-bold text-sm lg:text-base text-xe-ink">
-              2. Despliegue Técnico
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              SSO Azure AD + Políticas DLP aisladas
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Integración con SharePoint y Drive
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Conexión a bases transaccionales SAP
-            </div>
-            <div class="col-span-3 text-center text-sm text-xe-gray">
-              BigQuery + Vertex AI + Agentes Autónomos
-            </div>
-          </div>
-
-          <!-- Row 3: Adopción Cultural -->
-          <div class="grid grid-cols-12 border-b border-xe-border py-2.5 px-4 text-xs items-center hover:bg-[#F5F0E8]/30">
-            <div class="col-span-3 font-display font-bold text-sm lg:text-base text-xe-ink">
-              3. Adopción Cultural
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Selección de 50 AI Champions
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Despliegue Metodología 70-20-10
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Hackathons y foros de co-creación
-            </div>
-            <div class="col-span-3 text-center text-sm text-xe-gray">
-              Cultura de IA y Centro de Excelencia (CoE)
-            </div>
-          </div>
-
-          <!-- Row 4: Impacto de Negocio -->
-          <div class="grid grid-cols-12 py-2.5 px-4 text-xs items-center bg-white">
-            <div class="col-span-3 font-display font-bold text-sm lg:text-base text-xe-ink">
-              4. Impacto de Negocio
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Captura de presupuesto remanente Q4
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              MVP operando en People & Culture
-            </div>
-            <div class="col-span-2 text-center text-sm text-xe-gray">
-              Automatización de Compras y Finanzas
-            </div>
-            <div class="col-span-3 text-center text-sm text-xe-gray font-medium text-xe-ink">
-              Escala a Operaciones y Logística Global
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Slide Footer -->
-      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
-        <span>07 / 08</span>
-        <span class="tracking-wide">«Roadmap de Escala Industrial · Grupo Modelo 2027»</span>
-        <button onclick="goToSlide(8)" class="btn-xe-outline !py-1 text-xs">
-          Ver Cierre Estratégico →
-        </button>
-      </footer>
-</section>
-
-    <!-- ==================== SLIDE 8: CIERRE ESTRATÉGICO · VISIÓN 2027 ==================== -->
-    <section class="slide" data-slide="8">
-      
-      <!-- Top Eyebrow -->
-      <div class="flex items-center justify-between border-b border-xe-border/60 pb-2">
-        <div class="xe-eyebrow">
-          <span class="xe-dot bg-xe-coral"></span>
-          <span>08. CIERRE ESTRATÉGICO · VISIÓN 2027</span>
-        </div>
-        <span class="text-xs font-mono text-xe-gray font-medium">Grupo Modelo · Google Cloud · Xertica</span>
-      </div>
-
-      <!-- Main Stage: Official Website Hero Layout -->
-      <div class="grid grid-cols-12 gap-8 lg:gap-12 my-auto items-center py-2">
-        
-        <!-- Left: Massive Display Swiss Typography -->
-        <div class="col-span-12 lg:col-span-7 flex flex-col justify-center space-y-4">
-          <div class="space-y-2">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-stone-100 border border-stone-200">
-              <span class="w-2 h-2 rounded-full bg-xe-coral"></span>
-              <span class="text-[11px] font-mono font-bold tracking-wider text-xe-ink uppercase">Alianza Estratégica 2026–2027</span>
-            </div>
-
-            <!-- Massive Display Typography identical to official xertica.ai -->
-            <h1 class="display-title font-black text-5xl sm:text-6xl lg:text-[72px] text-xe-ink tracking-tight leading-[0.92]">
-              Unlock Your<br>
-              AI Super-<br>
-              powers
-            </h1>
-
-            <p class="text-xl sm:text-2xl font-display font-medium text-xe-gray tracking-tight pt-1">
-              Build the agentic enterprise.
-            </p>
-          </div>
-
-          <p class="text-sm sm:text-base text-xe-gray leading-relaxed max-w-lg">
-            Habilitación de <strong>300 líderes</strong> en People & Culture sobre Microsoft 365, con <strong>100% de subsidio en arquitectura</strong> mediante el Fondo Google GET y cero fricción operativa.
-          </p>
-
-          <!-- Key Metrics Pills -->
-          <div class="flex flex-wrap gap-2 pt-1">
-            <span class="px-3 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-bold text-xe-ink shadow-2xs">
-              <span class="text-xe-blue">●</span> 300 Champions
-            </span>
-            <span class="px-3 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-bold text-xe-ink shadow-2xs">
-              <span class="text-xe-green">●</span> 100% Subsidio GET
-            </span>
-            <span class="px-3 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-bold text-xe-ink shadow-2xs">
-              <span class="text-xe-celeste">●</span> Cero Fricción M365
-            </span>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="pt-2 flex items-center space-x-3.5">
-            <button onclick="goToSlide(7)" class="btn-xe-yellow text-sm font-bold !py-3 !px-6 shadow-sm hover:shadow transition-all">
-              Explorar Roadmap Multianual →
-            </button>
-            <button onclick="goToSlide(1)" class="btn-xe-outline text-xs !py-3 !px-4 hover:border-xe-ink transition-all">
-              ↺ Portada
-            </button>
-          </div>
-        </div>
-
-        <!-- Right: Official Geometric Artwork (Mosaico) -->
-        <div class="col-span-12 lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-[420px] aspect-square rounded-2xl overflow-hidden shadow-lg border border-xe-borderDark">
-            <img src="assets/Figura Xertica.ai - Mosaico.png" alt="Xertica Geometric Artwork" class="w-full h-full object-cover" />
-            
-            <!-- Floating Executive Seal Badge -->
-            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-xe-border rounded-xl p-3.5 shadow-md flex items-center justify-between">
-              <div class="space-y-0.5">
-                <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-xe-muted">Alianza Tecnológica</div>
-                <div class="text-xs sm:text-sm font-display font-bold text-xe-ink">Grupo Modelo · Google Cloud · Xertica</div>
-              </div>
-              <span class="text-[10px] font-mono font-bold px-2 py-1 rounded bg-green-50 text-xe-green border border-green-200 uppercase shrink-0">
-                Fase 0 Lista
-              </span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Slide Footer -->
-      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
-        <span>08 / 08</span>
-        <span class="tracking-wide">«Grupo Modelo · AI Roadmap 2027 — Alianza Xertica & Google Cloud»</span>
-        <span class="text-xs font-mono text-xe-muted">Confidencial · Grupo Modelo</span>
       </footer>
     </section>
 
@@ -1653,7 +1641,9 @@
   <!-- Navigation & Keyboard Script -->
   <script>
     let currentSlide = 1;
-    const totalSlides = 8;
+    const totalSlides = 8;      // 7 slides principales + anexo
+    const mainSlides = 7;
+    const ROADMAP_SLIDE = 4;
 
     function updateView() {
       // Toggle active classes
@@ -1669,13 +1659,15 @@
       // Update counter
       const counterEl = document.getElementById('slideCounter');
       if (counterEl) {
-        counterEl.textContent = `${String(currentSlide).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+        counterEl.textContent = currentSlide > mainSlides
+          ? 'Anexo'
+          : `${String(currentSlide).padStart(2, '0')} / ${String(mainSlides).padStart(2, '0')}`;
       }
 
       // Update progress fill
       const progressEl = document.getElementById('progressFill');
       if (progressEl) {
-        progressEl.style.width = `${(currentSlide / totalSlides) * 100}%`;
+        progressEl.style.width = `${(Math.min(currentSlide, mainSlides) / mainSlides) * 100}%`;
       }
 
       // Update dots
@@ -1697,14 +1689,17 @@
     }
 
     function nextSlide() {
-      if (currentSlide < totalSlides) {
+      if (currentSlide < mainSlides) {
         currentSlide++;
         updateView();
       }
     }
 
     function prevSlide() {
-      if (currentSlide > 1) {
+      if (currentSlide > mainSlides) {
+        currentSlide = mainSlides;
+        updateView();
+      } else if (currentSlide > 1) {
         currentSlide--;
         updateView();
       }
@@ -1722,14 +1717,14 @@
 
     // Keyboard navigation with Slide 7 Phase Interception
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'Space' || e.key === 'PageDown') {
-        if (currentSlide === 7 && activeRoadmapPhase < 3 && !isMatrixOverview) {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        if (currentSlide === ROADMAP_SLIDE && activeRoadmapPhase < 3 && !isMatrixOverview) {
           nextRoadmapPhase();
         } else {
           nextSlide();
         }
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-        if (currentSlide === 7 && activeRoadmapPhase > 0 && !isMatrixOverview) {
+        if (currentSlide === ROADMAP_SLIDE && activeRoadmapPhase > 0 && !isMatrixOverview) {
           prevRoadmapPhase();
         } else {
           prevSlide();
@@ -1737,10 +1732,10 @@
       } else if (e.key === 'Home') {
         goToSlide(1);
       } else if (e.key === 'End') {
-        goToSlide(totalSlides);
+        goToSlide(mainSlides);
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullscreen();
-      } else if (e.key >= '1' && e.key <= '8') {
+      } else if (e.key >= '1' && e.key <= '7') {
         goToSlide(parseInt(e.key));
       }
     });
@@ -1765,67 +1760,62 @@
     const roadmapData = [
       {
         phase: 0,
-        badge: "FASE 0 · Q4 2026",
+        badge: "Fase 0 · Q4 2026",
         badgeClass: "bg-blue-50 text-xe-blue border-blue-200",
         pill: "Paso 1 de 4",
-        title: "Arranque Rápido & Subsidio Google GET",
-        subtitle: "Aseguramiento de presupuesto Q4 y subsidio 100% de Google Cloud.",
-        filamentWidth: "12.5%",
+        title: "Fundación",
+        subtitle: "Activación de licencias, coexistencia con Microsoft 365 y diagnóstico inicial.",
         items: [
-          { title: "Firma Comercial", tag: "300 Licencias Gemini Enterprise Standalone" },
-          { title: "Habilitación Técnica", tag: "SSO Azure AD y políticas DLP sin tocar correo" },
-          { title: "Subsidio Google GET", tag: "100% de desarrollo y arquitectura cubierto" },
-          { title: "Fondos Asegurados", tag: "Inicio inmediato de célula para el MVP" }
+          { title: "Habilitación técnica", tag: "SSO con Azure AD y políticas DLP sin tocar el correo" },
+          { title: "Convivencia con el ecosistema Microsoft 365", tag: "Gemini Enterprise trabaja junto a Outlook, Teams, SharePoint y OneDrive" },
+          { title: "Diagnóstico de automatización de procesos", tag: "Identificación de procesos y casos de uso con mayor potencial" }
         ],
-        resultado: "Fondos GET asegurados y 300 licencias activadas"
+        resultado: "300 licencias activadas y diagnóstico de procesos"
       },
       {
         phase: 1,
-        badge: "FASE 1 · Q1 2027",
+        badge: "Fase 1 · Q1 2027",
         badgeClass: "bg-teal-50 text-xe-celeste border-teal-200",
         pill: "Paso 2 de 4",
-        title: "Fundación y Cultura",
-        subtitle: "Programa AI Champions y entrega del primer MVP de agentes.",
-        filamentWidth: "37.5%",
+        title: "Habilitación",
+        subtitle: "Programa AI Champions y definición de los primeros casos de uso.",
         items: [
-          { title: "Capacitación AI Champions", tag: "Red de 50 líderes embajadores bajo modelo 70-20-10" },
-          { title: "Infraestructura Gemini", tag: "Despliegue de GE App para los 300 superusuarios" },
-          { title: "Integración Datos Maestros", tag: "Conexión segura a SharePoint y Google Drive" },
-          { title: "Primer MVP en Producción", tag: "Agente de búsqueda inteligente de talento y políticas" }
+          { title: "Capacitación de AI Champions", tag: "Red de 50 líderes embajadores bajo el modelo 70-20-10" },
+          { title: "Infraestructura Gemini", tag: "Despliegue de Gemini Enterprise para los 300 superusuarios" },
+          { title: "Integración de datos", tag: "Conexión segura a SharePoint y Google Drive" },
+          { title: "Definición de casos de uso", tag: "Primeros casos de uso para posibles MVP" }
         ],
-        resultado: "MVP operando y adopción >85% en líderes"
+        resultado: "Red de champions activa y primeros casos de uso definidos"
       },
       {
         phase: 2,
-        badge: "FASE 2 · Q2 2027",
+        badge: "Fase 2 · Q2 2027",
         badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
         pill: "Paso 3 de 4",
-        title: "Despliegue y Optimización",
-        subtitle: "Célula de co-creación y automatización de procesos transaccionales.",
-        filamentWidth: "62.5%",
+        title: "Despliegue y optimización",
+        subtitle: "Primeras automatizaciones e integración con los sistemas core.",
         items: [
-          { title: "Célula Ágil de Innovación", tag: "Equipo conjunto de ingenieros Xertica + Modelo" },
-          { title: "Operaciones y Logística", tag: "Priorización de casos en manufactura y cadena" },
-          { title: "Integración Transaccional", tag: "Conexión técnica de IA con SAP y bases core" },
-          { title: "Retorno de Inversión 4x", tag: "Automatización de compras, talento y finanzas" }
+          { title: "Primeras automatizaciones", tag: "Exploración o implementación de los casos de uso propuestos" },
+          { title: "Operaciones y logística", tag: "Priorización de casos en manufactura y cadena de suministro" },
+          { title: "Integración con sistemas core", tag: "Conexión de Gemini Enterprise con los sistemas core de la operación" },
+          { title: "Célula ágil de innovación", tag: "Equipo conjunto de Xertica y Grupo Modelo" }
         ],
-        resultado: "Célula activa y agentes conectados a SAP"
+        resultado: "Primeras automatizaciones evaluadas con las áreas"
       },
       {
         phase: 3,
-        badge: "FASE 3 · S2 2027",
+        badge: "Fase 3 · S2 2027",
         badgeClass: "bg-green-50 text-xe-green border-green-200",
         pill: "Paso 4 de 4",
-        title: "Transformación Total",
+        title: "Evolución cultural",
         subtitle: "Ecosistema cognitivo integrado con analítica avanzada de Google Cloud.",
-        filamentWidth: "100%",
         items: [
-          { title: "Ecosistema Cognitivo", tag: "BigQuery + Vertex AI para analítica avanzada" },
-          { title: "Predicción Real-Time", tag: "Modelos de demanda e inteligencia de operaciones" },
-          { title: "Flujos Multiagente", tag: "Agentes autónomos para automatizaciones complejas" },
-          { title: "Liderazgo Industrial", tag: "Modelo híbrido paulatino con cero disrupción operativa" }
+          { title: "Ecosistema cognitivo", tag: "BigQuery y Vertex AI para analítica avanzada" },
+          { title: "Predicción", tag: "Modelos de demanda e inteligencia de operaciones" },
+          { title: "Flujos multiagente", tag: "Agentes autónomos para automatizaciones complejas" },
+          { title: "Liderazgo industrial", tag: "Modelo híbrido gradual con cero disrupción operativa" }
         ],
-        resultado: "Centro de Excelencia y gobierno autónomo de IA"
+        resultado: "Centro de excelencia y gobierno de IA"
       }
     ];
 
@@ -1864,7 +1854,7 @@
 
       stageCard.innerHTML = `
         <!-- Focused Card Header with Xertica Symbol -->
-        <div class="border-b border-xe-border/70 pb-3.5 space-y-2">
+        <div class="border-b border-xe-border/70 pb-3 space-y-1.5">
           <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2">
               <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border ${data.badgeClass}">
@@ -1886,12 +1876,9 @@
         </div>
 
         <!-- 4 Concentrated Key Highlights (2x2 Grid with Xertica Brand Points) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 py-1">
+        <div class="grid grid-cols-1 ${data.items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2.5">
           ${data.items.map((it, i) => `
-            <div class="p-3.5 rounded-xl border border-xe-border/70 bg-[#F5F0E8]/40 space-y-1.5 hover:border-xe-borderDark transition-colors">
-              <div class="flex items-center justify-between border-b border-xe-border/40 pb-1.5">
-                <span class="text-[10px] font-mono font-bold tracking-wider text-xe-muted uppercase">PUNTO 0${i+1}</span>
-              </div>
+            <div class="p-3 rounded-xl border border-xe-border/70 bg-[#F5F0E8]/40 space-y-1">
               <div class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">${it.title}</div>
               <div class="text-xs text-xe-gray leading-relaxed">${it.tag}</div>
             </div>
@@ -1902,18 +1889,15 @@
         <div class="p-3 rounded-xl bg-white border border-xe-border flex items-center justify-between shadow-2xs">
           <div class="flex items-center space-x-2.5 text-xs lg:text-sm font-medium">
             <span class="w-2.5 h-2.5 rounded-full bg-xe-green shrink-0"></span>
-            <span class="text-xe-muted font-mono">Resultado Clave:</span>
+            <span class="text-xe-muted">Resultado clave:</span>
             <strong class="text-xe-ink font-display">${data.resultado}</strong>
-          </div>
-          <div>
-            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-green-50 text-xe-green border border-green-200 uppercase">Hito</span>
           </div>
         </div>
 
         <!-- Integrated Stepper & Action Controls -->
         <div class="pt-2 border-t border-xe-border/60 flex items-center justify-between">
           <button onclick="prevRoadmapPhase()" class="btn-xe-outline text-xs !py-1.5 !px-3.5 ${idx === 0 ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}" ${idx === 0 ? 'disabled' : ''}>
-            ← Anterior
+            Anterior
           </button>
           
           <div class="flex items-center space-x-1.5">
@@ -1923,7 +1907,7 @@
           </div>
 
           <button onclick="nextRoadmapPhase()" class="btn-xe-yellow text-xs font-bold !py-1.5 !px-4 shadow-sm">
-            ${idx === 3 ? 'Ver Cierre Estratégico →' : 'Siguiente Fase →'}
+            ${idx === 3 ? 'Ver motor cultural' : 'Siguiente fase'}
           </button>
         </div>
       `;
@@ -1940,7 +1924,7 @@
       if (activeRoadmapPhase < 3) {
         renderRoadmapPhase(activeRoadmapPhase + 1);
       } else {
-        goToSlide(8); // advance to Slide 8
+        goToSlide(ROADMAP_SLIDE + 1); // motor cultural
       }
     }
 
@@ -1961,18 +1945,18 @@
         if (stage) stage.classList.add("hidden");
         if (matrix) matrix.classList.remove("hidden");
         if (icon) icon.textContent = "↺";
-        if (text) text.textContent = "Ver Vista Secuencial";
+        if (text) text.textContent = "Ver vista por fase";
       } else {
         if (stage) stage.classList.remove("hidden");
         if (matrix) matrix.classList.add("hidden");
         if (icon) icon.textContent = "⊞";
-        if (text) text.textContent = "Ver Matriz Completa";
+        if (text) text.textContent = "Ver matriz completa";
         renderRoadmapPhase(activeRoadmapPhase);
       }
     }
 
     function goToRoadmapPhase(phaseNum) {
-      goToSlide(7);
+      goToSlide(ROADMAP_SLIDE);
       setRoadmapPhase(phaseNum);
     }
 
