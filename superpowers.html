@@ -481,6 +481,24 @@
       .road-stop, .road-card { position: static; transform: none; width: auto; opacity: 1 !important; animation: none !important; }
       .road-mobile { display: grid; gap: .75rem; }
     }
+
+    /* ===== Detalle de casos (slide 8) ===== */
+    .caso-card { cursor: pointer; transition: transform .25s var(--ease-premium), box-shadow .25s var(--ease-premium); }
+    .caso-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgba(30,30,30,.35); }
+    .caso-cta { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: .8rem; color: #1E1E1E; }
+    .caso-cta svg { transition: transform .25s var(--ease-premium); }
+    .caso-card:hover .caso-cta svg { transform: translateX(3px); }
+    #casoModal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 2rem;
+      background: rgba(30,30,30,.0); visibility: hidden; transition: background .35s ease, visibility .35s; }
+    #casoModal.open { background: rgba(30,30,30,.45); visibility: visible; }
+    #casoPanel { width: min(1080px, 100%); max-height: 88vh; overflow: auto; background: #FFFEF8; border-radius: 1rem; border: 1px solid #D9D0C1;
+      box-shadow: 0 30px 70px -20px rgba(0,0,0,.45); opacity: 0; transform: translateY(24px) scale(.97);
+      transition: opacity .35s var(--ease-premium), transform .45s cubic-bezier(.22,1,.36,1); }
+    #casoModal.open #casoPanel { opacity: 1; transform: none; }
+    .caso-bar { height: .6rem; border-radius: 9999px; width: 0; transition: width .9s cubic-bezier(.22,1,.36,1); }
+    #casoModal.open .caso-bar { width: var(--w); }
+    .caso-step { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+    #casoModal.open .caso-step { opacity: 1; transform: none; }
   </style>
 </head>
 <body class="h-full antialiased text-xe-ink select-none">
@@ -1071,7 +1089,7 @@
           Fases I y II en bloques de trabajo
         </h2>
         <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
-          Cada bloque tiene un entregable claro. El primer paso son las personas, no la tecnología.
+          Arrancamos con las fases I y II, cada una en bloques con su entregable. La fase III y la meta se diseñan con lo que salga de aquí.
         </p>
       </div>
 
@@ -1162,6 +1180,15 @@
               </div>
           </div>
         </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center gap-3 rounded-lg border border-dashed border-xe-borderDark bg-[#FFFEF8]/60 px-4 py-2.5 mb-2">
+        <span class="text-sm font-semibold text-xe-ink shrink-0">Después del arranque</span>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded border bg-violet-50 text-xe-violet border-violet-200"><span class="w-4 h-4 rounded-full bg-xe-violet text-white text-[9px] flex items-center justify-center">III</span>Capa ontológica</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded border bg-pink-50 border-pink-200" style="color:#C45BAA"><span class="w-4 h-4 rounded-full text-white text-[9px] flex items-center justify-center" style="background:#C45BAA">★</span>Plataforma agéntica</span>
+        </div>
+        <span class="text-xs lg:text-sm text-xe-gray leading-relaxed">Se definen al cerrar la fase II, con los casos de uso que funcionaron y los datos ya conectados. Así no se invierte en algo que todavía no se probó.</span>
       </div>
 
       <div class="text-xs lg:text-sm text-xe-gray bg-[#FFFEF8] border border-xe-border rounded-lg px-4 py-2.5 mb-2">
@@ -1330,12 +1357,12 @@
           Así se ve funcionando
         </h2>
         <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
-          Dos programas de adopción que llevan años con Xertica. El caso ancla se presenta en vivo con su equipo.
+          Dos programas de adopción que llevan años con Xertica. Haz clic en cada uno para ver el detalle; el caso ancla se presenta en vivo con su equipo.
         </p>
       </div>
 
       <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="xe-card p-5 ribbon-green bg-[#FFFEF8] space-y-3 flex flex-col">
+        <div class="xe-card caso-card p-5 ribbon-green bg-[#FFFEF8] space-y-3 flex flex-col" role="button" tabindex="0" onclick="openCaso('liverpool')" onkeydown="if(event.key==='Enter'){openCaso('liverpool')}">
           <div class="flex items-start justify-between gap-3">
             <div>
               <h3 class="font-display font-bold text-2xl text-xe-ink leading-none">Liverpool</h3>
@@ -1363,8 +1390,9 @@
                 <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Copa Gemini: 5 días de entrenamiento con certificación de 5 horas por participante.</span></li>
           </ul>
           <div class="mt-auto text-[13px] lg:text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-3 py-2 leading-relaxed"><strong>Lo que aplica a Grupo Modelo:</strong> los colaboradores resuelven sus propios problemas con IA, y el programa detecta y escala a los que más destacan.</div>
+          <div class="caso-cta">Ver el caso completo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         </div>
-        <div class="xe-card p-5 ribbon-blue bg-[#FFFEF8] space-y-3 flex flex-col">
+        <div class="xe-card caso-card p-5 ribbon-blue bg-[#FFFEF8] space-y-3 flex flex-col" role="button" tabindex="0" onclick="openCaso('coppel')" onkeydown="if(event.key==='Enter'){openCaso('coppel')}">
           <div class="flex items-start justify-between gap-3">
             <div>
               <h3 class="font-display font-bold text-2xl text-xe-ink leading-none">Coppel</h3>
@@ -1392,6 +1420,7 @@
                 <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>El Taller de Celulares pasó de Access a una app propia para la operación diaria.</span></li>
           </ul>
           <div class="mt-auto text-[13px] lg:text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-3 py-2 leading-relaxed"><strong>Lo que aplica a Grupo Modelo:</strong> la IA y el no-code llegan hasta la operación, no solo a las oficinas corporativas.</div>
+          <div class="caso-cta">Ver el caso completo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         </div>
       </div>
 
@@ -1651,6 +1680,14 @@
 
   </main>
 
+  <!-- ==================== DETALLE DE CASOS DE ÉXITO ==================== -->
+  <div id="casoModal" aria-hidden="true" onclick="if(event.target===this){closeCaso()}">
+    <div id="casoPanel" role="dialog" aria-modal="true" aria-labelledby="casoTitle">
+      <div id="casoBody"></div>
+    </div>
+  </div>
+
+
   <!-- Navigation & Keyboard Script -->
   <script>
     let currentSlide = 1;
@@ -1728,8 +1765,79 @@
       }
     }
 
+
+    // ==================== DETALLE DE CASOS ====================
+    const CASOS = {"liverpool": {"nombre": "Liverpool", "periodo": "Con Xertica de 2022 a 2026", "color": "#2E8B5A", "ruta": [["2022 a 2023", "Adopción masiva en la nube", "Google Workspace como estándar de trabajo para toda la empresa."], ["2024", "Gobierno y aprendizaje continuo", "Contenido asíncrono, seguridad y gobierno del desarrollo ciudadano en AppSheet."], ["2025 a 2026", "IA generativa corporativa", "Gemini, NotebookLM y agentes como motor de productividad y negocio."]], "barsTitle": "337 piezas de formación en 5 años", "bars": [["2022", 130, "Capacitaciones en vivo"], ["2023", 110, "Capacitaciones virtuales especializadas"], ["2024", 23, "Paquetes asíncronos"], ["2025", 24, "Cápsulas de Gemini y productividad con IA"], ["2026", 50, "Capacitaciones de Gemini y Copa Gemini"]], "momentos": [["5,694", "Google Week", "834 asistentes presenciales y 4,860 virtuales, con NPS de 95."], ["2", "Talleres de IA por área", "Gemini en Workspace con casos de Liverpool, y una sesión para Compras con NotebookLM y Gemini en Sheets."], ["5 h", "Copa Gemini (junio 2026)", "5 días de entrenamiento y certificado de 5 horas por participante."], ["35", "AppSheet Days 2026", "35 apps identificadas, 77 talentos y 4 apps ganadoras que pasaron a producción."]], "cierre": "Siguiente paso de Liverpool: un centro de excelencia con la meta de 1,750 usuarios en su academia a abril de 2027."}, "coppel": {"nombre": "Coppel", "periodo": "Con Xertica de 2021 a 2026", "color": "#3D63AC", "ruta": [["2021 a 2023", "Cimientos de productividad y seguridad", "Reglas de seguridad en Gmail y Drive, chatbot interno y Google Week."], ["2024", "Adopción a escala y no-code", "80 sesiones, 1,500 usuarios y la primera app en AppSheet para el Taller de Celulares."], ["2025 a 2026", "IA generativa y ciberseguridad", "Gemini en Workspace, Gems Builders y simulacros de seguridad en correo."]], "barsTitle": "170 sesiones y charlas de formación desde 2021", "bars": [["2023", 28, "Sesiones a usuarios"], ["2023", 12, "Charlas en Google Week"], ["2024", 80, "60 a usuarios y 20 a TI"], ["2025", 40, "Sesiones de Gemini en Workspace"], ["2024 a 2026", 10, "Eventos y talleres de IA"]], "momentos": [["4,348", "Google Week 2023", "220 presenciales y 4,128 virtuales en Culiacán y Ciudad de México."], ["603", "Gemini en el trabajo diario", "Rutas de aprendizaje por usuario y un tablero para medir la adopción."], ["79", "Taller de Celulares", "De Access a una app en AppSheet con 7 módulos, usada en 20 talleres."], ["5 de 5", "Ciberseguridad como cultura", "Simulacros de correo para un diagnóstico de hasta 15,000 usuarios."]], "cierre": "Siguiente paso de Coppel: llevar la app del taller a cerca de 100 técnicos y a usuarios en tiendas."}};
+    function renderCaso(c) {
+      const max = Math.max(...c.bars.map(b => b[1]));
+      const ruta = c.ruta.map((r, i) => `
+        <div class="caso-step relative pl-5" style="transition-delay:${0.15 + i * 0.12}s">
+          <span class="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full" style="background:${c.color}"></span>
+          <div class="text-xs font-semibold" style="color:${c.color}">${r[0]}</div>
+          <div class="font-display font-bold text-[15px] text-xe-ink leading-snug">${r[1]}</div>
+          <div class="text-[13px] text-xe-gray leading-relaxed">${r[2]}</div>
+        </div>`).join('');
+      const bars = c.bars.map((b, i) => `
+        <div class="grid grid-cols-[4.5rem_1fr_2.2rem] items-center gap-2">
+          <span class="text-xs text-xe-muted">${b[0]}</span>
+          <div>
+            <div class="caso-bar" style="--w:${Math.max(6, b[1] / max * 100)}%; background:${c.color}; transition-delay:${0.25 + i * 0.08}s"></div>
+            <div class="text-[11px] text-xe-gray mt-0.5">${b[2]}</div>
+          </div>
+          <span class="font-display font-bold text-sm text-xe-ink text-right">${b[1]}</span>
+        </div>`).join('');
+      const momentos = c.momentos.map((m, i) => `
+        <div class="caso-step rounded-lg border border-xe-border bg-white/70 p-3" style="transition-delay:${0.3 + i * 0.1}s">
+          <div class="flex items-baseline gap-2">
+            <span class="font-display font-black text-2xl leading-none" style="color:${c.color}">${m[0]}</span>
+            <span class="font-display font-bold text-sm text-xe-ink">${m[1]}</span>
+          </div>
+          <div class="text-[13px] text-xe-gray leading-relaxed mt-1">${m[2]}</div>
+        </div>`).join('');
+      return `
+        <div class="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-xe-border" style="border-top:4px solid ${c.color}; border-radius:1rem 1rem 0 0">
+          <div>
+            <div class="text-xs font-semibold text-xe-muted">Caso de éxito</div>
+            <h3 id="casoTitle" class="display-title text-3xl text-xe-ink leading-tight">${c.nombre}</h3>
+            <div class="text-sm text-xe-gray">${c.periodo}</div>
+          </div>
+          <button onclick="closeCaso()" class="btn-xe-outline !py-1.5 !px-3 text-xs" aria-label="Cerrar detalle">Cerrar</button>
+        </div>
+        <div class="px-6 py-5 space-y-5">
+          <div>
+            <div class="text-sm font-semibold text-xe-ink mb-2">Cómo avanzó</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${ruta}</div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div>
+              <div class="text-sm font-semibold text-xe-ink mb-2">${c.barsTitle}</div>
+              <div class="space-y-2.5">${bars}</div>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-xe-ink mb-2">Momentos clave</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${momentos}</div>
+            </div>
+          </div>
+          <div class="text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-4 py-2.5">${c.cierre}</div>
+        </div>`;
+    }
+    function openCaso(key) {
+      const m = document.getElementById('casoModal');
+      document.getElementById('casoBody').innerHTML = renderCaso(CASOS[key]);
+      document.getElementById('casoPanel').scrollTop = 0;
+      m.classList.remove('open'); void m.offsetWidth;
+      m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+    function closeCaso() {
+      const m = document.getElementById('casoModal');
+      m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+    }
+
     // Keyboard navigation with Slide 7 Phase Interception
     window.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('modal-open')) { if (e.key === 'Escape') closeCaso(); return; }
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
         if (currentSlide === ROADMAP_SLIDE && activeRoadmapPhase < 3 && !isMatrixOverview) {
           nextRoadmapPhase();
