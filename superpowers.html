@@ -64,7 +64,7 @@
     * { box-sizing: border-box; }
 
     /* Escala tipográfica ligada al alto de pantalla: en laptops con poca altura todo se reduce en proporción y nada se corta */
-    html { font-size: min(16px, 1.98vh); }
+    html { font-size: clamp(10px, min(1.15vw, 1.98vh), 22px); }
 
     body {
       background-color: var(--xe-slide-bg);
@@ -114,7 +114,7 @@
       bottom: 1.5rem;
       left: clamp(1.5rem, 4vw, 4rem);
       right: clamp(1.5rem, 4vw, 4rem);
-      max-width: 1320px;
+      max-width: 82.5rem;
       margin-left: auto;
       margin-right: auto;
       opacity: 0;
@@ -453,8 +453,9 @@
     /* ===== Ruta ascendente (slide 4) ===== */
     .road-wrap { position: relative; flex: 1 1 auto; min-height: 22rem; margin: 0.5rem 0 0.75rem; }
     .road-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .road-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
-    .slide.active .road-draw { animation: roadDraw 1.8s cubic-bezier(.65,0,.35,1) 0.25s forwards; }
+    .road-draw { clip-path: inset(-20% 100% -20% 0); }
+    .slide.active .road-draw { animation: roadClip 1.8s cubic-bezier(.65,0,.35,1) 0.25s forwards; }
+    @keyframes roadClip { to { clip-path: inset(-20% -5% -20% 0); } }
     @keyframes roadDraw { to { stroke-dashoffset: 0; } }
     .road-fade { opacity: 0; }
     .slide.active .road-fade { animation: roadFade .8s ease 1.4s forwards; }
@@ -506,7 +507,7 @@
     .pop { opacity: 0; }
     .slide.active .pop { animation: popIn .55s cubic-bezier(.34,1.56,.64,1) forwards; animation-delay: var(--d, 0s); }
     @keyframes popIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
-    .tri-wrap { position: relative; width: 100%; max-width: 25rem; aspect-ratio: 1 / 1; margin: 0 auto; }
+    .tri-wrap { position: relative; width: 100%; max-width: 27rem; aspect-ratio: 1 / 1; margin: 0 auto; }
     .tri-wrap > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     .tri-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
     .slide.active .tri-line { animation: roadDraw 1s cubic-bezier(.65,0,.35,1) forwards; animation-delay: var(--d, .2s); }
@@ -519,7 +520,7 @@
     .slide.active .tri-core::after { animation: spin 22s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .pillar-row { display: grid; grid-template-columns: 3rem 1fr; gap: .9rem; align-items: start; }
-    .stair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: end; flex: 1 1 auto; min-height: 21rem; margin: .5rem 0 .75rem; }
+    .stair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: end; flex: 1 1 auto; min-height: 19rem; margin: .5rem 0 .75rem; }
     .stair-col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: .7rem; }
     .stair-block { border-radius: 1rem 1rem .5rem .5rem; color: #fff; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem;
       clip-path: inset(100% 0 0 0 round 1rem); box-shadow: 0 18px 36px -18px rgba(0,0,0,.45); position: relative; overflow: hidden; }
@@ -559,7 +560,7 @@
       <span class="w-px h-6 bg-xe-borderDark"></span>
       <img src="assets/Logo Grupo Modelo.png" alt="Grupo Modelo" class="h-9 w-9 object-contain" />
       <span class="text-xs font-semibold tracking-tight text-xe-ink font-display">Grupo Modelo</span>
-      <span class="text-[11px] text-xe-muted">Programa AI Superpowers</span>
+      <span class="text-[0.6875rem] text-xe-muted">Programa AI Superpowers</span>
     </div>
 
     <!-- Center Slide Dots -->
@@ -655,7 +656,7 @@
                 <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
                 <span class="text-sm text-xe-gray font-semibold">La ruta del programa</span>
               </div>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold border border-blue-200">Grupo Modelo</span>
+              <span class="text-[0.6875rem] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold border border-blue-200">Grupo Modelo</span>
             </div>
 
             <!-- Stepper 3 Fases Interactivas -->
@@ -666,7 +667,7 @@
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between">
                     <span class="text-base font-bold text-xe-ink font-display truncate">Fase I: Transformación cultural</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold shrink-0">Arranque</span>
+                    <span class="text-[0.625rem] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold shrink-0">Arranque</span>
                   </div>
                   <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">Champions por área, programa de adopción y diagnóstico de procesos.</div>
                 </div>
@@ -678,7 +679,7 @@
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between">
                     <span class="text-base font-bold text-xe-ink font-display truncate">Fase II: Capa tecnológica fundacional</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-xe-celeste font-bold shrink-0">Arranque</span>
+                    <span class="text-[0.625rem] font-mono px-2 py-0.5 rounded bg-teal-50 text-xe-celeste font-bold shrink-0">Arranque</span>
                   </div>
                   <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">Cimientos de tecnología, datos y seguridad sobre lo que ya tienen.</div>
                 </div>
@@ -690,7 +691,7 @@
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between">
                     <span class="text-base font-bold text-xe-ink font-display truncate">Fase III: Capa ontológica</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-green-50 text-xe-green font-bold shrink-0">Horizonte</span>
+                    <span class="text-[0.625rem] font-mono px-2 py-0.5 rounded bg-green-50 text-xe-green font-bold shrink-0">Horizonte</span>
                   </div>
                   <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">Mapa del conocimiento del negocio para que la IA entienda el contexto.</div>
                 </div>
@@ -744,7 +745,7 @@
 
           <!-- Interlocking Gears Animated SVG -->
           <div class="flex items-center justify-center">
-            <svg class="w-full max-w-[320px] h-28" viewBox="0 0 300 130" fill="none">
+            <svg class="w-full max-w-[20rem] h-28" viewBox="0 0 300 130" fill="none">
               <!-- Big Gear: 70% (Azul Xertica) -->
               <g class="rotate-cw">
                 <circle cx="65" cy="65" r="46" fill="#3D63AC" opacity="0.15"/>
@@ -775,17 +776,17 @@
           <div class="space-y-2">
             <div class="p-2 rounded-lg border-l-4 border-l-xe-blue bg-[#F5F0E8]/70 border border-xe-border">
               <div class="text-base font-bold text-xe-ink font-display">70% experiencia práctica (el día a día)</div>
-              <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Creación de agentes sin código para talento, finanzas, compras y cadena de suministro.</div>
+              <div class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Creación de agentes sin código para talento, finanzas, compras y cadena de suministro.</div>
             </div>
 
             <div class="p-2 rounded-lg border-l-4 border-l-xe-celeste bg-[#F5F0E8]/70 border border-xe-border">
               <div class="text-base font-bold text-xe-ink font-display">20% aprendizaje interactivo (talleres en vivo)</div>
-              <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Ingeniería de prompts, retos departamentales, gamificación y cápsulas asincrónicas.</div>
+              <div class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Ingeniería de prompts, retos departamentales, gamificación y cápsulas asincrónicas.</div>
             </div>
 
             <div class="p-2 rounded-lg border-l-4 border-l-amber-600 bg-[#F5F0E8]/70 border border-xe-border">
               <div class="text-base font-bold text-xe-ink font-display">10% soporte especializado (mentoría 1:1)</div>
-              <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Arquitectos de Xertica desbloqueando casos complejos de negocio con los líderes.</div>
+              <div class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Arquitectos de Xertica desbloqueando casos complejos de negocio con los líderes.</div>
             </div>
           </div>
         </div>
@@ -815,7 +816,7 @@
             <!-- Center Core Hub -->
             <div class="flex justify-center mb-4 relative z-10">
               <div class="px-4 py-2 rounded-lg bg-[#1E1E1E] text-white text-center shadow-md border border-neutral-700">
-                <div class="text-[11px] text-xe-yellow font-semibold">Célula de arquitectura e IA</div>
+                <div class="text-[0.6875rem] text-xe-yellow font-semibold">Célula de arquitectura e IA</div>
                 <div class="text-xs font-bold font-display mt-0.5 flex items-center justify-center gap-1.5">
                   <span>Alianza tecnológica Xertica.ai</span>
                 </div>
@@ -1067,7 +1068,7 @@
         </svg>
 
         <div class="road-flag" style="left:10%; top:42%; transform:translateX(-50%);">
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-xe-ink text-white">Hoy</span>
+          <span class="text-[0.6875rem] font-semibold px-2 py-0.5 rounded bg-xe-ink text-white">Hoy</span>
         </div>
 
         <div class="road-mobile">
@@ -1075,33 +1076,33 @@
             <div class="road-node road-pulse" style="background:#1899AF; color:#1899AF;"><span style="color:#fff; display:flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 13.7c2.8.2 5 2 5 4.8"/></svg></span><span class="road-num">I</span></div>
           </div>
           <div class="road-card xe-card p-3.5 space-y-1.5 bg-[#FFFEF8]" style="left:1%; top:66%; border-top:3px solid #1899AF; --d:.55s;">
-            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold" style="color:#1899AF">Fase I</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded border bg-teal-50 text-xe-celeste border-teal-200">Arranque</span></div>
+            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold" style="color:#1899AF">Fase I</span><span class="text-[0.6875rem] font-semibold px-2 py-0.5 rounded border bg-teal-50 text-xe-celeste border-teal-200">Arranque</span></div>
             <h3 class="font-display font-bold text-base lg:text-lg text-xe-ink leading-snug">Transformación cultural</h3>
-            <p class="text-[13px] lg:text-sm text-xe-gray leading-relaxed">Champions, programa de adopción y aprendizaje en acción, de la productividad personal al rediseño de procesos.</p>
+            <p class="text-[0.8125rem] lg:text-sm text-xe-gray leading-relaxed">Champions, programa de adopción y aprendizaje en acción, de la productividad personal al rediseño de procesos.</p>
           </div>
           <div class="road-stop" style="left:37%; top:41%; --d:.95s;">
             <div class="road-node road-pulse" style="background:#D97706; color:#D97706;"><span style="color:#fff; display:flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span><span class="road-num">II</span></div>
           </div>
           <div class="road-card xe-card p-3.5 space-y-1.5 bg-[#FFFEF8]" style="left:28%; top:51%; border-top:3px solid #D97706; --d:.95s;">
-            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold" style="color:#D97706">Fase II</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded border bg-amber-50 text-amber-700 border-amber-200">Arranque</span></div>
+            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold" style="color:#D97706">Fase II</span><span class="text-[0.6875rem] font-semibold px-2 py-0.5 rounded border bg-amber-50 text-amber-700 border-amber-200">Arranque</span></div>
             <h3 class="font-display font-bold text-base lg:text-lg text-xe-ink leading-snug">Capa tecnológica fundacional</h3>
-            <p class="text-[13px] lg:text-sm text-xe-gray leading-relaxed">Cimientos de nube, datos y seguridad sobre lo que ya tienen, para que la IA trabaje con información confiable.</p>
+            <p class="text-[0.8125rem] lg:text-sm text-xe-gray leading-relaxed">Cimientos de nube, datos y seguridad sobre lo que ya tienen, para que la IA trabaje con información confiable.</p>
           </div>
           <div class="road-stop" style="left:64%; top:26%; --d:1.35s;">
             <div class="road-node" style="background:#5A4A96; color:#5A4A96;"><span style="color:#fff; display:flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.4 7.2 10.3 10.6M17.6 7.2l-3.9 3.4M6.4 16.8l3.9-3.4M17.6 16.8l-3.9-3.4M7 6h10M7 18h10"/></svg></span><span class="road-num">III</span></div>
           </div>
           <div class="road-card xe-card p-3.5 space-y-1.5 bg-[#FFFEF8]" style="left:55%; top:36%; border-top:3px solid #5A4A96; --d:1.35s;">
-            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold" style="color:#5A4A96">Fase III</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded border bg-violet-50 text-xe-violet border-violet-200">Horizonte</span></div>
+            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold" style="color:#5A4A96">Fase III</span><span class="text-[0.6875rem] font-semibold px-2 py-0.5 rounded border bg-violet-50 text-xe-violet border-violet-200">Horizonte</span></div>
             <h3 class="font-display font-bold text-base lg:text-lg text-xe-ink leading-snug">Capa ontológica</h3>
-            <p class="text-[13px] lg:text-sm text-xe-gray leading-relaxed">Mapa del conocimiento real del negocio, para que la IA entienda el contexto y ayude a decidir.</p>
+            <p class="text-[0.8125rem] lg:text-sm text-xe-gray leading-relaxed">Mapa del conocimiento real del negocio, para que la IA entienda el contexto y ayude a decidir.</p>
           </div>
           <div class="road-stop" style="left:90%; top:11%; --d:1.75s;">
             <div class="road-node" style="background:#C45BAA; color:#C45BAA;"><span style="color:#fff; display:flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9.5" cy="13" r="1.1"/><circle cx="14.5" cy="13" r="1.1"/><path d="M9.5 16.3h5M3 12.5v2.5M21 12.5v2.5"/></svg></span><span class="road-num">★</span></div>
           </div>
           <div class="road-card xe-card p-3.5 space-y-1.5 bg-[#FFFEF8]" style="left:77%; top:21%; border-top:3px solid #C45BAA; --d:1.75s;">
-            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold" style="color:#C45BAA">Meta</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded border bg-pink-50 border-pink-200" style="color:#C45BAA">Meta</span></div>
+            <div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold" style="color:#C45BAA">Meta</span><span class="text-[0.6875rem] font-semibold px-2 py-0.5 rounded border bg-pink-50 border-pink-200" style="color:#C45BAA">Meta</span></div>
             <h3 class="font-display font-bold text-base lg:text-lg text-xe-ink leading-snug">Plataforma agéntica</h3>
-            <p class="text-[13px] lg:text-sm text-xe-gray leading-relaxed">Agentes seguros y gobernados que resuelven flujos completos con el conocimiento propio de Grupo Modelo.</p>
+            <p class="text-[0.8125rem] lg:text-sm text-xe-gray leading-relaxed">Agentes seguros y gobernados que resuelven flujos completos con el conocimiento propio de Grupo Modelo.</p>
           </div>
         </div>
       </div>
@@ -1145,34 +1146,34 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
-                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Identificación de champions</span>
+                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">1</span>
+                  <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Identificación de champions</span>
                 </div>
-                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Agentes de cambio por rol, función y área.</p>
+                <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Agentes de cambio por rol, función y área.</p>
                 <p class="text-xs text-xe-ink"><strong>Entregable:</strong> red de champions definida.</p>
               </div>
               <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">2</span>
-                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Diseño del programa de adopción</span>
+                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">2</span>
+                  <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Diseño del programa de adopción</span>
                 </div>
-                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Políticas, currícula por rol y modelo 70-20-10 con el grupo de liderazgo.</p>
+                <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Políticas, currícula por rol y modelo 70-20-10 con el grupo de liderazgo.</p>
                 <p class="text-xs text-xe-ink"><strong>Entregable:</strong> programa aprobado por los sponsors.</p>
               </div>
               <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">3</span>
-                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Diagnóstico de automatización</span>
+                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">3</span>
+                  <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Diagnóstico de automatización</span>
                 </div>
-                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Dolores, tareas repetitivas y cuellos de botella por área.</p>
+                <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Dolores, tareas repetitivas y cuellos de botella por área.</p>
                 <p class="text-xs text-xe-ink"><strong>Entregable:</strong> casos de uso priorizados.</p>
               </div>
               <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">4</span>
-                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Aprendizaje en acción</span>
+                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">4</span>
+                  <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Aprendizaje en acción</span>
                 </div>
-                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Talleres, retos y mentoría con los champions sobre casos reales.</p>
+                <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Talleres, retos y mentoría con los champions sobre casos reales.</p>
                 <p class="text-xs text-xe-ink"><strong>Entregable:</strong> primeros casos resueltos por las áreas.</p>
               </div>
           </div>
@@ -1188,34 +1189,34 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
-                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Capa de IA sobre Microsoft 365</span>
+                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">1</span>
+                  <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Capa de IA sobre Microsoft 365</span>
                 </div>
-                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Copilot o Gemini Enterprise, sin migración de correo.</p>
+                <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Copilot o Gemini Enterprise, sin migración de correo.</p>
                 <p class="text-xs text-xe-ink"><strong>Entregable:</strong> herramienta habilitada para los champions.</p>
               </div>
               <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">2</span>
-                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Gobierno y seguridad</span>
+                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">2</span>
+                  <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Gobierno y seguridad</span>
                 </div>
-                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Permisos, inicio de sesión único y DLP sobre lo que ya existe.</p>
+                <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Permisos, inicio de sesión único y DLP sobre lo que ya existe.</p>
                 <p class="text-xs text-xe-ink"><strong>Entregable:</strong> políticas de uso y acceso.</p>
               </div>
               <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">3</span>
-                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Integración de datos y sistemas core</span>
+                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">3</span>
+                  <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Integración de datos y sistemas core</span>
                 </div>
-                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Conexión a repositorios y sistemas clave de la operación.</p>
+                <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Conexión a repositorios y sistemas clave de la operación.</p>
                 <p class="text-xs text-xe-ink"><strong>Entregable:</strong> fuentes conectadas con sus permisos.</p>
               </div>
               <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">4</span>
-                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Primeras automatizaciones</span>
+                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">4</span>
+                  <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Primeras automatizaciones</span>
                 </div>
-                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Agentes sobre los casos de uso priorizados en la fase I.</p>
+                <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Agentes sobre los casos de uso priorizados en la fase I.</p>
                 <p class="text-xs text-xe-ink"><strong>Entregable:</strong> casos de uso en prueba con las áreas.</p>
               </div>
           </div>
@@ -1225,8 +1226,8 @@
       <div class="flex flex-col md:flex-row md:items-center gap-3 rounded-lg border border-dashed border-xe-borderDark bg-[#FFFEF8]/60 px-4 py-2.5 mb-2">
         <span class="text-sm font-semibold text-xe-ink shrink-0">Después del arranque</span>
         <div class="flex flex-wrap gap-2 shrink-0">
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded border bg-violet-50 text-xe-violet border-violet-200"><span class="w-4 h-4 rounded-full bg-xe-violet text-white text-[9px] flex items-center justify-center">III</span>Capa ontológica</span>
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded border bg-pink-50 border-pink-200" style="color:#C45BAA"><span class="w-4 h-4 rounded-full text-white text-[9px] flex items-center justify-center" style="background:#C45BAA">★</span>Plataforma agéntica</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded border bg-violet-50 text-xe-violet border-violet-200"><span class="w-4 h-4 rounded-full bg-xe-violet text-white text-[0.5625rem] flex items-center justify-center">III</span>Capa ontológica</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded border bg-pink-50 border-pink-200" style="color:#C45BAA"><span class="w-4 h-4 rounded-full text-white text-[0.5625rem] flex items-center justify-center" style="background:#C45BAA">★</span>Plataforma agéntica</span>
         </div>
         <span class="text-xs lg:text-sm text-xe-gray leading-relaxed">Se definen al cerrar la fase II, con los casos de uso que funcionaron y los datos ya conectados. Así no se invierte en algo que todavía no se probó.</span>
       </div>
@@ -1273,7 +1274,7 @@
             <path class="tri-line" pathLength="1" d="M50,59 L87,82" stroke="#1E1E1E" stroke-width=".5" stroke-dasharray="1" fill="none" opacity=".35" style="--d:1.3s"/>
           </svg>
           <div class="tri-core pop" style="--d:.15s;">
-            <span class="text-[10px] font-semibold tracking-wide text-white/60">Programa</span>
+            <span class="text-[0.625rem] font-semibold tracking-wide text-white/60">Programa</span>
             <span class="font-display font-black text-base leading-tight">AI<br>Superpowers</span>
           </div>
           <div class="tri-node" style="left:50%; top:13%;">
@@ -1289,7 +1290,7 @@
             <span class="rise text-sm font-display font-bold text-xe-ink bg-[#F5F0E8]/90 px-2 rounded" style="--d:1.15s;">Tecnología</span>
           </div>
         </div>
-        <div class="space-y-4">
+        <div class="space-y-6">
           <div class="pillar-row rise" style="--d:calc(.35s + .1s);">
             <div class="w-12 h-12 rounded-xl text-white font-display font-black text-xl flex items-center justify-center" style="background:#1899AF">1</div>
             <div class="pb-3 border-b border-xe-border/80">
@@ -1297,7 +1298,7 @@
                 <span class="text-xs font-semibold" style="color:#1899AF">Personas</span>
                 <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink leading-snug">Champions y usuarios clave</h3>
               </div>
-              <div class="mt-1.5 grid grid-cols-1 xl:grid-cols-3 gap-x-4 gap-y-1 text-[13px] lg:text-sm text-xe-gray leading-relaxed">
+              <div class="mt-2 space-y-1 text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">
                 <div><strong class="text-xe-ink">People &amp; Culture:</strong> reclutamiento, incorporación y clima.</div>
                 <div><strong class="text-xe-ink">Líderes y operaciones:</strong> finanzas, compras y logística.</div>
                 <div><strong class="text-xe-ink">Red de AI Champions:</strong> líderes definidos en cada área, con acompañamiento.</div>
@@ -1311,7 +1312,7 @@
                 <span class="text-xs font-semibold" style="color:#2E8B5A">Procesos</span>
                 <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink leading-snug">Oportunidades de automatización</h3>
               </div>
-              <div class="mt-1.5 grid grid-cols-1 xl:grid-cols-3 gap-x-4 gap-y-1 text-[13px] lg:text-sm text-xe-gray leading-relaxed">
+              <div class="mt-2 space-y-1 text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">
                 <div><strong class="text-xe-ink">Mapeo:</strong> tareas repetitivas y de alto volumen en cada área.</div>
                 <div><strong class="text-xe-ink">Priorización:</strong> casos de uso por impacto y facilidad.</div>
                 <div><strong class="text-xe-ink">Siguiente paso:</strong> base para las primeras automatizaciones.</div>
@@ -1325,7 +1326,7 @@
                 <span class="text-xs font-semibold" style="color:#3D63AC">Tecnología</span>
                 <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink leading-snug">Capa de IA sobre lo que ya tienen</h3>
               </div>
-              <div class="mt-1.5 grid grid-cols-1 xl:grid-cols-3 gap-x-4 gap-y-1 text-[13px] lg:text-sm text-xe-gray leading-relaxed">
+              <div class="mt-2 space-y-1 text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">
                 <div><strong class="text-xe-ink">Sin migración:</strong> el correo y las herramientas de Microsoft siguen igual.</div>
                 <div><strong class="text-xe-ink">Mismas credenciales:</strong> inicio de sesión único con Azure AD.</div>
                 <div><strong class="text-xe-ink">Datos protegidos:</strong> políticas DLP y sin entrenamiento público.</div>
@@ -1371,8 +1372,8 @@
               <span class="text-xs font-semibold text-white/75">Paso 01</span>
             </div>
             <h3 class="font-display font-bold text-lg lg:text-xl leading-snug">Definir el programa con los sponsors</h3>
-            <p class="text-[13px] lg:text-sm text-white/85 leading-relaxed">Sesiones con People y los sponsors para definir políticas, contenidos y el modelo 70-20-10 con el grupo de liderazgo.</p>
-            <div class="mt-auto relative z-10 inline-flex self-start items-center gap-1.5 text-[13px] lg:text-sm font-semibold bg-white text-xe-ink rounded-full px-3 py-1">
+            <p class="text-[0.8125rem] lg:text-sm text-white/85 leading-relaxed">Sesiones con People y los sponsors para definir políticas, contenidos y el modelo 70-20-10 con el grupo de liderazgo.</p>
+            <div class="mt-auto relative z-10 inline-flex self-start items-center gap-1.5 text-[0.8125rem] lg:text-sm font-semibold bg-white text-xe-ink rounded-full px-3 py-1">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D63AC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
               Programa de adopción aprobado
             </div>
@@ -1386,8 +1387,8 @@
               <span class="text-xs font-semibold text-white/75">Paso 02</span>
             </div>
             <h3 class="font-display font-bold text-lg lg:text-xl leading-snug">Identificar champions por área</h3>
-            <p class="text-[13px] lg:text-sm text-white/85 leading-relaxed">Selección de agentes de cambio por rol, función y responsabilidad en cada área.</p>
-            <div class="mt-auto relative z-10 inline-flex self-start items-center gap-1.5 text-[13px] lg:text-sm font-semibold bg-white text-xe-ink rounded-full px-3 py-1">
+            <p class="text-[0.8125rem] lg:text-sm text-white/85 leading-relaxed">Selección de agentes de cambio por rol, función y responsabilidad en cada área.</p>
+            <div class="mt-auto relative z-10 inline-flex self-start items-center gap-1.5 text-[0.8125rem] lg:text-sm font-semibold bg-white text-xe-ink rounded-full px-3 py-1">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1899AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
               Red de champions
             </div>
@@ -1401,8 +1402,8 @@
               <span class="text-xs font-semibold text-white/75">Paso 03</span>
             </div>
             <h3 class="font-display font-bold text-lg lg:text-xl leading-snug">Diagnóstico de automatización</h3>
-            <p class="text-[13px] lg:text-sm text-white/85 leading-relaxed">Evaluación por área de procesos repetitivos y cuellos de botella para priorizar casos de uso.</p>
-            <div class="mt-auto relative z-10 inline-flex self-start items-center gap-1.5 text-[13px] lg:text-sm font-semibold bg-white text-xe-ink rounded-full px-3 py-1">
+            <p class="text-[0.8125rem] lg:text-sm text-white/85 leading-relaxed">Evaluación por área de procesos repetitivos y cuellos de botella para priorizar casos de uso.</p>
+            <div class="mt-auto relative z-10 inline-flex self-start items-center gap-1.5 text-[0.8125rem] lg:text-sm font-semibold bg-white text-xe-ink rounded-full px-3 py-1">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E8B5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
               Casos de uso priorizados
             </div>
@@ -1453,24 +1454,24 @@
           </div>
           <div class="grid grid-cols-3 gap-2">
               <div class="rounded-lg bg-xe-blue text-white px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[28px] leading-none">337</div>
-                <div class="text-[11px] lg:text-xs mt-1 leading-snug opacity-90">piezas de formación en 5 años</div>
+                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">337</div>
+                <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">piezas de formación en 5 años</div>
               </div>
               <div class="rounded-lg bg-xe-coral text-white px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[28px] leading-none">5,694</div>
-                <div class="text-[11px] lg:text-xs mt-1 leading-snug opacity-90">participantes en Google Week, NPS de 95</div>
+                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">5,694</div>
+                <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">participantes en Google Week, NPS de 95</div>
               </div>
               <div class="rounded-lg bg-[#E2B8D4] text-xe-ink px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[28px] leading-none">35</div>
-                <div class="text-[11px] lg:text-xs mt-1 leading-snug opacity-90">apps identificadas en 3 días de AppSheet Days</div>
+                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">35</div>
+                <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">apps identificadas en 3 días de AppSheet Days</div>
               </div>
           </div>
-          <ul class="text-[13px] lg:text-sm text-xe-gray space-y-1.5 leading-relaxed">
+          <ul class="text-[0.8125rem] lg:text-sm text-xe-gray space-y-1.5 leading-relaxed">
                 <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Talleres de IA aplicados por área, como el equipo de Compras con Gemini y NotebookLM.</span></li>
                 <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>AppSheet Days: 77 talentos detectados y 4 apps ganadoras que pasan a producción.</span></li>
                 <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Copa Gemini: 5 días de entrenamiento con certificación de 5 horas por participante.</span></li>
           </ul>
-          <div class="mt-auto text-[13px] lg:text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-3 py-2 leading-relaxed"><strong>Lo que aplica a Grupo Modelo:</strong> los colaboradores resuelven sus propios problemas con IA, y el programa detecta y escala a los que más destacan.</div>
+          <div class="mt-auto text-[0.8125rem] lg:text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-3 py-2 leading-relaxed"><strong>Lo que aplica a Grupo Modelo:</strong> los colaboradores resuelven sus propios problemas con IA, y el programa detecta y escala a los que más destacan.</div>
           <div class="caso-cta">Ver el caso completo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         </div>
         <div class="xe-card caso-card p-5 ribbon-blue bg-[#FFFEF8] space-y-3 flex flex-col" role="button" tabindex="0" onclick="openCaso('coppel')" onkeydown="if(event.key==='Enter'){openCaso('coppel')}">
@@ -1483,24 +1484,24 @@
           </div>
           <div class="grid grid-cols-3 gap-2">
               <div class="rounded-lg bg-xe-blue text-white px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[28px] leading-none">170</div>
-                <div class="text-[11px] lg:text-xs mt-1 leading-snug opacity-90">sesiones y charlas de formación</div>
+                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">170</div>
+                <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">sesiones y charlas de formación</div>
               </div>
               <div class="rounded-lg bg-xe-coral text-white px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[28px] leading-none">603</div>
-                <div class="text-[11px] lg:text-xs mt-1 leading-snug opacity-90">usuarios en sesiones de Gemini (2025)</div>
+                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">603</div>
+                <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">usuarios en sesiones de Gemini (2025)</div>
               </div>
               <div class="rounded-lg bg-[#E2B8D4] text-xe-ink px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[28px] leading-none">79</div>
-                <div class="text-[11px] lg:text-xs mt-1 leading-snug opacity-90">técnicos en 20 talleres con su propia app</div>
+                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">79</div>
+                <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">técnicos en 20 talleres con su propia app</div>
               </div>
           </div>
-          <ul class="text-[13px] lg:text-sm text-xe-gray space-y-1.5 leading-relaxed">
+          <ul class="text-[0.8125rem] lg:text-sm text-xe-gray space-y-1.5 leading-relaxed">
                 <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Rutas de aprendizaje por usuario y un tablero para medir la adopción de Gemini.</span></li>
                 <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Gems Builders Program: los usuarios construyen sus propios asistentes y compiten.</span></li>
                 <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>El Taller de Celulares pasó de Access a una app propia para la operación diaria.</span></li>
           </ul>
-          <div class="mt-auto text-[13px] lg:text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-3 py-2 leading-relaxed"><strong>Lo que aplica a Grupo Modelo:</strong> la IA y el no-code llegan hasta la operación, no solo a las oficinas corporativas.</div>
+          <div class="mt-auto text-[0.8125rem] lg:text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-3 py-2 leading-relaxed"><strong>Lo que aplica a Grupo Modelo:</strong> la IA y el no-code llegan hasta la operación, no solo a las oficinas corporativas.</div>
           <div class="caso-cta">Ver el caso completo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         </div>
       </div>
@@ -1533,7 +1534,7 @@
         <div class="col-span-12 lg:col-span-7 flex flex-col justify-center space-y-4">
           <div class="space-y-2">
             <!-- Massive Display Typography identical to official xertica.ai -->
-            <h1 class="display-title font-black text-5xl sm:text-6xl lg:text-[72px] text-xe-ink tracking-tight leading-[0.92]">
+            <h1 class="display-title font-black text-5xl sm:text-6xl lg:text-[4.5rem] text-xe-ink tracking-tight leading-[0.92]">
               Activa los<br>
               superpoderes<br>
               de la IA
@@ -1571,16 +1572,16 @@
 
         <!-- Right: Official Geometric Artwork (Mosaico) -->
         <div class="col-span-12 lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-[420px] aspect-square rounded-2xl overflow-hidden shadow-lg border border-xe-borderDark">
+          <div class="relative w-full max-w-[26.25rem] aspect-square rounded-2xl overflow-hidden shadow-lg border border-xe-borderDark">
             <img src="assets/Figura Xertica.ai - Mosaico.png" alt="Xertica Geometric Artwork" class="w-full h-full object-cover" />
             
             <!-- Floating Executive Seal Badge -->
             <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-xe-border rounded-xl p-3.5 shadow-md flex items-center justify-between">
               <div class="space-y-0.5">
-                <div class="text-[11px] font-semibold text-xe-muted">Alianza tecnológica</div>
+                <div class="text-[0.6875rem] font-semibold text-xe-muted">Alianza tecnológica</div>
                 <div class="text-xs sm:text-sm font-display font-bold text-xe-ink">Grupo Modelo · Google Cloud · Xertica</div>
               </div>
-              <span class="text-[11px] font-semibold px-2 py-1 rounded bg-green-50 text-xe-green border border-green-200 shrink-0">
+              <span class="text-[0.6875rem] font-semibold px-2 py-1 rounded bg-green-50 text-xe-green border border-green-200 shrink-0">
                 AI Superpowers
               </span>
             </div>
@@ -1620,11 +1621,11 @@
       <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5">
         <div class="xe-card p-6 ribbon-blue bg-[#FFFEF8] space-y-3">
           <h3 class="font-display font-bold text-xl text-xe-ink">Licenciamiento de Gemini Enterprise</h3>
-          <p class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Activación de licencias para los champions y usuarios clave de cada área. El volumen se define junto con los sponsors, con base en el diagnóstico.</p>
+          <p class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Activación de licencias para los champions y usuarios clave de cada área. El volumen se define junto con los sponsors, con base en el diagnóstico.</p>
         </div>
         <div class="xe-card p-6 ribbon-gold bg-[#FFFEF8] space-y-3">
           <h3 class="font-display font-bold text-xl text-xe-ink">Programas de fondos de Google</h3>
-          <p class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Google tiene programas que pueden patrocinar parte de la implementación. Compartimos por separado el detalle y los criterios de cada programa.</p>
+          <p class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Google tiene programas que pueden patrocinar parte de la implementación. Compartimos por separado el detalle y los criterios de cada programa.</p>
         </div>
       </div>
 
@@ -1707,9 +1708,9 @@
           <div class="xe-card p-4 ribbon-blue bg-[#FFFEF8] space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-base lg:text-lg font-bold text-xe-blue font-display">1. GE App (empleados)</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold">Subsidio GET</span>
+              <span class="text-[0.625rem] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold">Subsidio GET</span>
             </div>
-            <p class="text-sm lg:text-[15px] text-xe-gray font-medium leading-relaxed">
+            <p class="text-sm lg:text-[0.9375rem] text-xe-gray font-medium leading-relaxed">
               Punto de entrada para usuarios de negocio: creación de agentes sin código (Agent Designer) y automatización de flujos de trabajo.
             </p>
             <div class="p-2 rounded bg-blue-50/50 border border-blue-100 text-sm text-xe-ink leading-relaxed">
@@ -1721,9 +1722,9 @@
           <div class="xe-card p-4 ribbon-celeste bg-[#FFFEF8] space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-base lg:text-lg font-bold text-xe-celeste font-display">2. GE CX (servicio y soporte)</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-xe-celeste font-bold">Subsidio GET</span>
+              <span class="text-[0.625rem] font-mono px-2 py-0.5 rounded bg-teal-50 text-xe-celeste font-bold">Subsidio GET</span>
             </div>
-            <p class="text-sm lg:text-[15px] text-xe-gray font-medium leading-relaxed">
+            <p class="text-sm lg:text-[0.9375rem] text-xe-gray font-medium leading-relaxed">
               Agentes multimodales y de voz para centros de contacto y mesas de ayuda internas: Agent Assist para asesores y CX Insights.
             </p>
             <div class="p-2 rounded bg-teal-50/50 border border-teal-100 text-sm text-xe-ink leading-relaxed">
@@ -1735,9 +1736,9 @@
           <div class="xe-card p-4 ribbon-green bg-[#FFFEF8] space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-base lg:text-lg font-bold text-xe-green font-display">3. GE Agent Platform</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-green-50 text-xe-green font-bold">Subsidio GET</span>
+              <span class="text-[0.625rem] font-mono px-2 py-0.5 rounded bg-green-50 text-xe-green font-bold">Subsidio GET</span>
             </div>
-            <p class="text-sm lg:text-[15px] text-xe-gray font-medium leading-relaxed">
+            <p class="text-sm lg:text-[0.9375rem] text-xe-gray font-medium leading-relaxed">
               Plataforma para desarrolladores: construcción y gobierno de agentes a medida con Agent Studio, ADK y Memory Bank.
             </p>
             <div class="p-2 rounded bg-green-50/50 border border-green-100 text-sm text-xe-ink leading-relaxed">
@@ -1855,15 +1856,15 @@
         <div class="caso-step relative pl-5" style="transition-delay:${0.15 + i * 0.12}s">
           <span class="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full" style="background:${c.color}"></span>
           <div class="text-xs font-semibold" style="color:${c.color}">${r[0]}</div>
-          <div class="font-display font-bold text-[15px] text-xe-ink leading-snug">${r[1]}</div>
-          <div class="text-[13px] text-xe-gray leading-relaxed">${r[2]}</div>
+          <div class="font-display font-bold text-[0.9375rem] text-xe-ink leading-snug">${r[1]}</div>
+          <div class="text-[0.8125rem] text-xe-gray leading-relaxed">${r[2]}</div>
         </div>`).join('');
       const bars = c.bars.map((b, i) => `
         <div class="grid grid-cols-[4.5rem_1fr_2.2rem] items-center gap-2">
           <span class="text-xs text-xe-muted">${b[0]}</span>
           <div>
             <div class="caso-bar" style="--w:${Math.max(6, b[1] / max * 100)}%; background:${c.color}; transition-delay:${0.25 + i * 0.08}s"></div>
-            <div class="text-[11px] text-xe-gray mt-0.5">${b[2]}</div>
+            <div class="text-[0.6875rem] text-xe-gray mt-0.5">${b[2]}</div>
           </div>
           <span class="font-display font-bold text-sm text-xe-ink text-right">${b[1]}</span>
         </div>`).join('');
@@ -1873,7 +1874,7 @@
             <span class="font-display font-black text-2xl leading-none" style="color:${c.color}">${m[0]}</span>
             <span class="font-display font-bold text-sm text-xe-ink">${m[1]}</span>
           </div>
-          <div class="text-[13px] text-xe-gray leading-relaxed mt-1">${m[2]}</div>
+          <div class="text-[0.8125rem] text-xe-gray leading-relaxed mt-1">${m[2]}</div>
         </div>`).join('');
       return `
         <div class="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-xe-border" style="border-top:4px solid ${c.color}; border-radius:1rem 1rem 0 0">
@@ -2082,7 +2083,7 @@
         <div class="grid grid-cols-1 ${data.items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2.5">
           ${data.items.map((it, i) => `
             <div class="p-3 rounded-xl border border-xe-border/70 bg-[#F5F0E8]/40 space-y-1">
-              <div class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">${it.title}</div>
+              <div class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">${it.title}</div>
               <div class="text-xs text-xe-gray leading-relaxed">${it.tag}</div>
             </div>
           `).join("")}
