@@ -154,6 +154,8 @@
     .ribbon-celeste { border-top: 3px solid #1899AF; }
     .ribbon-coral { border-top: 3px solid #DE5B48; }
     .ribbon-green { border-top: 3px solid #2E8B5A; }
+    .ribbon-lvp { border-top: 3px solid #E10098; }
+    .ribbon-cop { border-top: 3px solid #F5C400; }
     .ribbon-gold { border-top: 3px solid #D97706; }
     .ribbon-violet { border-top: 3px solid #5A4A96; }
 
@@ -492,7 +494,7 @@
     #casoModal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 2rem;
       background: rgba(30,30,30,.0); visibility: hidden; transition: background .35s ease, visibility .35s; }
     #casoModal.open { background: rgba(30,30,30,.45); visibility: visible; }
-    #casoPanel { width: min(1080px, 100%); max-height: 88vh; overflow: auto; background: #FFFEF8; border-radius: 1rem; border: 1px solid #D9D0C1;
+    #casoPanel { width: min(76rem, 100%); max-height: 92vh; overflow: auto; background: #FFFEF8; border-radius: 1rem; border: 1px solid #D9D0C1;
       box-shadow: 0 30px 70px -20px rgba(0,0,0,.45); opacity: 0; transform: translateY(24px) scale(.97);
       transition: opacity .35s var(--ease-premium), transform .45s cubic-bezier(.22,1,.36,1); }
     #casoModal.open #casoPanel { opacity: 1; transform: none; }
@@ -539,6 +541,31 @@
       .stair-col { height: auto; }
       .stair-block { height: auto !important; clip-path: none !important; }
       .tri-wrap { display: none; }
+    }
+
+    /* ===== Aire: el contenido ocupa el alto disponible ===== */
+    .fill { flex: 1 1 auto; margin-top: clamp(.5rem, 3vh, 2.25rem) !important; margin-bottom: clamp(.5rem, 3vh, 2.25rem) !important; }
+    [data-slide="5"] .fill { margin-top: .75rem !important; margin-bottom: .75rem !important; }
+    /* Pantallas anchas (16:9 o mas): espaciado compacto para que todo quepa */
+    @media (min-aspect-ratio: 17/10) {
+      .fill { margin-top: .5rem !important; margin-bottom: .5rem !important; }
+      [data-slide="2"] .fill { gap: 1.25rem; }
+      [data-slide="2"] .fill > .xe-card { padding: 1rem !important; gap: .6rem !important; }
+      [data-slide="2"] svg.h-32 { height: 6rem; max-width: 18rem; }
+      [data-slide="2"] .border-l-4 { padding: .45rem .75rem !important; }
+      [data-slide="2"] .space-y-3 > * + * { margin-top: .5rem !important; }
+      [data-slide="2"] .grid-cols-2 { gap: .6rem !important; }
+      [data-slide="2"] .grid-cols-2 > div { padding: .6rem !important; }
+      .blk { padding: .6rem .8rem !important; gap: .3rem !important; }
+      .blk-grid { gap: .6rem !important; }
+      .blk-phase { padding: .9rem !important; gap: .6rem !important; }
+      .blk p.mt-auto { padding-top: .3rem !important; }
+      [data-slide="5"] .fill { gap: 1.25rem; }
+      .caso-card { padding: 1.25rem !important; gap: .75rem !important; }
+      .caso-card .px-4.py-4 { padding: .6rem .75rem !important; }
+      .caso-card .leading-none { font-size: 1.75rem !important; }
+      .caso-card ul { font-size: .875rem !important; }
+      .caso-card ul > * + * { margin-top: .3rem !important; }
     }
   </style>
 </head>
@@ -734,10 +761,10 @@
       </div>
 
       <!-- 2 BESPOKE DIAGRAMS SIDE BY SIDE: GEARS (PDF P.4) + RADIAL MIND MAP (PDF P.6) -->
-      <div class="grid grid-cols-12 gap-5 my-auto items-stretch py-1">
+      <div class="fill grid grid-cols-12 gap-6 items-stretch">
         
         <!-- Left: Motor 70-20-10 with 3 Interlocking Rotating Gears (PDF P.4) -->
-        <div class="col-span-12 lg:col-span-6 xe-card p-4 bg-[#FFFEF8] flex flex-col justify-between space-y-3">
+        <div class="col-span-12 lg:col-span-6 xe-card p-6 bg-[#FFFEF8] flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between border-b border-xe-border pb-2">
             <span class="text-sm text-xe-gray font-semibold">Motor de transformación cultural (70-20-10)</span>
             <span class="text-xs font-mono px-2.5 py-1 rounded bg-blue-50 text-xe-blue font-bold border border-blue-200">Aprendizaje en acción</span>
@@ -745,7 +772,7 @@
 
           <!-- Interlocking Gears Animated SVG -->
           <div class="flex items-center justify-center">
-            <svg class="w-full max-w-[20rem] h-28" viewBox="0 0 300 130" fill="none">
+            <svg class="w-full max-w-[24rem] h-32" viewBox="0 0 300 130" fill="none">
               <!-- Big Gear: 70% (Azul Xertica) -->
               <g class="rotate-cw">
                 <circle cx="65" cy="65" r="46" fill="#3D63AC" opacity="0.15"/>
@@ -773,18 +800,18 @@
           </div>
 
           <!-- 3 Structured Methodology Bands -->
-          <div class="space-y-2">
-            <div class="p-2 rounded-lg border-l-4 border-l-xe-blue bg-[#F5F0E8]/70 border border-xe-border">
+          <div class="space-y-3">
+            <div class="px-4 py-3 rounded-lg border-l-4 border-l-xe-blue bg-[#F5F0E8]/70 border border-xe-border">
               <div class="text-base font-bold text-xe-ink font-display">70% experiencia práctica (el día a día)</div>
               <div class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Creación de agentes sin código para talento, finanzas, compras y cadena de suministro.</div>
             </div>
 
-            <div class="p-2 rounded-lg border-l-4 border-l-xe-celeste bg-[#F5F0E8]/70 border border-xe-border">
+            <div class="px-4 py-3 rounded-lg border-l-4 border-l-xe-celeste bg-[#F5F0E8]/70 border border-xe-border">
               <div class="text-base font-bold text-xe-ink font-display">20% aprendizaje interactivo (talleres en vivo)</div>
               <div class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Ingeniería de prompts, retos departamentales, gamificación y cápsulas asincrónicas.</div>
             </div>
 
-            <div class="p-2 rounded-lg border-l-4 border-l-amber-600 bg-[#F5F0E8]/70 border border-xe-border">
+            <div class="px-4 py-3 rounded-lg border-l-4 border-l-amber-600 bg-[#F5F0E8]/70 border border-xe-border">
               <div class="text-base font-bold text-xe-ink font-display">10% soporte especializado (mentoría 1:1)</div>
               <div class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Arquitectos de Xertica desbloqueando casos complejos de negocio con los líderes.</div>
             </div>
@@ -792,7 +819,7 @@
         </div>
 
         <!-- Right: Radial Mind Map (Colleague's Page 6) -->
-        <div class="col-span-12 lg:col-span-6 xe-card p-4 bg-[#FFFEF8] flex flex-col justify-between space-y-3">
+        <div class="col-span-12 lg:col-span-6 xe-card p-6 bg-[#FFFEF8] flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between border-b border-xe-border pb-2">
             <span class="text-sm text-xe-gray font-semibold">Gobierno y red de AI Champions</span>
             <span class="text-xs font-mono px-2.5 py-1 rounded bg-green-50 text-xe-green font-bold border border-green-200">Líderes en cada área</span>
@@ -824,8 +851,8 @@
             </div>
 
             <!-- 4 Satellite Champion Clusters -->
-            <div class="grid grid-cols-2 gap-3 relative z-10">
-              <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-blue-200 shadow-sm">
+            <div class="grid grid-cols-2 gap-4 relative z-10">
+              <div class="p-4 rounded-lg bg-[#FFFEF8] border border-blue-200 shadow-sm">
                 <div class="flex items-center space-x-1.5 mb-1">
                   <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
                   <span class="font-bold text-base text-xe-ink font-display">People & Culture</span>
@@ -833,7 +860,7 @@
                 <div class="text-sm text-xe-gray">Clima y RH</div>
               </div>
 
-              <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-teal-200 shadow-sm">
+              <div class="p-4 rounded-lg bg-[#FFFEF8] border border-teal-200 shadow-sm">
                 <div class="flex items-center space-x-1.5 mb-1">
                   <span class="w-2 h-2 rounded-full bg-xe-celeste"></span>
                   <span class="font-bold text-base text-xe-ink font-display">Finanzas y control</span>
@@ -841,7 +868,7 @@
                 <div class="text-sm text-xe-gray">Presupuestos</div>
               </div>
 
-              <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-green-200 shadow-sm">
+              <div class="p-4 rounded-lg bg-[#FFFEF8] border border-green-200 shadow-sm">
                 <div class="flex items-center space-x-1.5 mb-1">
                   <span class="w-2 h-2 rounded-full bg-xe-green"></span>
                   <span class="font-bold text-base text-xe-ink font-display">Compras y abastecimiento</span>
@@ -849,7 +876,7 @@
                 <div class="text-sm text-xe-gray">Contratos</div>
               </div>
 
-              <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-orange-200 shadow-sm">
+              <div class="p-4 rounded-lg bg-[#FFFEF8] border border-orange-200 shadow-sm">
                 <div class="flex items-center space-x-1.5 mb-1">
                   <span class="w-2 h-2 rounded-full bg-xe-orange"></span>
                   <span class="font-bold text-base text-xe-ink font-display">Operaciones y logística</span>
@@ -897,11 +924,11 @@
       </div>
 
       <!-- 3D ISOMETRIC SANDWICH DIAGRAM (PDF P.3) + TECHNICAL BRACKETS -->
-      <div class="grid grid-cols-12 gap-6 my-auto items-center py-2">
+      <div class="fill grid grid-cols-12 gap-8 items-stretch">
         
         <!-- Left: The 3D Isometric Stack Graphic with Levitation Floating Animation -->
-        <div class="col-span-12 lg:col-span-6 flex flex-col items-center justify-center">
-          <div class="w-full bg-[#FFFEF8] border border-xe-borderDark rounded-2xl p-5 shadow-sm space-y-3 relative">
+        <div class="col-span-12 lg:col-span-6 flex flex-col">
+          <div class="w-full h-full bg-[#FFFEF8] border border-xe-borderDark rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4 relative">
             
             <div class="flex items-center justify-between border-b border-xe-border pb-2.5">
               <div class="flex items-center space-x-2">
@@ -912,7 +939,7 @@
             </div>
 
                         <!-- SVG Isometric Sandwich with Living Levitation Motion -->
-            <svg class="w-full h-80" viewBox="0 0 840 280" fill="none" style="overflow: visible;">
+            <svg class="w-full h-80 flex-1" viewBox="0 0 840 280" fill="none" style="overflow: visible;">
               <!-- Grid background lines -->
               <pattern id="isoGrid" width="30" height="20" patternUnits="userSpaceOnUse">
                 <path d="M 0 10 L 15 0 L 30 10 L 15 20 Z" stroke="#EAE6DC" stroke-width="0.5" fill="none"/>
@@ -988,34 +1015,34 @@
         </div>
 
         <!-- Right: 3 Clear Technical Brackets (Colleague's Page 3 Guarantees) -->
-        <div class="col-span-12 lg:col-span-6 space-y-3.5">
+        <div class="col-span-12 lg:col-span-6 flex flex-col justify-between gap-4">
           
-          <div class="xe-card p-4 ribbon-green bg-[#FFFEF8] space-y-1.5">
+          <div class="xe-card p-6 flex-1 flex flex-col justify-center ribbon-green bg-[#FFFEF8] gap-2">
             <div class="flex items-center space-x-2">
               <span class="w-5 h-5 rounded-full bg-green-50 text-xe-green font-mono font-bold text-xs flex items-center justify-center border border-green-200">✓</span>
-              <h4 class="font-display font-bold text-base text-xe-ink">Privacidad y cumplimiento total</h4>
+              <h4 class="font-display font-bold text-lg text-xe-ink">Privacidad y cumplimiento total</h4>
             </div>
-            <p class="text-sm text-xe-gray leading-relaxed pl-7">
+            <p class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed pl-7">
               Con Copilot o con Gemini, los datos, prompts y documentos de Grupo Modelo <strong>no se utilizan para reentrenar modelos públicos</strong> ni son accesibles por otras entidades.
             </p>
           </div>
 
-          <div class="xe-card p-4 ribbon-blue bg-[#FFFEF8] space-y-1.5">
+          <div class="xe-card p-6 flex-1 flex flex-col justify-center ribbon-blue bg-[#FFFEF8] gap-2">
             <div class="flex items-center space-x-2">
               <span class="w-5 h-5 rounded-full bg-blue-50 text-xe-blue font-mono font-bold text-xs flex items-center justify-center border border-blue-200">✓</span>
-              <h4 class="font-display font-bold text-base text-xe-ink">Cero migración ni cambio de hábitos</h4>
+              <h4 class="font-display font-bold text-lg text-xe-ink">Cero migración ni cambio de hábitos</h4>
             </div>
-            <p class="text-sm text-xe-gray leading-relaxed pl-7">
+            <p class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed pl-7">
               Los usuarios continúan utilizando Outlook y Teams de forma habitual. La IA se suma a su forma de trabajar, sin pedirles cambiar de herramientas.
             </p>
           </div>
 
-          <div class="xe-card p-4 ribbon-gold bg-[#FFFEF8] space-y-1.5">
+          <div class="xe-card p-6 flex-1 flex flex-col justify-center ribbon-gold bg-[#FFFEF8] gap-2">
             <div class="flex items-center space-x-2">
               <span class="w-5 h-5 rounded-full bg-amber-50 text-amber-700 font-mono font-bold text-xs flex items-center justify-center border border-amber-200">✓</span>
-              <h4 class="font-display font-bold text-base text-xe-ink">Si eligen Gemini: conectores nativos con Microsoft 365</h4>
+              <h4 class="font-display font-bold text-lg text-xe-ink">Si eligen Gemini: conectores nativos con Microsoft 365</h4>
             </div>
-            <p class="text-sm text-xe-gray leading-relaxed pl-7">
+            <p class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed pl-7">
               Gemini Enterprise tiene conectores nativos al ecosistema Microsoft 365, como SharePoint, OneDrive, Outlook y Teams, <strong>respetando los mismos permisos y listas de control de acceso</strong> ya definidos en Azure AD.
             </p>
           </div>
@@ -1134,8 +1161,8 @@
         </p>
       </div>
 
-      <div class="my-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="rounded-2xl border border-teal-200 bg-teal-50/30 p-4 space-y-3">
+      <div class="fill grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-teal-200 bg-teal-50/30 blk-phase p-5 flex flex-col gap-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-full bg-xe-celeste text-white font-display font-bold text-sm flex items-center justify-center">I</span>
@@ -1143,42 +1170,42 @@
             </div>
             <span class="text-xs font-semibold text-xe-celeste">Personas y procesos</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+          <div class="blk-grid grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1 auto-rows-fr">
+              <div class="blk rounded-xl border border-xe-border bg-[#FFFEF8] p-4 flex flex-col gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">1</span>
                   <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Identificación de champions</span>
                 </div>
                 <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Agentes de cambio por rol, función y área.</p>
-                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> red de champions definida.</p>
+                <p class="mt-auto pt-2 border-t border-xe-border/70 text-xs lg:text-sm text-xe-ink"><strong>Entregable:</strong> red de champions definida.</p>
               </div>
-              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+              <div class="blk rounded-xl border border-xe-border bg-[#FFFEF8] p-4 flex flex-col gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">2</span>
                   <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Diseño del programa de adopción</span>
                 </div>
                 <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Políticas, currícula por rol y modelo 70-20-10 con el grupo de liderazgo.</p>
-                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> programa aprobado por los sponsors.</p>
+                <p class="mt-auto pt-2 border-t border-xe-border/70 text-xs lg:text-sm text-xe-ink"><strong>Entregable:</strong> programa aprobado por los sponsors.</p>
               </div>
-              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+              <div class="blk rounded-xl border border-xe-border bg-[#FFFEF8] p-4 flex flex-col gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">3</span>
                   <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Diagnóstico de automatización</span>
                 </div>
                 <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Dolores, tareas repetitivas y cuellos de botella por área.</p>
-                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> casos de uso priorizados.</p>
+                <p class="mt-auto pt-2 border-t border-xe-border/70 text-xs lg:text-sm text-xe-ink"><strong>Entregable:</strong> casos de uso priorizados.</p>
               </div>
-              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+              <div class="blk rounded-xl border border-xe-border bg-[#FFFEF8] p-4 flex flex-col gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">4</span>
                   <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Aprendizaje en acción</span>
                 </div>
                 <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Talleres, retos y mentoría con los champions sobre casos reales.</p>
-                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> primeros casos resueltos por las áreas.</p>
+                <p class="mt-auto pt-2 border-t border-xe-border/70 text-xs lg:text-sm text-xe-ink"><strong>Entregable:</strong> primeros casos resueltos por las áreas.</p>
               </div>
           </div>
         </div>
-        <div class="rounded-2xl border border-amber-200 bg-amber-50/30 p-4 space-y-3">
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/30 blk-phase p-5 flex flex-col gap-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-full bg-xe-gold text-white font-display font-bold text-sm flex items-center justify-center">II</span>
@@ -1186,38 +1213,38 @@
             </div>
             <span class="text-xs font-semibold text-amber-700">Tecnología</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+          <div class="blk-grid grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1 auto-rows-fr">
+              <div class="blk rounded-xl border border-xe-border bg-[#FFFEF8] p-4 flex flex-col gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">1</span>
                   <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Capa de IA sobre Microsoft 365</span>
                 </div>
                 <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Copilot o Gemini Enterprise, sin migración de correo.</p>
-                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> herramienta habilitada para los champions.</p>
+                <p class="mt-auto pt-2 border-t border-xe-border/70 text-xs lg:text-sm text-xe-ink"><strong>Entregable:</strong> herramienta habilitada para los champions.</p>
               </div>
-              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+              <div class="blk rounded-xl border border-xe-border bg-[#FFFEF8] p-4 flex flex-col gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">2</span>
                   <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Gobierno y seguridad</span>
                 </div>
                 <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Permisos, inicio de sesión único y DLP sobre lo que ya existe.</p>
-                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> políticas de uso y acceso.</p>
+                <p class="mt-auto pt-2 border-t border-xe-border/70 text-xs lg:text-sm text-xe-ink"><strong>Entregable:</strong> políticas de uso y acceso.</p>
               </div>
-              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+              <div class="blk rounded-xl border border-xe-border bg-[#FFFEF8] p-4 flex flex-col gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">3</span>
                   <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Integración de datos y sistemas core</span>
                 </div>
                 <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Conexión a repositorios y sistemas clave de la operación.</p>
-                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> fuentes conectadas con sus permisos.</p>
+                <p class="mt-auto pt-2 border-t border-xe-border/70 text-xs lg:text-sm text-xe-ink"><strong>Entregable:</strong> fuentes conectadas con sus permisos.</p>
               </div>
-              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+              <div class="blk rounded-xl border border-xe-border bg-[#FFFEF8] p-4 flex flex-col gap-2">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[0.6875rem] flex items-center justify-center shrink-0">4</span>
                   <span class="font-display font-bold text-sm lg:text-[0.9375rem] text-xe-ink">Primeras automatizaciones</span>
                 </div>
                 <p class="text-xs lg:text-[0.8125rem] text-xe-gray leading-relaxed">Agentes sobre los casos de uso priorizados en la fase I.</p>
-                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> casos de uso en prueba con las áreas.</p>
+                <p class="mt-auto pt-2 border-t border-xe-border/70 text-xs lg:text-sm text-xe-ink"><strong>Entregable:</strong> casos de uso en prueba con las áreas.</p>
               </div>
           </div>
         </div>
@@ -1443,63 +1470,63 @@
         </p>
       </div>
 
-      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="xe-card caso-card p-5 ribbon-green bg-[#FFFEF8] space-y-3 flex flex-col" role="button" tabindex="0" onclick="openCaso('liverpool')" onkeydown="if(event.key==='Enter'){openCaso('liverpool')}">
+      <div class="fill grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="xe-card caso-card p-7 ribbon-lvp bg-[#FFFEF8] gap-5 flex flex-col" role="button" tabindex="0" onclick="openCaso('liverpool')" onkeydown="if(event.key==='Enter'){openCaso('liverpool')}">
           <div class="flex items-start justify-between gap-3">
             <div>
               <h3 class="font-display font-bold text-2xl text-xe-ink leading-none">Liverpool</h3>
               <div class="text-xs text-xe-muted mt-1">2022 a 2026</div>
             </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded border bg-green-50 text-xe-green border-green-200 shrink-0">Caso ancla · en vivo</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded border bg-pink-50 text-[#B0006F] border-pink-200 shrink-0">Caso ancla · en vivo</span>
           </div>
-          <div class="grid grid-cols-3 gap-2">
-              <div class="rounded-lg bg-xe-blue text-white px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">337</div>
+          <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-lg bg-[#E10098] text-white px-4 py-4">
+                <div class="font-display font-black text-3xl lg:text-[2.25rem] leading-none">337</div>
                 <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">piezas de formación en 5 años</div>
               </div>
-              <div class="rounded-lg bg-xe-coral text-white px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">5,694</div>
+              <div class="rounded-lg bg-[#9E0A63] text-white px-4 py-4">
+                <div class="font-display font-black text-3xl lg:text-[2.25rem] leading-none">5,694</div>
                 <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">participantes en Google Week, NPS de 95</div>
               </div>
-              <div class="rounded-lg bg-[#E2B8D4] text-xe-ink px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">35</div>
+              <div class="rounded-lg bg-[#F9CDE4] text-xe-ink px-4 py-4">
+                <div class="font-display font-black text-3xl lg:text-[2.25rem] leading-none">35</div>
                 <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">apps identificadas en 3 días de AppSheet Days</div>
               </div>
           </div>
-          <ul class="text-[0.8125rem] lg:text-sm text-xe-gray space-y-1.5 leading-relaxed">
-                <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Talleres de IA aplicados por área, como el equipo de Compras con Gemini y NotebookLM.</span></li>
-                <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>AppSheet Days: 77 talentos detectados y 4 apps ganadoras que pasan a producción.</span></li>
-                <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Copa Gemini: 5 días de entrenamiento con certificación de 5 horas por participante.</span></li>
+          <ul class="text-sm lg:text-[0.9375rem] text-xe-gray space-y-2.5 leading-relaxed">
+                <li class="flex items-start"><span class="mr-1.5 font-bold" style="color:#E10098">▸</span><span>Talleres de IA aplicados por área, como el equipo de Compras con Gemini y NotebookLM.</span></li>
+                <li class="flex items-start"><span class="mr-1.5 font-bold" style="color:#E10098">▸</span><span>AppSheet Days: 77 talentos detectados y 4 apps ganadoras que pasan a producción.</span></li>
+                <li class="flex items-start"><span class="mr-1.5 font-bold" style="color:#E10098">▸</span><span>Copa Gemini: 5 días de entrenamiento con certificación de 5 horas por participante.</span></li>
           </ul>
           <div class="mt-auto text-[0.8125rem] lg:text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-3 py-2 leading-relaxed"><strong>Lo que aplica a Grupo Modelo:</strong> los colaboradores resuelven sus propios problemas con IA, y el programa detecta y escala a los que más destacan.</div>
           <div class="caso-cta">Ver el caso completo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         </div>
-        <div class="xe-card caso-card p-5 ribbon-blue bg-[#FFFEF8] space-y-3 flex flex-col" role="button" tabindex="0" onclick="openCaso('coppel')" onkeydown="if(event.key==='Enter'){openCaso('coppel')}">
+        <div class="xe-card caso-card p-7 ribbon-cop bg-[#FFFEF8] gap-5 flex flex-col" role="button" tabindex="0" onclick="openCaso('coppel')" onkeydown="if(event.key==='Enter'){openCaso('coppel')}">
           <div class="flex items-start justify-between gap-3">
             <div>
               <h3 class="font-display font-bold text-2xl text-xe-ink leading-none">Coppel</h3>
               <div class="text-xs text-xe-muted mt-1">2021 a 2026</div>
             </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded border bg-blue-50 text-xe-blue border-blue-200 shrink-0">Caso complementario</span>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded border bg-yellow-50 text-[#7A5C00] border-yellow-300 shrink-0">Caso complementario</span>
           </div>
-          <div class="grid grid-cols-3 gap-2">
-              <div class="rounded-lg bg-xe-blue text-white px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">170</div>
+          <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-lg bg-[#FFD100] text-xe-ink px-4 py-4">
+                <div class="font-display font-black text-3xl lg:text-[2.25rem] leading-none">170</div>
                 <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">sesiones y charlas de formación</div>
               </div>
-              <div class="rounded-lg bg-xe-coral text-white px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">603</div>
+              <div class="rounded-lg bg-[#E0A800] text-xe-ink px-4 py-4">
+                <div class="font-display font-black text-3xl lg:text-[2.25rem] leading-none">603</div>
                 <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">usuarios en sesiones de Gemini (2025)</div>
               </div>
-              <div class="rounded-lg bg-[#E2B8D4] text-xe-ink px-3 py-2.5">
-                <div class="font-display font-black text-2xl lg:text-[1.75rem] leading-none">79</div>
+              <div class="rounded-lg bg-[#FFF0B3] text-xe-ink px-4 py-4">
+                <div class="font-display font-black text-3xl lg:text-[2.25rem] leading-none">79</div>
                 <div class="text-[0.6875rem] lg:text-xs mt-1 leading-snug opacity-90">técnicos en 20 talleres con su propia app</div>
               </div>
           </div>
-          <ul class="text-[0.8125rem] lg:text-sm text-xe-gray space-y-1.5 leading-relaxed">
-                <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Rutas de aprendizaje por usuario y un tablero para medir la adopción de Gemini.</span></li>
-                <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>Gems Builders Program: los usuarios construyen sus propios asistentes y compiten.</span></li>
-                <li class="flex items-start"><span class="text-xe-blue mr-1.5 font-bold">▸</span><span>El Taller de Celulares pasó de Access a una app propia para la operación diaria.</span></li>
+          <ul class="text-sm lg:text-[0.9375rem] text-xe-gray space-y-2.5 leading-relaxed">
+                <li class="flex items-start"><span class="mr-1.5 font-bold" style="color:#C99A00">▸</span><span>Rutas de aprendizaje por usuario y un tablero para medir la adopción de Gemini.</span></li>
+                <li class="flex items-start"><span class="mr-1.5 font-bold" style="color:#C99A00">▸</span><span>Gems Builders Program: los usuarios construyen sus propios asistentes y compiten.</span></li>
+                <li class="flex items-start"><span class="mr-1.5 font-bold" style="color:#C99A00">▸</span><span>El Taller de Celulares pasó de Access a una app propia para la operación diaria.</span></li>
           </ul>
           <div class="mt-auto text-[0.8125rem] lg:text-sm text-xe-ink bg-[#F5F0E8] border border-xe-border rounded-lg px-3 py-2 leading-relaxed"><strong>Lo que aplica a Grupo Modelo:</strong> la IA y el no-code llegan hasta la operación, no solo a las oficinas corporativas.</div>
           <div class="caso-cta">Ver el caso completo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
@@ -1618,14 +1645,14 @@
         </p>
       </div>
 
-      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="xe-card p-6 ribbon-blue bg-[#FFFEF8] space-y-3">
-          <h3 class="font-display font-bold text-xl text-xe-ink">Licenciamiento de Gemini Enterprise</h3>
-          <p class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Activación de licencias para los champions y usuarios clave de cada área. El volumen se define junto con los sponsors, con base en el diagnóstico.</p>
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="xe-card p-9 ribbon-blue bg-[#FFFEF8] space-y-3">
+          <h3 class="font-display font-bold text-2xl text-xe-ink">Licenciamiento de Gemini Enterprise</h3>
+          <p class="text-base lg:text-lg text-xe-gray leading-relaxed">Activación de licencias para los champions y usuarios clave de cada área. El volumen se define junto con los sponsors, con base en el diagnóstico.</p>
         </div>
-        <div class="xe-card p-6 ribbon-gold bg-[#FFFEF8] space-y-3">
-          <h3 class="font-display font-bold text-xl text-xe-ink">Programas de fondos de Google</h3>
-          <p class="text-sm lg:text-[0.9375rem] text-xe-gray leading-relaxed">Google tiene programas que pueden patrocinar parte de la implementación. Compartimos por separado el detalle y los criterios de cada programa.</p>
+        <div class="xe-card p-9 ribbon-gold bg-[#FFFEF8] space-y-3">
+          <h3 class="font-display font-bold text-2xl text-xe-ink">Programas de fondos de Google</h3>
+          <p class="text-base lg:text-lg text-xe-gray leading-relaxed">Google tiene programas que pueden patrocinar parte de la implementación. Compartimos por separado el detalle y los criterios de cada programa.</p>
         </div>
       </div>
 
@@ -1849,13 +1876,13 @@
 
 
     // ==================== DETALLE DE CASOS ====================
-    const CASOS = {"liverpool": {"nombre": "Liverpool", "periodo": "Con Xertica de 2022 a 2026", "color": "#2E8B5A", "ruta": [["2022 a 2023", "Adopción masiva en la nube", "Google Workspace como estándar de trabajo para toda la empresa."], ["2024", "Gobierno y aprendizaje continuo", "Contenido asíncrono, seguridad y gobierno del desarrollo ciudadano en AppSheet."], ["2025 a 2026", "IA generativa corporativa", "Gemini, NotebookLM y agentes como motor de productividad y negocio."]], "barsTitle": "337 piezas de formación en 5 años", "bars": [["2022", 130, "Capacitaciones en vivo"], ["2023", 110, "Capacitaciones virtuales especializadas"], ["2024", 23, "Paquetes asíncronos"], ["2025", 24, "Cápsulas de Gemini y productividad con IA"], ["2026", 50, "Capacitaciones de Gemini y Copa Gemini"]], "momentos": [["5,694", "Google Week", "834 asistentes presenciales y 4,860 virtuales, con NPS de 95."], ["2", "Talleres de IA por área", "Gemini en Workspace con casos de Liverpool, y una sesión para Compras con NotebookLM y Gemini en Sheets."], ["5 h", "Copa Gemini (junio 2026)", "5 días de entrenamiento y certificado de 5 horas por participante."], ["35", "AppSheet Days 2026", "35 apps identificadas, 77 talentos y 4 apps ganadoras que pasaron a producción."]], "cierre": "Siguiente paso de Liverpool: un centro de excelencia con la meta de 1,750 usuarios en su academia a abril de 2027."}, "coppel": {"nombre": "Coppel", "periodo": "Con Xertica de 2021 a 2026", "color": "#3D63AC", "ruta": [["2021 a 2023", "Cimientos de productividad y seguridad", "Reglas de seguridad en Gmail y Drive, chatbot interno y Google Week."], ["2024", "Adopción a escala y no-code", "80 sesiones, 1,500 usuarios y la primera app en AppSheet para el Taller de Celulares."], ["2025 a 2026", "IA generativa y ciberseguridad", "Gemini en Workspace, Gems Builders y simulacros de seguridad en correo."]], "barsTitle": "170 sesiones y charlas de formación desde 2021", "bars": [["2023", 28, "Sesiones a usuarios"], ["2023", 12, "Charlas en Google Week"], ["2024", 80, "60 a usuarios y 20 a TI"], ["2025", 40, "Sesiones de Gemini en Workspace"], ["2024 a 2026", 10, "Eventos y talleres de IA"]], "momentos": [["4,348", "Google Week 2023", "220 presenciales y 4,128 virtuales en Culiacán y Ciudad de México."], ["603", "Gemini en el trabajo diario", "Rutas de aprendizaje por usuario y un tablero para medir la adopción."], ["79", "Taller de Celulares", "De Access a una app en AppSheet con 7 módulos, usada en 20 talleres."], ["5 de 5", "Ciberseguridad como cultura", "Simulacros de correo para un diagnóstico de hasta 15,000 usuarios."]], "cierre": "Siguiente paso de Coppel: llevar la app del taller a cerca de 100 técnicos y a usuarios en tiendas."}};
+    const CASOS = {"liverpool": {"nombre": "Liverpool", "periodo": "Con Xertica de 2022 a 2026", "color": "#E10098", "ink": "#B0006F", "ruta": [["2022 a 2023", "Adopción masiva en la nube", "Google Workspace como estándar de trabajo para toda la empresa."], ["2024", "Gobierno y aprendizaje continuo", "Contenido asíncrono, seguridad y gobierno del desarrollo ciudadano en AppSheet."], ["2025 a 2026", "IA generativa corporativa", "Gemini, NotebookLM y agentes como motor de productividad y negocio."]], "barsTitle": "337 piezas de formación en 5 años", "bars": [["2022", 130, "Capacitaciones en vivo"], ["2023", 110, "Capacitaciones virtuales especializadas"], ["2024", 23, "Paquetes asíncronos"], ["2025", 24, "Cápsulas de Gemini y productividad con IA"], ["2026", 50, "Capacitaciones de Gemini y Copa Gemini"]], "momentos": [["5,694", "Google Week", "834 asistentes presenciales y 4,860 virtuales, con NPS de 95."], ["2", "Talleres de IA por área", "Gemini en Workspace con casos de Liverpool, y una sesión para Compras con NotebookLM y Gemini en Sheets."], ["5 h", "Copa Gemini (junio 2026)", "5 días de entrenamiento y certificado de 5 horas por participante."], ["35", "AppSheet Days 2026", "35 apps identificadas, 77 talentos y 4 apps ganadoras que pasaron a producción."]], "cierre": "Siguiente paso de Liverpool: un centro de excelencia con la meta de 1,750 usuarios en su academia a abril de 2027."}, "coppel": {"nombre": "Coppel", "periodo": "Con Xertica de 2021 a 2026", "color": "#F5C400", "ink": "#7A5C00", "ruta": [["2021 a 2023", "Cimientos de productividad y seguridad", "Reglas de seguridad en Gmail y Drive, chatbot interno y Google Week."], ["2024", "Adopción a escala y no-code", "80 sesiones, 1,500 usuarios y la primera app en AppSheet para el Taller de Celulares."], ["2025 a 2026", "IA generativa y ciberseguridad", "Gemini en Workspace, Gems Builders y simulacros de seguridad en correo."]], "barsTitle": "170 sesiones y charlas de formación desde 2021", "bars": [["2023", 28, "Sesiones a usuarios"], ["2023", 12, "Charlas en Google Week"], ["2024", 80, "60 a usuarios y 20 a TI"], ["2025", 40, "Sesiones de Gemini en Workspace"], ["2024 a 2026", 10, "Eventos y talleres de IA"]], "momentos": [["4,348", "Google Week 2023", "220 presenciales y 4,128 virtuales en Culiacán y Ciudad de México."], ["603", "Gemini en el trabajo diario", "Rutas de aprendizaje por usuario y un tablero para medir la adopción."], ["79", "Taller de Celulares", "De Access a una app en AppSheet con 7 módulos, usada en 20 talleres."], ["5 de 5", "Ciberseguridad como cultura", "Simulacros de correo para un diagnóstico de hasta 15,000 usuarios."]], "cierre": "Siguiente paso de Coppel: llevar la app del taller a cerca de 100 técnicos y a usuarios en tiendas."}};
     function renderCaso(c) {
       const max = Math.max(...c.bars.map(b => b[1]));
       const ruta = c.ruta.map((r, i) => `
         <div class="caso-step relative pl-5" style="transition-delay:${0.15 + i * 0.12}s">
           <span class="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full" style="background:${c.color}"></span>
-          <div class="text-xs font-semibold" style="color:${c.color}">${r[0]}</div>
+          <div class="text-xs font-semibold" style="color:${c.ink}">${r[0]}</div>
           <div class="font-display font-bold text-[0.9375rem] text-xe-ink leading-snug">${r[1]}</div>
           <div class="text-[0.8125rem] text-xe-gray leading-relaxed">${r[2]}</div>
         </div>`).join('');
@@ -1869,11 +1896,9 @@
           <span class="font-display font-bold text-sm text-xe-ink text-right">${b[1]}</span>
         </div>`).join('');
       const momentos = c.momentos.map((m, i) => `
-        <div class="caso-step rounded-lg border border-xe-border bg-white/70 p-3" style="transition-delay:${0.3 + i * 0.1}s">
-          <div class="flex items-baseline gap-2">
-            <span class="font-display font-black text-2xl leading-none" style="color:${c.color}">${m[0]}</span>
-            <span class="font-display font-bold text-sm text-xe-ink">${m[1]}</span>
-          </div>
+        <div class="caso-step rounded-lg border border-xe-border bg-white/70 p-3.5" style="border-left:3px solid ${c.color}; transition-delay:${0.3 + i * 0.1}s">
+          <div class="font-display font-black text-[1.75rem] leading-none whitespace-nowrap" style="color:${c.ink}">${m[0]}</div>
+          <div class="font-display font-bold text-sm text-xe-ink mt-1.5 leading-snug">${m[1]}</div>
           <div class="text-[0.8125rem] text-xe-gray leading-relaxed mt-1">${m[2]}</div>
         </div>`).join('');
       return `
