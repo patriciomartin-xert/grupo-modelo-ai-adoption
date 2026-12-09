@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-[#F5F0E8]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo Modelo · Programa AI Superpowers | Xertica.ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Arimo', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            xe: {
+              paper: '#F5F0E8',
+              white: '#FFFEF8',
+              cream: '#F2EDD8',
+              border: '#E3DFD5',
+              borderDark: '#CDC7B9',
+              ink: '#1E1E1E',
+              gray: '#6E6B65',
+              muted: '#8E8B84',
+              blue: '#3D63AC',
+              celeste: '#1899AF',
+              magenta: '#C45BAA',
+              coral: '#DE5B48',
+              pink: '#E2B8D2',
+              yellow: '#FAF338',
+              orange: '#E37744',
+              green: '#2E8B5A',
+              teal: '#39C6AE',
+              violet: '#5A4A96',
+              gold: '#D97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --xe-slide-bg: #F5F0E8;
+      --xe-card-bg: #FFFEF8;
+      --xe-border: #E3DFD5;
+      --xe-ink: #1E1E1E;
+      --xe-yellow: #FAF338;
+      --xe-blue: #3D63AC;
+      --xe-celeste: #1899AF;
+      --xe-coral: #DE5B48;
+      --xe-green: #2E8B5A;
+      --xe-orange: #E37744;
+      --xe-violet: #5A4A96;
+      --lh-slide-title: 1.05;
+      --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    /* Escala tipográfica ligada al alto de pantalla: en laptops con poca altura todo se reduce en proporción y nada se corta */
+    html { font-size: min(16px, 1.98vh); }
+
+    body {
+      background-color: var(--xe-slide-bg);
+      color: var(--xe-ink);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .display-title {
+      font-family: 'Arimo', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: var(--lh-slide-title);
+    }
+
+    /* Top Global Progress Line */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(227, 223, 213, 0.8);
+      z-index: 50;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #1E1E1E;
+      transition: width 0.4s var(--ease-premium);
+    }
+
+    /* Slide Viewport & Boundaries */
+    .slide-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 4.5rem;
+      bottom: 1.5rem;
+      left: clamp(1.5rem, 4vw, 4rem);
+      right: clamp(1.5rem, 4vw, 4rem);
+      max-width: 1320px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease-premium), transform 0.45s var(--ease-premium), visibility 0.45s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Swiss Architectural Cards & Frames */
+    .xe-card {
+      background-color: var(--xe-card-bg);
+      border: 1px solid var(--xe-border);
+      border-radius: 12px;
+      transition: transform 0.25s var(--ease-premium), box-shadow 0.25s var(--ease-premium), border-color 0.25s;
+    }
+
+    .xe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -4px rgba(30, 30, 30, 0.08);
+      border-color: #CDC7B9;
+    }
+
+    /* Subtle ribbons */
+    .ribbon-blue { border-top: 3px solid #3D63AC; }
+    .ribbon-celeste { border-top: 3px solid #1899AF; }
+    .ribbon-coral { border-top: 3px solid #DE5B48; }
+    .ribbon-green { border-top: 3px solid #2E8B5A; }
+    .ribbon-gold { border-top: 3px solid #D97706; }
+    .ribbon-violet { border-top: 3px solid #5A4A96; }
+
+    /* Interactive Buttons */
+    .btn-xe-yellow {
+      background-color: var(--xe-yellow);
+      color: #1E1E1E;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid rgba(30, 30, 30, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s var(--ease-premium);
+      cursor: pointer;
+    }
+    .btn-xe-yellow:hover {
+      background-color: #f5ed20;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(250, 243, 56, 0.4);
+    }
+
+    .btn-xe-outline {
+      background: transparent;
+      color: #1E1E1E;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid #CDC7B9;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s var(--ease-premium);
+      cursor: pointer;
+    }
+    .btn-xe-outline:hover {
+      background: #FFFEF8;
+      border-color: #1E1E1E;
+      transform: translateY(-1px);
+    }
+
+    /* Eyebrow badge */
+    .xe-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #6E6B65;
+    }
+    .xe-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Rotating SVG Gears */
+    @keyframes gear-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes gear-ccw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    .rotate-cw {
+      animation: gear-cw 20s linear infinite;
+      transform-origin: 65px 65px;
+    }
+    .rotate-ccw {
+      animation: gear-ccw 14s linear infinite;
+      transform-origin: 155px 65px;
+    }
+    .rotate-cw-fast {
+      animation: gear-cw 10s linear infinite;
+      transform-origin: 235px 65px;
+    }
+
+    /* Animated pipeline signal */
+    @keyframes pulse-signal {
+      0% { stroke-dashoffset: 60; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .pipeline-signal {
+      stroke-dasharray: 8 6;
+      animation: pulse-signal 2.5s linear infinite;
+    }
+
+    /* Floating Isometric Stack Effect */
+    .iso-layer {
+      transition: transform 0.3s var(--ease-premium), filter 0.3s var(--ease-premium);
+    }
+    .iso-layer:hover {
+      filter: drop-shadow(0 12px 20px rgba(30, 30, 30, 0.15));
+    }
+
+    /* Process Conveyor / Rail Track on Slide 6 */
+    .rail-node {
+      transition: all 0.25s var(--ease-premium);
+    }
+    .rail-node:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Print styles */
+    @media print {
+      body { overflow: visible !important; }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always;
+        height: 100vh;
+      }
+      .progress-track, .nav-controls { display: none !important; }
+    }
+
+    /* Ambient Background System */
+    .ambient-background {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-grid-drift {
+      position: absolute;
+      inset: -60px;
+      background-image: 
+        linear-gradient(to right, rgba(30, 30, 30, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 30, 30, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      animation: gridDrift 50s linear infinite;
+    }
+    @keyframes gridDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(22px, 18px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .ambient-glow-1 {
+      top: -120px;
+      left: 15%;
+      width: 650px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(61, 99, 172, 0.06) 0%, transparent 70%);
+      animation: glowFloat1 18s ease-in-out infinite alternate;
+    }
+    .ambient-glow-2 {
+      bottom: -150px;
+      right: 10%;
+      width: 750px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(24, 153, 175, 0.05) 0%, rgba(250, 243, 56, 0.025) 50%, transparent 70%);
+      animation: glowFloat2 24s ease-in-out infinite alternate;
+    }
+    @keyframes glowFloat1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+    @keyframes glowFloat2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-35px, -25px) scale(1.08); }
+    }
+    .ambient-noise-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Floating Levitation Animations for Isometric Stack */
+    @keyframes levitateLayer1 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes levitateLayer2 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes levitateLayer3 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .float-layer-1 {
+      animation: levitateLayer1 4.5s ease-in-out infinite;
+    }
+    .float-layer-2 {
+      animation: levitateLayer2 5.2s ease-in-out infinite 0.4s;
+    }
+    .float-layer-3 {
+      animation: levitateLayer3 6.0s ease-in-out infinite 0.8s;
+    }
+
+
+    /* Roadmap Sequential Engine (Slide 7) - Focused Frosted Motion */
+    @keyframes phaseFocusEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.975);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    .phase-reveal-active {
+      animation: phaseFocusEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .roadmap-node-btn {
+      transition: all 0.25s var(--ease-premium);
+      cursor: pointer;
+      position: relative;
+    }
+    .roadmap-node-btn:hover {
+      transform: translateY(-2px);
+    }
+    .roadmap-node-btn.active-node {
+      border-color: #1E1E1E !important;
+      background-color: #FFFEF8 !important;
+      box-shadow: 0 6px 20px rgba(30, 30, 30, 0.12);
+    }
+    .roadmap-node-btn.active-node .node-badge {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 3px rgba(30, 30, 30, 0.15);
+    }
+    .roadmap-track-fill {
+      transition: width 0.45s var(--ease-premium);
+    }
+
+    /* Slide 1 Triennial Interactive Card */
+    .triennial-phase-card {
+      transition: all 0.22s var(--ease-premium);
+      cursor: pointer;
+    }
+    .triennial-phase-card:hover {
+      transform: translateX(4px);
+    }
+    .triennial-phase-card.active-phase {
+      border-color: #1899AF !important;
+      background-color: #FFFEF8 !important;
+      box-shadow: 0 4px 14px rgba(24, 153, 175, 0.15);
+    }
+
+    /* Entrada escalonada: encabezado, cuerpo y pie entran en secuencia al cambiar de slide */
+    .slide > * {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s var(--ease-premium), transform 0.5s var(--ease-premium);
+    }
+    .slide.active > * { opacity: 1; transform: none; }
+    .slide.active > *:nth-child(2) { transition-delay: 0.06s; }
+    .slide.active > *:nth-child(3) { transition-delay: 0.12s; }
+    .slide.active > *:nth-child(4) { transition-delay: 0.18s; }
+
+    /* Indicador de teclado visible */
+    button:focus-visible, [onclick]:focus-visible {
+      outline: 2px solid #3D63AC;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0s !important;
+      }
+    }
+
+    #interactiveBg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="h-full antialiased text-xe-ink select-none">
+
+  <!-- Interactive Subtle Architectural Background Grid Canvas -->
+  <canvas id="interactiveBg"></canvas>
+
+
+  <!-- Top Progress Bar -->
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill" style="width: 11.1%;"></div>
+  </div>
+
+  <!-- Global Header -->
+  <header class="fixed top-0 left-0 right-0 h-14 bg-[#F5F0E8]/95 backdrop-blur-sm border-b border-xe-border px-8 flex items-center justify-between z-40">
+    <div class="flex items-center space-x-3">
+      <img src="assets/Logo Xertica.ai - Black.png" alt="Xertica.ai" class="h-5 object-contain" />
+      <span class="w-px h-6 bg-xe-borderDark"></span>
+      <img src="assets/Logo Grupo Modelo.png" alt="Grupo Modelo" class="h-9 w-9 object-contain" />
+      <span class="text-xs font-semibold tracking-tight text-xe-ink font-display">Grupo Modelo</span>
+      <span class="text-[11px] text-xe-muted">Programa AI Superpowers</span>
+    </div>
+
+    <!-- Center Slide Dots -->
+    <div class="flex items-center space-x-1.5" id="slideDots">
+      <button onclick="goToSlide(1)" class="w-2.5 h-2.5 rounded-full bg-xe-blue transition-all" title="01. Portada"></button>
+      <button onclick="goToSlide(2)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="02. Motor cultural"></button>
+      <button onclick="goToSlide(3)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="03. Arquitectura"></button>
+      <button onclick="goToSlide(4)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="04. La ruta del programa"></button>
+      <button onclick="goToSlide(5)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="05. Fases I y II en bloques"></button>
+      <button onclick="goToSlide(6)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="06. Personas, procesos y tecnología"></button>
+      <button onclick="goToSlide(7)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="07. Cómo empezar"></button>
+      <button onclick="goToSlide(8)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="08. Casos de éxito"></button>
+      <button onclick="goToSlide(9)" class="w-2 h-2 rounded-full bg-xe-borderDark transition-all" title="09. Cierre"></button>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center space-x-4">
+      <span id="slideCounter" class="text-xs font-mono font-bold text-xe-ink">01 / 09</span>
+      <div class="flex items-center space-x-1 nav-controls">
+        <button onclick="prevSlide()" class="p-1.5 rounded hover:bg-[#E9E4D9] text-xe-ink transition-colors" title="Slide anterior (←)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button onclick="nextSlide()" class="p-1.5 rounded hover:bg-[#E9E4D9] text-xe-ink transition-colors" title="Siguiente slide (→)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button onclick="toggleFullscreen()" class="p-1.5 rounded hover:bg-[#E9E4D9] text-xe-ink transition-colors" title="Pantalla completa (F)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide Viewport -->
+  <main class="slide-viewport">
+
+    <!-- ==================== SLIDE 1: PORTADA & HORIZONTE TRIENAL ==================== -->
+    <section class="slide active" data-slide="1">
+      <div class="grid grid-cols-12 gap-8 items-center h-full my-auto">
+        <!-- Left Column: Executive Copy -->
+        <div class="col-span-12 lg:col-span-7 space-y-6 relative">
+          <!-- Subtle Cuadrados serigraphic accent -->
+          <div class="absolute -bottom-8 -left-8 w-36 h-36 opacity-15 pointer-events-none rounded-xl overflow-hidden -z-10">
+            <img src="assets/Figura Xertica.ai - Cuadrados 1.png" alt="" class="w-full h-full object-contain" />
+          </div>
+          <div class="xe-eyebrow">
+            <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
+            <span>Programa AI Superpowers · Grupo Modelo</span>
+          </div>
+          
+          <h1 class="display-title text-4xl lg:text-5xl xl:text-6xl text-xe-ink leading-tight">
+            AI Superpowers:<br>
+            <span class="text-xe-blue">Grupo Modelo</span>
+          </h1>
+
+          <p class="text-base lg:text-lg text-xe-gray max-w-xl leading-relaxed">
+            Un programa para que cada colaborador aplique la IA en su día a día y haga su trabajo <strong>más productivo</strong>, empezando por las personas.
+          </p>
+
+          <!-- Minimal Serigraphic Badges -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-semibold text-xe-ink shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-xe-blue mr-2"></span>
+              Personas
+            </span>
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-semibold text-xe-ink shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-xe-celeste mr-2"></span>
+              Procesos
+            </span>
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#FFFEF8] border border-xe-border text-xs font-mono font-semibold text-xe-ink shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-xe-green mr-2"></span>
+              Tecnología
+            </span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex items-center gap-3 pt-2">
+            <button onclick="nextSlide()" class="btn-xe-yellow text-base font-bold shadow-sm !px-7 !py-3.5">
+              Comenzar presentación
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Brand Mosaic Composition + Triennial Stepper -->
+        <div class="col-span-12 lg:col-span-5 relative">
+          <!-- Decorative Brand Mosaic Accent -->
+          <div class="absolute -top-6 -right-6 w-32 h-32 opacity-25 pointer-events-none rounded-xl overflow-hidden shadow-sm">
+            <img src="assets/Figura Xertica.ai - Mosaico.png" alt="" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="xe-card p-6 bg-[#FFFEF8] border-xe-borderDark shadow-md relative z-10 space-y-4">
+            <div class="flex items-center justify-between border-b border-xe-border pb-3">
+              <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
+                <span class="text-sm text-xe-gray font-semibold">La ruta del programa</span>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold border border-blue-200">Grupo Modelo</span>
+            </div>
+
+            <!-- Stepper 3 Fases Interactivas -->
+            <div class="space-y-2.5" id="triennialPhaseList">
+              <!-- Fase 1 -->
+              <div onclick="selectTriennialPhase(1)" id="triennialCard1" class="triennial-phase-card active-phase p-3.5 rounded-xl border border-blue-200 bg-white flex items-start space-x-3.5 shadow-xs cursor-pointer">
+                <span class="w-8 h-8 rounded-lg bg-xe-blue text-white font-mono font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">01</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase I: Transformación cultural</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold shrink-0">Arranque</span>
+                  </div>
+                  <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">Champions por área, programa de adopción y diagnóstico de procesos.</div>
+                </div>
+              </div>
+
+              <!-- Fase 2 -->
+              <div onclick="selectTriennialPhase(2)" id="triennialCard2" class="triennial-phase-card p-3.5 rounded-xl border border-teal-100 bg-teal-50/20 flex items-start space-x-3.5 cursor-pointer">
+                <span class="w-8 h-8 rounded-lg bg-xe-celeste text-white font-mono font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">02</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase II: Capa tecnológica fundacional</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-xe-celeste font-bold shrink-0">Arranque</span>
+                  </div>
+                  <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">Cimientos de tecnología, datos y seguridad sobre lo que ya tienen.</div>
+                </div>
+              </div>
+
+              <!-- Fase 3 -->
+              <div onclick="selectTriennialPhase(3)" id="triennialCard3" class="triennial-phase-card p-3.5 rounded-xl border border-green-100 bg-green-50/20 flex items-start space-x-3.5 cursor-pointer">
+                <span class="w-8 h-8 rounded-lg bg-xe-green text-white font-mono font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">03</span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <span class="text-base font-bold text-xe-ink font-display truncate">Fase III: Capa ontológica</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-green-50 text-xe-green font-bold shrink-0">Horizonte</span>
+                  </div>
+                  <div class="text-xs lg:text-sm text-xe-gray mt-1 leading-relaxed">Mapa del conocimiento del negocio para que la IA entienda el contexto.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Badge -->
+            <div class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs text-xe-muted font-mono">
+              <span>Alianza tecnológica Xertica.ai</span>
+              <span class="font-mono text-xe-ink font-semibold">Google Cloud Premier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide Footer -->
+      <footer class="pt-3 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>01 / 09</span>
+        <span class="tracking-wide">Programa AI Superpowers · Grupo Modelo · Xertica.ai</span>
+        <span class="font-mono text-xs text-xe-muted font-mono">Confidencial · Grupo Modelo</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 2: MOTOR CULTURAL 70-20-10 & RED CHAMPIONS (PDF P.4 & P.6) ==================== -->
+    <section class="slide" data-slide="2">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-coral"></span>
+            <span>02. Gobierno y transformación cultural</span>
+          </div>
+          <span class="text-xs font-mono text-xe-gray">Sponsor: People · Apoyo: innovación y TI</span>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          Motor cultural: 70-20-10 y red de champions
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          La adopción no se logra con manuales teóricos, sino integrando la IA en la práctica operativa diaria y creando una red de líderes internos guiados por la célula de arquitectura de Xertica.
+        </p>
+      </div>
+
+      <!-- 2 BESPOKE DIAGRAMS SIDE BY SIDE: GEARS (PDF P.4) + RADIAL MIND MAP (PDF P.6) -->
+      <div class="grid grid-cols-12 gap-5 my-auto items-stretch py-1">
+        
+        <!-- Left: Motor 70-20-10 with 3 Interlocking Rotating Gears (PDF P.4) -->
+        <div class="col-span-12 lg:col-span-6 xe-card p-4 bg-[#FFFEF8] flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-xe-border pb-2">
+            <span class="text-sm text-xe-gray font-semibold">Motor de transformación cultural (70-20-10)</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-blue-50 text-xe-blue font-bold border border-blue-200">Aprendizaje en acción</span>
+          </div>
+
+          <!-- Interlocking Gears Animated SVG -->
+          <div class="flex items-center justify-center">
+            <svg class="w-full max-w-[320px] h-28" viewBox="0 0 300 130" fill="none">
+              <!-- Big Gear: 70% (Azul Xertica) -->
+              <g class="rotate-cw">
+                <circle cx="65" cy="65" r="46" fill="#3D63AC" opacity="0.15"/>
+                <circle cx="65" cy="65" r="42" stroke="#3D63AC" stroke-width="3" stroke-dasharray="10 5"/>
+                <circle cx="65" cy="65" r="28" fill="#3D63AC"/>
+                <text x="65" y="70" font-family="'Arimo', sans-serif" font-weight="700" font-size="14" fill="#FFFFFF" text-anchor="middle">70%</text>
+              </g>
+
+              <!-- Medium Gear: 20% (Celeste Xertica) -->
+              <g class="rotate-ccw">
+                <circle cx="155" cy="65" r="36" fill="#1899AF" opacity="0.15"/>
+                <circle cx="155" cy="65" r="32" stroke="#1899AF" stroke-width="2.5" stroke-dasharray="8 4"/>
+                <circle cx="155" cy="65" r="22" fill="#1899AF"/>
+                <text x="155" y="69" font-family="'Arimo', sans-serif" font-weight="700" font-size="12" fill="#FFFFFF" text-anchor="middle">20%</text>
+              </g>
+
+              <!-- Small Gear: 10% (Ámbar / Especializado) -->
+              <g class="rotate-cw-fast">
+                <circle cx="235" cy="65" r="28" fill="#D97706" opacity="0.15"/>
+                <circle cx="235" cy="65" r="24" stroke="#D97706" stroke-width="2" stroke-dasharray="6 3"/>
+                <circle cx="235" cy="65" r="16" fill="#D97706"/>
+                <text x="235" y="69" font-family="'Arimo', sans-serif" font-weight="700" font-size="11" fill="#FFFFFF" text-anchor="middle">10%</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 3 Structured Methodology Bands -->
+          <div class="space-y-2">
+            <div class="p-2 rounded-lg border-l-4 border-l-xe-blue bg-[#F5F0E8]/70 border border-xe-border">
+              <div class="text-base font-bold text-xe-ink font-display">70% experiencia práctica (el día a día)</div>
+              <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Creación de agentes sin código para talento, finanzas, compras y cadena de suministro.</div>
+            </div>
+
+            <div class="p-2 rounded-lg border-l-4 border-l-xe-celeste bg-[#F5F0E8]/70 border border-xe-border">
+              <div class="text-base font-bold text-xe-ink font-display">20% aprendizaje interactivo (talleres en vivo)</div>
+              <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Ingeniería de prompts, retos departamentales, gamificación y cápsulas asincrónicas.</div>
+            </div>
+
+            <div class="p-2 rounded-lg border-l-4 border-l-amber-600 bg-[#F5F0E8]/70 border border-xe-border">
+              <div class="text-base font-bold text-xe-ink font-display">10% soporte especializado (mentoría 1:1)</div>
+              <div class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Arquitectos de Xertica desbloqueando casos complejos de negocio con los líderes.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Radial Mind Map (Colleague's Page 6) -->
+        <div class="col-span-12 lg:col-span-6 xe-card p-4 bg-[#FFFEF8] flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-xe-border pb-2">
+            <span class="text-sm text-xe-gray font-semibold">Gobierno y red de AI Champions</span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-green-50 text-xe-green font-bold border border-green-200">Líderes en cada área</span>
+          </div>
+
+          <!-- Mind Map Graphic Area with SVG Conduit Connections -->
+          <div class="relative bg-[#F5F0E8]/50 rounded-xl p-4 border border-xe-border">
+            
+            <!-- SVG Neural Connection Lines -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 220" fill="none">
+              <!-- Top Left Line -->
+              <line x1="200" y1="45" x2="95" y2="95" stroke="#3D63AC" stroke-width="2"/>
+              <!-- Top Right Line -->
+              <line x1="200" y1="45" x2="305" y2="95" stroke="#1899AF" stroke-width="2"/>
+              <!-- Bottom Left Line -->
+              <line x1="200" y1="45" x2="95" y2="165" stroke="#2E8B5A" stroke-width="2"/>
+              <!-- Bottom Right Line -->
+              <line x1="200" y1="45" x2="305" y2="165" stroke="#E37744" stroke-width="2"/>
+            </svg>
+
+            <!-- Center Core Hub -->
+            <div class="flex justify-center mb-4 relative z-10">
+              <div class="px-4 py-2 rounded-lg bg-[#1E1E1E] text-white text-center shadow-md border border-neutral-700">
+                <div class="text-[11px] text-xe-yellow font-semibold">Célula de arquitectura e IA</div>
+                <div class="text-xs font-bold font-display mt-0.5 flex items-center justify-center gap-1.5">
+                  <span>Alianza tecnológica Xertica.ai</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Satellite Champion Clusters -->
+            <div class="grid grid-cols-2 gap-3 relative z-10">
+              <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-blue-200 shadow-sm">
+                <div class="flex items-center space-x-1.5 mb-1">
+                  <span class="w-2 h-2 rounded-full bg-xe-blue"></span>
+                  <span class="font-bold text-base text-xe-ink font-display">People & Culture</span>
+                </div>
+                <div class="text-sm text-xe-gray">Clima y RH</div>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-teal-200 shadow-sm">
+                <div class="flex items-center space-x-1.5 mb-1">
+                  <span class="w-2 h-2 rounded-full bg-xe-celeste"></span>
+                  <span class="font-bold text-base text-xe-ink font-display">Finanzas y control</span>
+                </div>
+                <div class="text-sm text-xe-gray">Presupuestos</div>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-green-200 shadow-sm">
+                <div class="flex items-center space-x-1.5 mb-1">
+                  <span class="w-2 h-2 rounded-full bg-xe-green"></span>
+                  <span class="font-bold text-base text-xe-ink font-display">Compras y abastecimiento</span>
+                </div>
+                <div class="text-sm text-xe-gray">Contratos</div>
+              </div>
+
+              <div class="p-2.5 rounded-lg bg-[#FFFEF8] border border-orange-200 shadow-sm">
+                <div class="flex items-center space-x-1.5 mb-1">
+                  <span class="w-2 h-2 rounded-full bg-xe-orange"></span>
+                  <span class="font-bold text-base text-xe-ink font-display">Operaciones y logística</span>
+                </div>
+                <div class="text-sm text-xe-gray">Cadena de suministro</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Multiplier Impact Statement -->
+          <div class="text-xs lg:text-sm text-xe-gray font-medium bg-[#FFFEF8] p-3.5 rounded-lg border border-xe-border">
+            <strong>Impacto directo:</strong> cada champion lidera la adopción de 5 a 6 usuarios en su área y comparte lo que funciona con las demás áreas.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slide Footer -->
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>02 / 09</span>
+        <span class="tracking-wide">Motor cultural y red de champions · Grupo Modelo 2027</span>
+        <button onclick="goToSlide(3)" class="btn-xe-outline !py-1 text-xs">
+          Ver arquitectura de coexistencia
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 3: ARQUITECTURA DE COEXISTENCIA (ISOMETRIC SANDWICH - PDF P.3) ==================== -->
+    <section class="slide" data-slide="3">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-celeste"></span>
+            <span>03. Arquitectura técnica</span>
+          </div>
+          <span class="text-xs font-mono text-xe-gray">Copilot o Gemini Enterprise</span>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          Funciona sobre lo que ya tienen
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          El programa es agnóstico: funciona sobre Microsoft 365 con Copilot o con una capa de Gemini Enterprise. Respeta los permisos que ya existen y protege los datos con políticas DLP.
+        </p>
+      </div>
+
+      <!-- 3D ISOMETRIC SANDWICH DIAGRAM (PDF P.3) + TECHNICAL BRACKETS -->
+      <div class="grid grid-cols-12 gap-6 my-auto items-center py-2">
+        
+        <!-- Left: The 3D Isometric Stack Graphic with Levitation Floating Animation -->
+        <div class="col-span-12 lg:col-span-6 flex flex-col items-center justify-center">
+          <div class="w-full bg-[#FFFEF8] border border-xe-borderDark rounded-2xl p-5 shadow-sm space-y-3 relative">
+            
+            <div class="flex items-center justify-between border-b border-xe-border pb-2.5">
+              <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-xe-blue"></span>
+                <span class="text-sm text-xe-ink font-semibold">Capas de la arquitectura</span>
+              </div>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-green-50 text-xe-green font-bold border border-green-200">Cero impacto en correo</span>
+            </div>
+
+                        <!-- SVG Isometric Sandwich with Living Levitation Motion -->
+            <svg class="w-full h-80" viewBox="0 0 840 280" fill="none" style="overflow: visible;">
+              <!-- Grid background lines -->
+              <pattern id="isoGrid" width="30" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 0 10 L 15 0 L 30 10 L 15 20 Z" stroke="#EAE6DC" stroke-width="0.5" fill="none"/>
+              </pattern>
+              <rect width="840" height="280" fill="url(#isoGrid)" opacity="0.35"/>
+
+              <!-- Layer 3: Bottom Foundation - Microsoft 365 (Floats gently) -->
+              <g class="float-layer-3">
+                <polygon points="420,195 560,220 420,244 280,220" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/>
+                <polygon points="280,220 420,244 420,250 280,226" fill="#0F172A"/>
+                <polygon points="420,244 560,220 560,226 420,250" fill="#020617"/>
+                
+                <!-- Callout Pointer & Label for Layer 3 (Floats together on left) -->
+                <line x1="280" y1="220" x2="245" y2="220" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <circle cx="280" cy="220" r="4.5" fill="#475569"/>
+                <text x="230" y="216" font-family="'Arimo', sans-serif" font-weight="700" font-size="15" fill="#0F172A" text-anchor="end">Microsoft 365</text>
+                <text x="230" y="234" font-family="'Inter', sans-serif" font-size="13" fill="#475569" text-anchor="end">Outlook · Teams · OneDrive</text>
+              </g>
+
+              <!-- Conduits / Connecting Vertical Signals Up to Layer 2 -->
+              <path d="M 350 198 V 158" stroke="#1899AF" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M 490 198 V 158" stroke="#1899AF" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+              <!-- Layer 2: Middle Translucent Security Shield - SSO & DLP (Floats at mid pace) -->
+              <g class="float-layer-2">
+                <polygon points="420,132 560,157 420,181 280,157" fill="rgba(217, 119, 6, 0.22)" stroke="#D97706" stroke-width="2"/>
+                <polygon points="280,157 420,181 420,186 280,162" fill="rgba(180, 83, 9, 0.35)"/>
+                <polygon points="420,181 560,157 560,162 420,186" fill="rgba(146, 64, 14, 0.35)"/>
+                <!-- Central Security Shield Emblem -->
+                <circle cx="420" cy="156" r="16" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+                <path d="M420 146 l8 3 v6 c0 5 -3.5 8 -8 10 c-4.5 -2 -8 -5 -8 -10 v-6 z" fill="#D97706"/>
+
+                <!-- Callout Pointer & Label for Layer 2 (Floats together on right) -->
+                <line x1="560" y1="157" x2="595" y2="157" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <circle cx="560" cy="157" r="4.5" fill="#D97706"/>
+                <text x="610" y="153" font-family="'Arimo', sans-serif" font-weight="700" font-size="15" fill="#92400E" text-anchor="start">Capa de seguridad</text>
+                <text x="610" y="171" font-family="'Inter', sans-serif" font-size="13" fill="#B45309" text-anchor="start">SSO con Azure AD y DLP</text>
+              </g>
+
+              <!-- Conduits Up to Layer 1 -->
+              <path d="M 350 136 V 96" stroke="#3D63AC" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M 490 136 V 96" stroke="#3D63AC" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+              <!-- Layer 1: Top Intelligence Plane - Gemini Enterprise (Floats highest) -->
+              <g class="float-layer-1">
+                <polygon points="420,68 560,93 420,117 280,93" fill="#FFFEF8" stroke="#3D63AC" stroke-width="2.5"/>
+                <polygon points="280,93 420,117 420,123 280,99" fill="#3D63AC"/>
+                <polygon points="420,117 560,93 560,99 420,123" fill="#2E4B82"/>
+                
+                <!-- Circuit Node Accents on Platform -->
+                <circle cx="350" cy="91" r="4.5" fill="#FAF338" stroke="#3D63AC" stroke-width="1.5"/>
+                <circle cx="490" cy="91" r="4.5" fill="#1899AF" stroke="#3D63AC" stroke-width="1.5"/>
+                <line x1="350" y1="91" x2="420" y2="88" stroke="#3D63AC" stroke-width="1"/>
+                <line x1="490" y1="91" x2="420" y2="88" stroke="#3D63AC" stroke-width="1"/>
+                
+                <!-- Center Core Badge -->
+                <rect x="385" y="77" width="70" height="22" rx="4" fill="#3D63AC"/>
+                <text x="420" y="92" font-family="'Arimo', sans-serif" font-weight="700" font-size="12" fill="#FFFFFF" text-anchor="middle">IA</text>
+
+                <!-- Callout Pointer & Label for Layer 1 (Floats together on left) -->
+                <line x1="280" y1="93" x2="245" y2="93" stroke="#3D63AC" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <circle cx="280" cy="93" r="4.5" fill="#3D63AC"/>
+                <text x="230" y="89" font-family="'Arimo', sans-serif" font-weight="700" font-size="15" fill="#1E40AF" text-anchor="end">Capa de IA</text>
+                <text x="230" y="107" font-family="'Inter', sans-serif" font-size="13" fill="#1E293B" text-anchor="end">Copilot o Gemini Enterprise</text>
+              </g>
+            </svg>
+
+            <!-- Caption Callout -->
+            <div class="text-xs lg:text-sm text-xe-gray font-medium text-center italic bg-[#F5F0E8]/70 p-2.5 rounded-lg border border-xe-border">
+              "La capa de IA se monta sobre Microsoft 365, sin migración de correo ni cambios en la infraestructura."
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3 Clear Technical Brackets (Colleague's Page 3 Guarantees) -->
+        <div class="col-span-12 lg:col-span-6 space-y-3.5">
+          
+          <div class="xe-card p-4 ribbon-green bg-[#FFFEF8] space-y-1.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-5 h-5 rounded-full bg-green-50 text-xe-green font-mono font-bold text-xs flex items-center justify-center border border-green-200">✓</span>
+              <h4 class="font-display font-bold text-base text-xe-ink">Privacidad y cumplimiento total</h4>
+            </div>
+            <p class="text-sm text-xe-gray leading-relaxed pl-7">
+              Con Copilot o con Gemini, los datos, prompts y documentos de Grupo Modelo <strong>no se utilizan para reentrenar modelos públicos</strong> ni son accesibles por otras entidades.
+            </p>
+          </div>
+
+          <div class="xe-card p-4 ribbon-blue bg-[#FFFEF8] space-y-1.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-5 h-5 rounded-full bg-blue-50 text-xe-blue font-mono font-bold text-xs flex items-center justify-center border border-blue-200">✓</span>
+              <h4 class="font-display font-bold text-base text-xe-ink">Cero migración ni cambio de hábitos</h4>
+            </div>
+            <p class="text-sm text-xe-gray leading-relaxed pl-7">
+              Los usuarios continúan utilizando Outlook y Teams de forma habitual. La IA se suma a su forma de trabajar, sin pedirles cambiar de herramientas.
+            </p>
+          </div>
+
+          <div class="xe-card p-4 ribbon-gold bg-[#FFFEF8] space-y-1.5">
+            <div class="flex items-center space-x-2">
+              <span class="w-5 h-5 rounded-full bg-amber-50 text-amber-700 font-mono font-bold text-xs flex items-center justify-center border border-amber-200">✓</span>
+              <h4 class="font-display font-bold text-base text-xe-ink">Si eligen Gemini: conectores nativos con Microsoft 365</h4>
+            </div>
+            <p class="text-sm text-xe-gray leading-relaxed pl-7">
+              Gemini Enterprise tiene conectores nativos al ecosistema Microsoft 365, como SharePoint, OneDrive, Outlook y Teams, <strong>respetando los mismos permisos y listas de control de acceso</strong> ya definidos en Azure AD.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Slide Footer -->
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>03 / 09</span>
+        <span class="tracking-wide">Arquitectura de coexistencia · Grupo Modelo</span>
+        <button onclick="goToSlide(4)" class="btn-xe-outline !py-1 text-xs">
+          Ver la ruta del programa
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 4: LA RUTA DEL PROGRAMA AI SUPERPOWERS ==================== -->
+    <section class="slide" data-slide="4">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-magenta"></span>
+            <span>04. La ruta del programa</span>
+          </div>
+          <span class="text-xs font-mono text-xe-gray">AI Superpowers</span>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          La ruta hacia la IA agéntica
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          El programa avanza por etapas. Arrancamos con las fases I y II, y lo que funcione sienta la base para las siguientes.
+        </p>
+      </div>
+
+      <div class="my-auto relative">
+        <div class="hidden md:block absolute top-[22px] left-8 right-8 h-1 rounded-full bg-gradient-to-r from-xe-celeste via-xe-gold to-xe-magenta opacity-60"></div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-5 relative z-10">
+          <div class="space-y-3">
+            <span class="inline-flex w-11 h-11 rounded-full bg-xe-celeste text-white font-display font-bold items-center justify-center shadow-md">I</span>
+            <div class="xe-card p-4 space-y-2 ribbon-celeste">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-xe-celeste">Fase I</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-50 text-xe-celeste border border-teal-200">Arranque</span></div>
+              <h3 class="font-display font-bold text-lg text-xe-ink leading-snug">Transformación cultural</h3>
+              <p class="text-sm text-xe-gray leading-relaxed">Marco de adopción de IA, desde la productividad personal hasta el rediseño de procesos críticos.</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <span class="inline-flex w-11 h-11 rounded-full bg-xe-gold text-white font-display font-bold items-center justify-center shadow-md">II</span>
+            <div class="xe-card p-4 space-y-2 ribbon-gold">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-amber-700">Fase II</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Arranque</span></div>
+              <h3 class="font-display font-bold text-lg text-xe-ink leading-snug">Capa tecnológica fundacional</h3>
+              <p class="text-sm text-xe-gray leading-relaxed">Cimientos para llevar los sistemas actuales a nuevos entornos, con buenas prácticas en nube, datos y seguridad.</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <span class="inline-flex w-11 h-11 rounded-full bg-xe-violet text-white font-display font-bold items-center justify-center shadow-md">III</span>
+            <div class="xe-card p-4 space-y-2 ribbon-violet">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold text-xe-violet">Fase III</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-violet-50 text-xe-violet border border-violet-200">Horizonte</span></div>
+              <h3 class="font-display font-bold text-lg text-xe-ink leading-snug">Capa ontológica</h3>
+              <p class="text-sm text-xe-gray leading-relaxed">Mapa del conocimiento real del negocio, para que la IA no solo lea datos sino que entienda el contexto y ayude a decidir.</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <span class="inline-flex w-11 h-11 rounded-full bg-xe-magenta text-white font-display font-bold items-center justify-center shadow-md text-sm">Meta</span>
+            <div class="xe-card p-4 space-y-2" style="border-top:3px solid #C45BAA">
+              <div class="flex items-center justify-between"><span class="text-xs font-semibold" style="color:#C45BAA">Meta</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-pink-50 border border-pink-200" style="color:#C45BAA">Visión</span></div>
+              <h3 class="font-display font-bold text-lg text-xe-ink leading-snug">Plataforma agéntica</h3>
+              <p class="text-sm text-xe-gray leading-relaxed">Agentes seguros y gobernados que razonan sobre el conocimiento propio de Grupo Modelo y resuelven flujos completos sin exponer datos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>04 / 09</span>
+        <span class="tracking-wide">La ruta del programa · AI Superpowers</span>
+        <button onclick="goToSlide(5)" class="btn-xe-outline !py-1 text-xs">
+          Ver fases I y II en bloques
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 5: FASES I Y II EN BLOQUES ==================== -->
+    <section class="slide" data-slide="5">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-blue"></span>
+            <span>05. Plan de arranque</span>
+          </div>
+          <span class="text-xs font-mono text-xe-gray">Duración por bloque: por definir con los sponsors</span>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          Fases I y II en bloques de trabajo
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          Cada bloque tiene un entregable claro. El primer paso son las personas, no la tecnología.
+        </p>
+      </div>
+
+      <div class="my-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-teal-200 bg-teal-50/30 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-xe-celeste text-white font-display font-bold text-sm flex items-center justify-center">I</span>
+              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Transformación cultural</h3>
+            </div>
+            <span class="text-xs font-semibold text-xe-celeste">Personas y procesos</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
+                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Identificación de champions</span>
+                </div>
+                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Agentes de cambio por rol, función y área.</p>
+                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> red de champions definida.</p>
+              </div>
+              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">2</span>
+                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Diseño del programa de adopción</span>
+                </div>
+                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Políticas, currícula por rol y modelo 70-20-10 con el grupo de liderazgo.</p>
+                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> programa aprobado por los sponsors.</p>
+              </div>
+              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">3</span>
+                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Diagnóstico de automatización</span>
+                </div>
+                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Dolores, tareas repetitivas y cuellos de botella por área.</p>
+                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> casos de uso priorizados.</p>
+              </div>
+              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-xe-celeste text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">4</span>
+                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Aprendizaje en acción</span>
+                </div>
+                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Talleres, retos y mentoría con los champions sobre casos reales.</p>
+                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> primeros casos resueltos por las áreas.</p>
+              </div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/30 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-xe-gold text-white font-display font-bold text-sm flex items-center justify-center">II</span>
+              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Capa tecnológica fundacional</h3>
+            </div>
+            <span class="text-xs font-semibold text-amber-700">Tecnología</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
+                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Capa de IA sobre Microsoft 365</span>
+                </div>
+                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Copilot o Gemini Enterprise, sin migración de correo.</p>
+                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> herramienta habilitada para los champions.</p>
+              </div>
+              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">2</span>
+                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Gobierno y seguridad</span>
+                </div>
+                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Permisos, inicio de sesión único y DLP sobre lo que ya existe.</p>
+                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> políticas de uso y acceso.</p>
+              </div>
+              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">3</span>
+                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Integración de datos y sistemas core</span>
+                </div>
+                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Conexión a repositorios y sistemas clave de la operación.</p>
+                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> fuentes conectadas con sus permisos.</p>
+              </div>
+              <div class="rounded-lg border border-xe-border bg-[#FFFEF8] p-3 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-md bg-xe-gold text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">4</span>
+                  <span class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">Primeras automatizaciones</span>
+                </div>
+                <p class="text-xs lg:text-[13px] text-xe-gray leading-relaxed">Agentes sobre los casos de uso priorizados en la fase I.</p>
+                <p class="text-xs text-xe-ink"><strong>Entregable:</strong> casos de uso en prueba con las áreas.</p>
+              </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs lg:text-sm text-xe-gray bg-[#FFFEF8] border border-xe-border rounded-lg px-4 py-2.5 mb-2">
+        <strong class="text-xe-ink">Seguimiento:</strong> todo el programa se mide en el AI Adoption Platform, con KPIs por etapa de adopción, gobierno y eficiencia operativa.
+      </div>
+
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>05 / 09</span>
+        <span class="tracking-wide">Fases I y II · AI Superpowers</span>
+        <button onclick="goToSlide(6)" class="btn-xe-outline !py-1 text-xs">
+          Ver personas, procesos y tecnología
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 6: PERSONAS, PROCESOS Y TECNOLOGÍA ==================== -->
+    <section class="slide" data-slide="6">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-celeste"></span>
+            <span>06. Habilitación estratégica</span>
+          </div>
+          <span class="text-xs font-mono text-xe-gray">Personas primero</span>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          Personas, procesos y tecnología
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          Para arrancar movemos tres cosas al mismo tiempo, empezando por las personas.
+        </p>
+      </div>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="xe-card p-5 ribbon-celeste bg-[#FFFEF8] space-y-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded border text-xe-celeste bg-teal-50 border-teal-200">Personas</span>
+              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Champions y usuarios clave</h3>
+              <ul class="text-sm lg:text-[15px] text-xe-gray space-y-3 leading-relaxed">
+                <li class="flex items-start">
+                  <span class="text-xe-celeste mr-1.5 font-bold">▸</span>
+                  <span><strong>People &amp; Culture:</strong> reclutamiento, incorporación y clima.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xe-celeste mr-1.5 font-bold">▸</span>
+                  <span><strong>Líderes y operaciones:</strong> finanzas, compras y logística.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xe-celeste mr-1.5 font-bold">▸</span>
+                  <span><strong>Red de AI Champions:</strong> líderes definidos en cada área, con acompañamiento metodológico.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="xe-card p-5 ribbon-green bg-[#FFFEF8] space-y-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded border text-xe-green bg-green-50 border-green-200">Procesos</span>
+              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Oportunidades de automatización</h3>
+              <ul class="text-sm lg:text-[15px] text-xe-gray space-y-3 leading-relaxed">
+                <li class="flex items-start">
+                  <span class="text-xe-green mr-1.5 font-bold">▸</span>
+                  <span><strong>Mapeo de procesos:</strong> revisión con cada área para ubicar tareas repetitivas y de alto volumen.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xe-green mr-1.5 font-bold">▸</span>
+                  <span><strong>Priorización:</strong> casos de uso ordenados por impacto y facilidad de implementación.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xe-green mr-1.5 font-bold">▸</span>
+                  <span><strong>Siguientes pasos:</strong> base para las primeras automatizaciones de la fase II.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="xe-card p-5 ribbon-blue bg-[#FFFEF8] space-y-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded border text-xe-blue bg-blue-50 border-blue-200">Tecnología</span>
+              <h3 class="font-display font-bold text-lg lg:text-xl text-xe-ink">Capa de IA sobre lo que ya tienen</h3>
+              <ul class="text-sm lg:text-[15px] text-xe-gray space-y-3 leading-relaxed">
+                <li class="flex items-start">
+                  <span class="text-xe-blue mr-1.5 font-bold">▸</span>
+                  <span><strong>Sin migración:</strong> el correo y las herramientas de Microsoft siguen igual.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xe-blue mr-1.5 font-bold">▸</span>
+                  <span><strong>Mismas credenciales:</strong> inicio de sesión único con Azure AD.</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="text-xe-blue mr-1.5 font-bold">▸</span>
+                  <span><strong>Gobierno de datos (DLP):</strong> datos protegidos y sin entrenamiento público.</span>
+                </li>
+              </ul>
+            </div>
+      </div>
+
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>06 / 09</span>
+        <span class="tracking-wide">Habilitación estratégica · AI Superpowers</span>
+        <button onclick="goToSlide(7)" class="btn-xe-outline !py-1 text-xs">
+          Ver cómo empezar
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 7: CÓMO EMPEZAR ==================== -->
+    <section class="slide" data-slide="7">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-coral"></span>
+            <span>07. Propuesta de arranque</span>
+          </div>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          ¿Cómo podemos empezar ya?
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          Tres pasos para arrancar el programa con People como sponsor.
+        </p>
+      </div>
+
+      <div class="my-auto space-y-4">
+        <div class="relative bg-[#FFFEF8] border border-xe-borderDark rounded-2xl p-6 shadow-sm overflow-hidden">
+          <div class="hidden md:block absolute top-[48px] left-12 right-12 h-1 bg-gradient-to-r from-xe-blue via-xe-celeste to-xe-green opacity-60"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-xe-blue text-white font-mono font-bold text-base flex items-center justify-center shadow-md">01</div>
+              <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Definir el programa con los sponsors</h4>
+              <p class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Sesiones con People y los sponsors para definir políticas, contenidos y el modelo 70-20-10 con el grupo de liderazgo.</p>
+              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed"><strong>Entregable:</strong> programa de adopción aprobado.</div>
+            </div>
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-xe-celeste text-white font-mono font-bold text-base flex items-center justify-center shadow-md">02</div>
+              <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Identificar champions por área</h4>
+              <p class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Selección de agentes de cambio por rol, función y responsabilidad en cada área.</p>
+              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed"><strong>Entregable:</strong> red de champions.</div>
+            </div>
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-xl bg-xe-green text-white font-mono font-bold text-base flex items-center justify-center shadow-md">03</div>
+              <h4 class="font-display font-bold text-base lg:text-lg text-xe-ink">Diagnóstico de automatización</h4>
+              <p class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Evaluación por área de procesos repetitivos y cuellos de botella para priorizar casos de uso.</p>
+              <div class="p-2 rounded bg-[#F5F0E8] border border-xe-border text-sm text-xe-ink leading-relaxed"><strong>Entregable:</strong> casos de uso priorizados.</div>
+            </div>
+          </div>
+        </div>
+        <div class="text-xs lg:text-sm text-xe-gray bg-[#FFFEF8] border border-xe-border rounded-lg px-4 py-2.5">
+          <strong class="text-xe-ink">Cómo se mide:</strong> cada paso se sigue en el AI Adoption Platform, con KPIs de adopción, gobierno y eficiencia operativa por etapa.
+        </div>
+      </div>
+
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>07 / 09</span>
+        <span class="tracking-wide">Propuesta de arranque · AI Superpowers</span>
+        <button onclick="goToSlide(8)" class="btn-xe-outline !py-1 text-xs">
+          Ver casos de éxito
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 8: CASOS DE ÉXITO ==================== -->
+    <section class="slide" data-slide="8">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-green"></span>
+            <span>08. Casos de éxito</span>
+          </div>
+          <span class="text-xs font-mono text-xe-gray">Contados por quienes lo vivieron</span>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          Así se ve funcionando
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          Casos donde Xertica ya acompañó la adopción de IA. El caso ancla se presenta en vivo con su equipo.
+        </p>
+      </div>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="xe-card p-6 ribbon-green bg-[#FFFEF8] space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-2xl text-xe-ink">Liverpool</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-green-50 text-xe-green border border-green-200">Caso ancla · en vivo</span>
+          </div>
+          <div class="rounded-lg border border-dashed border-xe-borderDark bg-[#F5F0E8]/60 p-4 text-sm text-xe-muted leading-relaxed">
+            Reto, enfoque y resultados del caso: por confirmar con el equipo de Xertica.
+          </div>
+        </div>
+        <div class="xe-card p-6 ribbon-blue bg-[#FFFEF8] space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-2xl text-xe-ink">Coppel</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-blue-50 text-xe-blue border border-blue-200">Caso complementario</span>
+          </div>
+          <div class="rounded-lg border border-dashed border-xe-borderDark bg-[#F5F0E8]/60 p-4 text-sm text-xe-muted leading-relaxed">
+            Reto, enfoque y resultados del caso: por confirmar con el equipo de Xertica.
+          </div>
+        </div>
+      </div>
+
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>08 / 09</span>
+        <span class="tracking-wide">Casos de éxito · AI Superpowers</span>
+        <button onclick="goToSlide(9)" class="btn-xe-outline !py-1 text-xs">
+          Ver cierre
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 9: CIERRE ESTRATÉGICO · VISIÓN 2027 ==================== -->
+    <section class="slide" data-slide="9">
+      
+      <!-- Top Eyebrow -->
+      <div class="flex items-center justify-between border-b border-xe-border/60 pb-2">
+        <div class="xe-eyebrow">
+          <span class="xe-dot bg-xe-coral"></span>
+          <span>09. Cierre</span>
+        </div>
+        <span class="text-xs font-mono text-xe-gray font-medium">Grupo Modelo · Google Cloud · Xertica</span>
+      </div>
+
+      <!-- Main Stage: Official Website Hero Layout -->
+      <div class="grid grid-cols-12 gap-8 lg:gap-12 my-auto items-center py-2">
+        
+        <!-- Left: Massive Display Swiss Typography -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col justify-center space-y-4">
+          <div class="space-y-2">
+            <!-- Massive Display Typography identical to official xertica.ai -->
+            <h1 class="display-title font-black text-5xl sm:text-6xl lg:text-[72px] text-xe-ink tracking-tight leading-[0.92]">
+              Activa los<br>
+              superpoderes<br>
+              de la IA
+            </h1>
+
+            <p class="text-xl sm:text-2xl font-display font-medium text-xe-gray tracking-tight pt-1">
+              Construyamos juntos una empresa impulsada por agentes.
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-xe-gray leading-relaxed max-w-lg">
+            Subirle el skill a cada colaborador para que aplique la IA en sus procesos y haga su trabajo <strong>más productivo</strong>.
+          </p>
+
+          <!-- Siguientes pasos -->
+          <div class="max-w-lg rounded-xl border border-xe-border bg-[#FFFEF8] p-4 space-y-2">
+            <div class="text-sm font-semibold text-xe-ink">Siguientes pasos</div>
+            <ul class="text-sm text-xe-gray space-y-1.5 leading-relaxed">
+              <li class="flex items-start"><span class="text-xe-blue mr-2 font-bold">1</span><span>Caso de éxito presentado en vivo por quien lo vivió</span></li>
+              <li class="flex items-start"><span class="text-xe-blue mr-2 font-bold">2</span><span>Demo del AI Adoption Platform y sus KPIs por etapa</span></li>
+              <li class="flex items-start"><span class="text-xe-blue mr-2 font-bold">3</span><span>Sesión con Arturo sobre la capa de IA</span></li>
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-1 flex items-center space-x-3.5">
+            <button onclick="goToSlide(5)" class="btn-xe-yellow text-sm font-bold !py-3 !px-6 shadow-sm hover:shadow transition-all">
+              Revisar los bloques
+            </button>
+            <button onclick="goToSlide(1)" class="btn-xe-outline text-xs !py-3 !px-4 hover:border-xe-ink transition-all">
+              Volver a la portada
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Official Geometric Artwork (Mosaico) -->
+        <div class="col-span-12 lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[420px] aspect-square rounded-2xl overflow-hidden shadow-lg border border-xe-borderDark">
+            <img src="assets/Figura Xertica.ai - Mosaico.png" alt="Xertica Geometric Artwork" class="w-full h-full object-cover" />
+            
+            <!-- Floating Executive Seal Badge -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-xe-border rounded-xl p-3.5 shadow-md flex items-center justify-between">
+              <div class="space-y-0.5">
+                <div class="text-[11px] font-semibold text-xe-muted">Alianza tecnológica</div>
+                <div class="text-xs sm:text-sm font-display font-bold text-xe-ink">Grupo Modelo · Google Cloud · Xertica</div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-1 rounded bg-green-50 text-xe-green border border-green-200 shrink-0">
+                AI Superpowers
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slide Footer -->
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>09 / 09</span>
+        <span class="tracking-wide">Grupo Modelo · Programa AI Superpowers · Xertica</span>
+        <button onclick="goToSlide(10)" class="btn-xe-outline !py-1 text-xs">
+          Ver anexos
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 10 (ANEXO A): LICENCIAMIENTO Y PROGRAMAS DE GOOGLE ==================== -->
+    <section class="slide" data-slide="10">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-gold"></span>
+            <span>Anexo A · Licenciamiento y programas de Google</span>
+          </div>
+          <span class="text-xs font-mono text-xe-gray">Material de referencia</span>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          Licenciamiento y programas de Google
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          Si eligen Gemini Enterprise como capa de IA, estas son las piezas de licenciamiento y los programas de Google que pueden apoyar la inversión.
+        </p>
+      </div>
+
+      <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="xe-card p-6 ribbon-blue bg-[#FFFEF8] space-y-3">
+          <h3 class="font-display font-bold text-xl text-xe-ink">Licenciamiento de Gemini Enterprise</h3>
+          <p class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Activación de licencias para los champions y usuarios clave de cada área. El volumen se define junto con los sponsors, con base en el diagnóstico.</p>
+        </div>
+        <div class="xe-card p-6 ribbon-gold bg-[#FFFEF8] space-y-3">
+          <h3 class="font-display font-bold text-xl text-xe-ink">Programas de fondos de Google</h3>
+          <p class="text-sm lg:text-[15px] text-xe-gray leading-relaxed">Google tiene programas que pueden patrocinar parte de la implementación. Compartimos por separado el detalle y los criterios de cada programa.</p>
+        </div>
+      </div>
+
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>Anexo A</span>
+        <span class="tracking-wide">Licenciamiento y programas de Google · AI Superpowers</span>
+        <button onclick="goToSlide(11)" class="btn-xe-outline !py-1 text-xs">
+          Ver anexo B
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 11 (ANEXO B): ECOSISTEMA DE AGENTES & FONDO GET (PDF P.11 & GET GUIDELINES) ==================== -->
+    <section class="slide" data-slide="11">
+      <div class="space-y-1">
+        <div class="flex items-center justify-between">
+          <div class="xe-eyebrow">
+            <span class="xe-dot bg-xe-green"></span>
+            <span>Anexo B · Capacidades de agentes y fondo GET</span>
+          </div>
+          <span class="text-xs font-mono text-xe-gray">Material de referencia</span>
+        </div>
+        <h2 class="display-title text-3xl lg:text-4xl text-xe-ink">
+          Ecosistema de agentes y apalancamiento GET
+        </h2>
+        <p class="text-sm lg:text-base text-xe-gray max-w-4xl leading-relaxed">
+          El Fondo GET de Google Cloud subvenciona el desarrollo de MVPs de agentes sobre la suite de Gemini Enterprise, conectando fuentes de datos sin costo adicional de desarrollo o arquitectura para Grupo Modelo.
+        </p>
+      </div>
+
+      <!-- INDUSTRIAL BLUEPRINT ARCHITECTURE (Inspirado en PDF P.11) -->
+      <div class="my-auto py-2 space-y-4">
+        
+        <!-- Architectural Pipeline Strip -->
+        <div class="bg-[#1E1E1E] text-white rounded-xl p-4 shadow-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            
+            <!-- Left: GE App (Punto de Entrada) -->
+            <div class="md:col-span-3 bg-neutral-800/90 border border-neutral-700 rounded-lg p-3 text-center md:text-left">
+              <span class="text-xs font-mono text-xe-celeste font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">Empleados</span>
+              <div class="text-base font-bold font-display mt-1 text-white">GE App</div>
+              <div class="text-xs text-neutral-300 mt-0.5">Agent Designer sin código · Búsqueda empresarial unificada</div>
+            </div>
+
+            <!-- Conduit 1 -->
+            <div class="md:col-span-1 hidden md:flex items-center justify-center">
+              <svg class="w-8 h-4" viewBox="0 0 32 16" fill="none">
+                <line x1="0" y1="8" x2="32" y2="8" stroke="#1899AF" stroke-width="2" class="pipeline-signal"/>
+              </svg>
+            </div>
+
+            <!-- Center: Conectores y Fuentes de Datos -->
+            <div class="md:col-span-4 bg-neutral-800/90 border border-neutral-700 rounded-lg p-3 text-center md:text-left">
+              <span class="text-xs font-mono text-xe-yellow font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">Conexión segura</span>
+              <div class="text-base font-bold font-display mt-1 text-white">Conectores de datos de Grupo Modelo</div>
+              <div class="text-xs text-neutral-300 mt-0.5">SharePoint · SAP · OneDrive · Google Drive · DLP aislado</div>
+            </div>
+
+            <!-- Conduit 2 -->
+            <div class="md:col-span-1 hidden md:flex items-center justify-center">
+              <svg class="w-8 h-4" viewBox="0 0 32 16" fill="none">
+                <line x1="0" y1="8" x2="32" y2="8" stroke="#2E8B5A" stroke-width="2" class="pipeline-signal"/>
+              </svg>
+            </div>
+
+            <!-- Right: GE Agent Platform / Vertex AI / BigQuery -->
+            <div class="md:col-span-3 bg-neutral-800/90 border border-neutral-700 rounded-lg p-3 text-center md:text-left">
+              <span class="text-xs font-mono text-xe-green font-bold px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700">Plataforma central</span>
+              <div class="text-base font-bold font-display mt-1 text-white">GE Agent Platform</div>
+              <div class="text-xs text-neutral-300 mt-0.5">BigQuery · Vertex AI · Ejecución de larga duración</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 3 Pillars detailing WHAT GET FUNDS (De las pautas oficiales GET) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          <!-- Box 1: GE App Financiado -->
+          <div class="xe-card p-4 ribbon-blue bg-[#FFFEF8] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-base lg:text-lg font-bold text-xe-blue font-display">1. GE App (empleados)</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-50 text-xe-blue font-bold">Subsidio GET</span>
+            </div>
+            <p class="text-sm lg:text-[15px] text-xe-gray font-medium leading-relaxed">
+              Punto de entrada para usuarios de negocio: creación de agentes sin código (Agent Designer) y automatización de flujos de trabajo.
+            </p>
+            <div class="p-2 rounded bg-blue-50/50 border border-blue-100 text-sm text-xe-ink leading-relaxed">
+              <strong>Qué financia GET aquí:</strong> MVPs de agentes de búsqueda conectada a SharePoint, Drive o SAP sin costo de desarrollo.
+            </div>
+          </div>
+
+          <!-- Box 2: GE CX Financiado -->
+          <div class="xe-card p-4 ribbon-celeste bg-[#FFFEF8] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-base lg:text-lg font-bold text-xe-celeste font-display">2. GE CX (servicio y soporte)</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-xe-celeste font-bold">Subsidio GET</span>
+            </div>
+            <p class="text-sm lg:text-[15px] text-xe-gray font-medium leading-relaxed">
+              Agentes multimodales y de voz para centros de contacto y mesas de ayuda internas: Agent Assist para asesores y CX Insights.
+            </p>
+            <div class="p-2 rounded bg-teal-50/50 border border-teal-100 text-sm text-xe-ink leading-relaxed">
+              <strong>Qué financia GET aquí:</strong> MVP de agente virtual en 2 o 3 casos de uso de alto volumen o célula piloto de Agent Assist.
+            </div>
+          </div>
+
+          <!-- Box 3: GE Agent Platform Financiado -->
+          <div class="xe-card p-4 ribbon-green bg-[#FFFEF8] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-base lg:text-lg font-bold text-xe-green font-display">3. GE Agent Platform</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-green-50 text-xe-green font-bold">Subsidio GET</span>
+            </div>
+            <p class="text-sm lg:text-[15px] text-xe-gray font-medium leading-relaxed">
+              Plataforma para desarrolladores: construcción y gobierno de agentes a medida con Agent Studio, ADK y Memory Bank.
+            </p>
+            <div class="p-2 rounded bg-green-50/50 border border-green-100 text-sm text-xe-ink leading-relaxed">
+              <strong>Qué financia GET aquí:</strong> MVPs de agentes a la medida sobre procesos críticos que consultan datos de BigQuery.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Slide Footer -->
+      <footer class="pt-2 border-t border-xe-border/70 flex items-center justify-between text-xs lg:text-sm text-xe-gray font-medium">
+        <span>Anexo B</span>
+        <span class="tracking-wide">Ecosistema de agentes y fondo GET · Google Cloud y Xertica.ai</span>
+        <button onclick="goToSlide(9)" class="btn-xe-outline !py-1 text-xs">
+          Volver al cierre
+        </button>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Navigation & Keyboard Script -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 11;     // 9 slides principales + 2 anexos
+    const mainSlides = 9;
+    const ROADMAP_SLIDE = -1;   // esta versión no usa el selector interactivo de fases
+
+    function updateView() {
+      // Toggle active classes
+      document.querySelectorAll('.slide').forEach(el => {
+        const slideNum = parseInt(el.getAttribute('data-slide'));
+        if (slideNum === currentSlide) {
+          el.classList.add('active');
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      // Update counter
+      const counterEl = document.getElementById('slideCounter');
+      if (counterEl) {
+        counterEl.textContent = currentSlide > mainSlides
+          ? 'Anexo'
+          : `${String(currentSlide).padStart(2, '0')} / ${String(mainSlides).padStart(2, '0')}`;
+      }
+
+      // Update progress fill
+      const progressEl = document.getElementById('progressFill');
+      if (progressEl) {
+        progressEl.style.width = `${(Math.min(currentSlide, mainSlides) / mainSlides) * 100}%`;
+      }
+
+      // Update dots
+      const dots = document.querySelectorAll('#slideDots button');
+      dots.forEach((dot, idx) => {
+        if (idx + 1 === currentSlide) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-xe-blue transition-all scale-110';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-xe-borderDark hover:bg-xe-gray transition-all';
+        }
+      });
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateView();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < mainSlides || (currentSlide > mainSlides && currentSlide < totalSlides)) {
+        currentSlide++;
+        updateView();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide === mainSlides + 1) {
+        currentSlide = mainSlides;
+        updateView();
+      } else if (currentSlide > 1) {
+        currentSlide--;
+        updateView();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Keyboard navigation with Slide 7 Phase Interception
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        if (currentSlide === ROADMAP_SLIDE && activeRoadmapPhase < 3 && !isMatrixOverview) {
+          nextRoadmapPhase();
+        } else {
+          nextSlide();
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        if (currentSlide === ROADMAP_SLIDE && activeRoadmapPhase > 0 && !isMatrixOverview) {
+          prevRoadmapPhase();
+        } else {
+          prevSlide();
+        }
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(mainSlides);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key >= '1' && e.key <= '9') {
+        goToSlide(parseInt(e.key));
+      }
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    window.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, false);
+    window.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) nextSlide();
+      if (touchEndX - touchStartX > 50) prevSlide();
+    }, false);
+
+
+    // ==================== ROADMAP INTERACTIVE ENGINE ====================
+    let activeRoadmapPhase = 0;
+    let isMatrixOverview = false;
+
+    const roadmapData = [
+      {
+        phase: 0,
+        badge: "Fase 0 · Q4 2026",
+        badgeClass: "bg-blue-50 text-xe-blue border-blue-200",
+        pill: "Paso 1 de 4",
+        title: "Fundación",
+        subtitle: "Activación de licencias, coexistencia con Microsoft 365 y diagnóstico inicial.",
+        items: [
+          { title: "Habilitación técnica", tag: "SSO con Azure AD y políticas DLP sin tocar el correo" },
+          { title: "Convivencia con el ecosistema Microsoft 365", tag: "Gemini Enterprise trabaja junto a Outlook, Teams, SharePoint y OneDrive" },
+          { title: "Diagnóstico de automatización de procesos", tag: "Identificación de procesos y casos de uso con mayor potencial" }
+        ],
+        resultado: "Licencias activadas y diagnóstico de procesos"
+      },
+      {
+        phase: 1,
+        badge: "Fase 1 · Q1 2027",
+        badgeClass: "bg-teal-50 text-xe-celeste border-teal-200",
+        pill: "Paso 2 de 4",
+        title: "Habilitación",
+        subtitle: "Programa AI Champions y definición de los primeros casos de uso.",
+        items: [
+          { title: "Capacitación de AI Champions", tag: "Líderes embajadores definidos en cada área bajo el modelo 70-20-10" },
+          { title: "Infraestructura Gemini", tag: "Despliegue de Gemini Enterprise para los superusuarios" },
+          { title: "Integración de datos", tag: "Conexión segura a SharePoint y Google Drive" },
+          { title: "Definición de casos de uso", tag: "Primeros casos de uso para posibles MVP" }
+        ],
+        resultado: "Red de champions activa y primeros casos de uso definidos"
+      },
+      {
+        phase: 2,
+        badge: "Fase 2 · Q2 2027",
+        badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+        pill: "Paso 3 de 4",
+        title: "Despliegue y optimización",
+        subtitle: "Primeras automatizaciones e integración con los sistemas core.",
+        items: [
+          { title: "Primeras automatizaciones", tag: "Exploración o implementación de los casos de uso propuestos" },
+          { title: "Operaciones y logística", tag: "Priorización de casos en manufactura y cadena de suministro" },
+          { title: "Integración con sistemas core", tag: "Conexión de Gemini Enterprise con los sistemas core de la operación" },
+          { title: "Célula ágil de innovación", tag: "Equipo conjunto de Xertica y Grupo Modelo" }
+        ],
+        resultado: "Primeras automatizaciones evaluadas con las áreas"
+      },
+      {
+        phase: 3,
+        badge: "Fase 3 · S2 2027",
+        badgeClass: "bg-green-50 text-xe-green border-green-200",
+        pill: "Paso 4 de 4",
+        title: "Evolución cultural",
+        subtitle: "Ecosistema cognitivo integrado con analítica avanzada de Google Cloud.",
+        items: [
+          { title: "Ecosistema cognitivo", tag: "BigQuery y Vertex AI para analítica avanzada" },
+          { title: "Predicción", tag: "Modelos de demanda e inteligencia de operaciones" },
+          { title: "Flujos multiagente", tag: "Agentes autónomos para automatizaciones complejas" },
+          { title: "Liderazgo industrial", tag: "Modelo híbrido gradual con cero disrupción operativa" }
+        ],
+        resultado: "Centro de excelencia y gobierno de IA"
+      }
+    ];
+
+    function renderRoadmapPhase(idx) {
+      if (idx < 0 || idx >= roadmapData.length) return;
+      if (!document.getElementById("roadmapStageCard")) return;
+      activeRoadmapPhase = idx;
+      const data = roadmapData[idx];
+
+      // Update Node buttons in Top Rail
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`nodeBtn${i}`);
+        if (btn) {
+          if (i === idx) {
+            btn.className = "roadmap-node-btn active-node p-3 rounded-lg border-2 border-xe-ink bg-white flex items-center space-x-2.5 text-left shadow-sm transition-all";
+          } else {
+            btn.className = "roadmap-node-btn p-3 rounded-lg border border-xe-border bg-[#F5F0E8]/70 flex items-center space-x-2.5 text-left opacity-80 hover:opacity-100 transition-all";
+          }
+        }
+      }
+
+      // Update Top Progress Bar and Badge
+      const progressBar = document.getElementById("roadmapProgressBar");
+      const progressPct = document.getElementById("roadmapProgressPct");
+      const widths = ["25%", "50%", "75%", "100%"];
+      const labels = ["Fase 0 · Q4 2026", "Fase 1 · Q1 2027", "Fase 2 · Q2 2027", "Fase 3 · S2 2027"];
+      if (progressBar) progressBar.style.width = widths[idx];
+      if (progressPct) progressPct.textContent = labels[idx];
+
+      // Build Focused Centered Stage Card HTML
+      const stageCard = document.getElementById("roadmapStageCard");
+      if (!stageCard) return;
+
+      stageCard.classList.remove("phase-reveal-active");
+      void stageCard.offsetWidth; // trigger reflow
+      stageCard.classList.add("phase-reveal-active");
+
+      stageCard.innerHTML = `
+        <!-- Focused Card Header with Xertica Symbol -->
+        <div class="border-b border-xe-border/70 pb-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded border ${data.badgeClass}">
+                ${data.badge}
+              </span>
+            </div>
+            <span class="text-xs font-mono text-xe-muted font-semibold">
+              ${data.pill}
+            </span>
+          </div>
+          <div>
+            <h3 class="display-title text-2xl lg:text-3xl text-xe-ink font-bold leading-tight">
+              ${data.title}
+            </h3>
+            <p class="text-sm text-xe-gray mt-1 leading-relaxed">
+              ${data.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Concentrated Key Highlights (2x2 Grid with Xertica Brand Points) -->
+        <div class="grid grid-cols-1 ${data.items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2.5">
+          ${data.items.map((it, i) => `
+            <div class="p-3 rounded-xl border border-xe-border/70 bg-[#F5F0E8]/40 space-y-1">
+              <div class="font-display font-bold text-sm lg:text-[15px] text-xe-ink">${it.title}</div>
+              <div class="text-xs text-xe-gray leading-relaxed">${it.tag}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <!-- Key Outcome Ribbon (Solid calm dot + Xertica Seal) -->
+        <div class="p-3 rounded-xl bg-white border border-xe-border flex items-center justify-between shadow-2xs">
+          <div class="flex items-center space-x-2.5 text-xs lg:text-sm font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-xe-green shrink-0"></span>
+            <span class="text-xe-muted">Resultado clave:</span>
+            <strong class="text-xe-ink font-display">${data.resultado}</strong>
+          </div>
+        </div>
+
+        <!-- Integrated Stepper & Action Controls -->
+        <div class="pt-2 border-t border-xe-border/60 flex items-center justify-between">
+          <button onclick="prevRoadmapPhase()" class="btn-xe-outline text-xs !py-1.5 !px-3.5 ${idx === 0 ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}" ${idx === 0 ? 'disabled' : ''}>
+            Anterior
+          </button>
+          
+          <div class="flex items-center space-x-1.5">
+            ${roadmapData.map((d, sIdx) => `
+              <span onclick="setRoadmapPhase(${sIdx})" class="h-2 rounded-full transition-all cursor-pointer ${sIdx === idx ? 'w-6 bg-xe-ink' : 'w-2 bg-xe-border hover:bg-xe-gray'}"></span>
+            `).join("")}
+          </div>
+
+          <button onclick="nextRoadmapPhase()" class="btn-xe-yellow text-xs font-bold !py-1.5 !px-4 shadow-sm">
+            ${idx === 3 ? 'Ver habilitación estratégica' : 'Siguiente fase'}
+          </button>
+        </div>
+      `;
+    }
+
+    function setRoadmapPhase(idx) {
+      if (isMatrixOverview) {
+        toggleRoadmapViewMode(); // return to interactive stage
+      }
+      renderRoadmapPhase(idx);
+    }
+
+    function nextRoadmapPhase() {
+      if (activeRoadmapPhase < 3) {
+        renderRoadmapPhase(activeRoadmapPhase + 1);
+      } else {
+        goToSlide(ROADMAP_SLIDE + 1); // habilitación estratégica
+      }
+    }
+
+    function prevRoadmapPhase() {
+      if (activeRoadmapPhase > 0) {
+        renderRoadmapPhase(activeRoadmapPhase - 1);
+      }
+    }
+
+    function toggleRoadmapViewMode() {
+      isMatrixOverview = !isMatrixOverview;
+      const stage = document.getElementById("roadmapStageContainer");
+      const matrix = document.getElementById("roadmapMatrixContainer");
+      const icon = document.getElementById("viewModeIcon");
+      const text = document.getElementById("viewModeText");
+
+      if (isMatrixOverview) {
+        if (stage) stage.classList.add("hidden");
+        if (matrix) matrix.classList.remove("hidden");
+        if (icon) icon.textContent = "↺";
+        if (text) text.textContent = "Ver vista por fase";
+      } else {
+        if (stage) stage.classList.remove("hidden");
+        if (matrix) matrix.classList.add("hidden");
+        if (icon) icon.textContent = "⊞";
+        if (text) text.textContent = "Ver matriz completa";
+        renderRoadmapPhase(activeRoadmapPhase);
+      }
+    }
+
+    function goToRoadmapPhase(phaseNum) {
+      goToSlide(ROADMAP_SLIDE);
+      setRoadmapPhase(phaseNum);
+    }
+
+    // Slide 1 Triennial Interactive Stepper
+    function selectTriennialPhase(phaseNum) {
+      for (let i = 1; i <= 3; i++) {
+        const card = document.getElementById(`triennialCard${i}`);
+        const sub = document.getElementById(`triennialSub${i}`);
+        if (card) {
+          if (i === phaseNum) {
+            card.className = "triennial-phase-card active-phase p-3.5 rounded-xl border border-blue-200 bg-white flex items-start space-x-3.5 shadow-sm";
+            if (sub) sub.classList.remove("hidden");
+          } else {
+            card.className = "triennial-phase-card p-3.5 rounded-xl border border-xe-border bg-[#F5F0E8]/40 flex items-start space-x-3.5";
+            if (sub) sub.classList.add("hidden");
+          }
+        }
+      }
+    }
+
+    // Initial render
+    updateView();
+    renderRoadmapPhase(0);
+
+    // ==================== INTERACTIVE SUBTLE ARCHITECTURAL BACKGROUND ====================
+    (function initInteractiveBg() {
+      const canvas = document.getElementById('interactiveBg');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let dpr = window.devicePixelRatio || 1;
+      
+      const SPACING = 40;
+      const INFLUENCE_RADIUS = 130;
+      const MAX_DISP = 3.5;
+      const SPRING = 0.07;
+      const DAMPING = 0.88;
+      
+      let points = [];
+      let mouse = { x: -1000, y: -1000, active: false };
+      let animId = null;
+      let isRunning = false;
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.scale(dpr, dpr);
+        initPoints();
+        draw();
+      }
+
+      function initPoints() {
+        points = [];
+        const cols = Math.ceil(width / SPACING) + 1;
+        const rows = Math.ceil(height / SPACING) + 1;
+        const offsetX = (width - (cols - 1) * SPACING) / 2;
+        const offsetY = (height - (rows - 1) * SPACING) / 2;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const ox = offsetX + c * SPACING;
+            const oy = offsetY + r * SPACING;
+            const isCross = (c % 4 === 0 && r % 4 === 0);
+            points.push({
+              ox: ox,
+              oy: oy,
+              x: ox,
+              y: oy,
+              vx: 0,
+              vy: 0,
+              isCross: isCross,
+              intensity: 0
+            });
+          }
+        }
+      }
+
+      function update() {
+        let anyMoving = false;
+
+        for (let i = 0; i < points.length; i++) {
+          const pt = points[i];
+          const dx = mouse.x - pt.ox;
+          const dy = mouse.y - pt.oy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          let targetX = pt.ox;
+          let targetY = pt.oy;
+          let targetIntensity = 0;
+
+          if (mouse.active && dist < INFLUENCE_RADIUS) {
+            const force = 1 - (dist / INFLUENCE_RADIUS);
+            const angle = Math.atan2(dy, dx);
+            const disp = Math.sin(force * Math.PI * 0.5) * MAX_DISP;
+            targetX = pt.ox - Math.cos(angle) * disp;
+            targetY = pt.oy - Math.sin(angle) * disp;
+            targetIntensity = force;
+          }
+
+          const ax = (targetX - pt.x) * SPRING;
+          const ay = (targetY - pt.y) * SPRING;
+          pt.vx = (pt.vx + ax) * DAMPING;
+          pt.vy = (pt.vy + ay) * DAMPING;
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.intensity += (targetIntensity - pt.intensity) * 0.12;
+
+          if (Math.abs(pt.vx) > 0.005 || Math.abs(pt.vy) > 0.005 || Math.abs(pt.x - pt.ox) > 0.05 || Math.abs(pt.y - pt.oy) > 0.05 || pt.intensity > 0.005) {
+            anyMoving = true;
+          }
+        }
+
+        return anyMoving;
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Ultra-soft atmospheric halo around cursor
+        if (mouse.active && mouse.x > 0 && mouse.y > 0) {
+          const grad = ctx.createRadialGradient(mouse.x, mouse.y, 10, mouse.x, mouse.y, INFLUENCE_RADIUS * 1.2);
+          grad.addColorStop(0, 'rgba(43, 89, 255, 0.022)');
+          grad.addColorStop(0.6, 'rgba(0, 168, 107, 0.012)');
+          grad.addColorStop(1, 'rgba(245, 240, 232, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        // Render delicate points & crosses
+        for (let i = 0; i < points.length; i++) {
+          const pt = points[i];
+
+          if (pt.isCross) {
+            const arm = 1.8 + pt.intensity * 0.8;
+            ctx.lineWidth = 0.65;
+            if (pt.intensity > 0.05) {
+              ctx.strokeStyle = `rgba(43, 89, 255, ${0.12 + pt.intensity * 0.22})`;
+            } else {
+              ctx.strokeStyle = 'rgba(90, 80, 65, 0.10)';
+            }
+            ctx.beginPath();
+            ctx.moveTo(pt.x - arm, pt.y);
+            ctx.lineTo(pt.x + arm, pt.y);
+            ctx.moveTo(pt.x, pt.y - arm);
+            ctx.lineTo(pt.x, pt.y + arm);
+            ctx.stroke();
+          } else {
+            const radius = 0.85 + pt.intensity * 0.55;
+            if (pt.intensity > 0.05) {
+              ctx.fillStyle = `rgba(43, 89, 255, ${0.10 + pt.intensity * 0.22})`;
+            } else {
+              ctx.fillStyle = 'rgba(90, 80, 65, 0.075)';
+            }
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function loop() {
+        const moving = update();
+        draw();
+
+        if (moving || mouse.active) {
+          animId = requestAnimationFrame(loop);
+          isRunning = true;
+        } else {
+          isRunning = false;
+          animId = null;
+        }
+      }
+
+      function startLoop() {
+        if (!isRunning) {
+          isRunning = true;
+          loop();
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+        startLoop();
+      });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.active = false;
+        startLoop();
+      });
+
+      window.addEventListener('resize', resize);
+      resize();
+    })();
+
+  </script>
+</body>
+</html>
